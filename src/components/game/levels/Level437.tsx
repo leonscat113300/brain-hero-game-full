@@ -222,10 +222,11 @@ export default function Level437({ lang, solved, onSolved, onMistake, onProgress
       >
         <SilhouetteArt />
       </div>
-      {/* empty-spot tag under case 3 */}
+      {/* empty-spot tag — repositioned INSIDE case 3 (under the silhouette) so the
+          text is always completely visible, never clipped by the scene edges */}
       {!landed && (
-        <div className="pointer-events-none absolute" style={{ left: `${pctX(715)}%`, top: `${pctY(268)}%`, transform: "translate(-50%, -50%)", zIndex: 14 }} aria-hidden>
-          <span className="block rounded-full px-2.5 py-0.5 text-[10px] font-black" style={{ background: "#FFF8E7", color: "#8D8064", border: "2px solid #D9C6A6", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
+        <div className="pointer-events-none absolute" style={{ left: `${pctX(715)}%`, top: `${pctY(221)}%`, transform: "translate(-50%, -50%)", zIndex: 14 }} aria-hidden>
+          <span className="block rounded-full px-2.5 py-0.5 text-[10px] font-black" style={{ background: "#FFF8E7", color: "#8D8064", border: "2px dashed #C9A227", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
             {fa ? "جای خالی" : "empty spot"}
           </span>
         </div>
@@ -315,7 +316,7 @@ export default function Level437({ lang, solved, onSolved, onMistake, onProgress
             role="status"
           >
             <span className="text-sm font-black" dir={fa ? "rtl" : "ltr"}>
-              {fa ? "شیء گمشده پیدا شد! 🏺✨" : "The missing object is found! 🏺✨"}
+              {fa ? "شیء گمشده پیدا شد!" : "The missing object is found!"}
             </span>
           </div>
           {CONFETTI_COLORS.map((c, i) => (

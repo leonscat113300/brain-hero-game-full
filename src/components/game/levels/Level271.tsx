@@ -118,21 +118,59 @@ export default function Level271({ lang, solved, onSolved, onMistake, onProgress
       {/* postman */}
       <div className="absolute" style={{ left: "0%", top: "66%", width: "22%" }} aria-hidden>
         <svg viewBox="0 0 120 190" className="block w-full">
-          <circle cx="58" cy="34" r="22" fill="#FFCC80" stroke="#3B2E5A" strokeWidth="3.5" />
-          <path d="M40 30 a22 22 0 0 1 36 -8 q-14 -6 -26 0 q-8 4 -10 8 Z" fill="#455A64" stroke="#3B2E5A" strokeWidth="3" />
-          <circle cx="51" cy="34" r="2" fill="#3B2E5A" />
-          <circle cx="66" cy="34" r="2" fill="#3B2E5A" />
-          <path d={all || done ? "M50 44 q8 7 16 0" : "M51 45 q7 4 14 0"} stroke="#3B2E5A" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-          <rect x="38" y="56" width="40" height="48" rx="12" fill="#29B6F6" stroke="#3B2E5A" strokeWidth="3.5" />
-          {/* mail bag */}
-          <path d="M36 66 q-16 10 -12 40 q2 14 14 14" fill="none" stroke="#8D6E63" strokeWidth="6" strokeLinecap="round" />
+          {/* ground shadow */}
+          <ellipse cx="62" cy="180" rx="38" ry="6" fill="#3B2E5A" opacity="0.14" />
+          {/* legs + shoes */}
+          <path d="M52 108 L52 168 M72 108 L72 168" stroke="#3B2E5A" strokeWidth="8" strokeLinecap="round" />
+          <path d="M52 108 L52 166 M72 108 L72 166" stroke="#33205E" strokeWidth="5" strokeLinecap="round" />
+          <ellipse cx="50" cy="173" rx="9.5" ry="5" fill="#6D4C41" stroke="#3B2E5A" strokeWidth="3" />
+          <ellipse cx="74" cy="173" rx="9.5" ry="5" fill="#6D4C41" stroke="#3B2E5A" strokeWidth="3" />
+          {/* blue uniform shirt */}
+          <rect x="38" y="56" width="46" height="56" rx="14" fill="#29B6F6" stroke="#3B2E5A" strokeWidth="3.5" />
+          <path d="M61 62 L61 110" stroke="#3B2E5A" strokeWidth="2.2" opacity="0.4" />
+          {/* post bag (کیف پست): letter peeking, satchel body, strap */}
+          <rect x="14" y="88" width="20" height="14" rx="3" fill="#FAFAFA" stroke="#3B2E5A" strokeWidth="2.4" transform="rotate(-10 24 95)" />
+          <path d="M15.5 89 L23.5 96 L31.5 88" fill="none" stroke="#EF6C00" strokeWidth="2" transform="rotate(-10 24 95)" />
+          <rect x="8" y="96" width="40" height="32" rx="8" fill="#A97142" stroke="#3B2E5A" strokeWidth="3.5" />
+          <path d="M8 106 Q28 114 48 106" fill="none" stroke="#3B2E5A" strokeWidth="2.4" />
+          <circle cx="36" cy="112" r="3.4" fill="#FFD154" stroke="#3B2E5A" strokeWidth="2" />
+          <path d="M76 62 L46 96" stroke="#8D6E63" strokeWidth="6" strokeLinecap="round" />
+          {/* left arm resting on the bag */}
+          <path d="M40 64 Q26 72 27 86" fill="none" stroke="#3B2E5A" strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M40 64 Q26 72 27 86" fill="none" stroke="#29B6F6" strokeWidth="4.6" strokeLinecap="round" />
+          <circle cx="28" cy="90" r="5" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.8" />
+          {/* right arm: waves when everything is delivered */}
           {waving || done ? (
-            <path d="M40 64 q-18 -10 -20 -28" fill="none" stroke="#3B2E5A" strokeWidth="6" strokeLinecap="round" style={{ animation: "bob 1s ease-in-out infinite" }} />
+            <g style={{ animation: "bob 1s ease-in-out infinite", transformOrigin: "80px 66px" }}>
+              <path d="M82 64 Q96 56 98 40" fill="none" stroke="#3B2E5A" strokeWidth="7.5" strokeLinecap="round" />
+              <path d="M82 64 Q96 56 98 40" fill="none" stroke="#29B6F6" strokeWidth="4.6" strokeLinecap="round" />
+              <circle cx="98.5" cy="36" r="5" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.8" />
+            </g>
           ) : (
-            <path d="M40 64 q-12 6 -12 18" fill="none" stroke="#3B2E5A" strokeWidth="6" strokeLinecap="round" />
+            <>
+              <path d="M82 64 Q94 72 94 84" fill="none" stroke="#3B2E5A" strokeWidth="7.5" strokeLinecap="round" />
+              <path d="M82 64 Q94 72 94 84" fill="none" stroke="#29B6F6" strokeWidth="4.6" strokeLinecap="round" />
+              <circle cx="94" cy="87" r="5" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.8" />
+            </>
           )}
-          <path d="M76 64 q10 6 8 20" fill="none" stroke="#3B2E5A" strokeWidth="6" strokeLinecap="round" />
-          <path d="M48 104 l-4 46 M68 104 l4 46" stroke="#3B2E5A" strokeWidth="6" strokeLinecap="round" />
+          {/* head */}
+          <circle cx="61" cy="34" r="23" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="3.5" />
+          {/* postman cap */}
+          <path d="M38 28 Q38 8 61 8 Q84 8 84 28 Q61 20 38 28 Z" fill="#455A64" stroke="#3B2E5A" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M36 27 Q61 19 86 27 L86 32 Q61 24 36 32 Z" fill="#546E7A" stroke="#3B2E5A" strokeWidth="2.8" strokeLinejoin="round" />
+          <circle cx="61" cy="15" r="3.4" fill="#FFD154" stroke="#3B2E5A" strokeWidth="2" />
+          {/* face */}
+          <circle cx="53" cy="36" r="2.8" fill="#3B2E5A" />
+          <circle cx="69" cy="36" r="2.8" fill="#3B2E5A" />
+          <circle cx="53.9" cy="35" r="1.1" fill="#FAFAFA" />
+          <circle cx="69.9" cy="35" r="1.1" fill="#FAFAFA" />
+          {all || done ? (
+            <path d="M52 46 Q61 55 70 46" fill="none" stroke="#3B2E5A" strokeWidth="3" strokeLinecap="round" />
+          ) : (
+            <path d="M53 47 Q61 51 69 47" fill="none" stroke="#3B2E5A" strokeWidth="2.8" strokeLinecap="round" />
+          )}
+          <circle cx="45" cy="42" r="4" fill="#FFB3BE" opacity="0.8" />
+          <circle cx="77" cy="42" r="4" fill="#FFB3BE" opacity="0.8" />
         </svg>
       </div>
 

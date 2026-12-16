@@ -92,8 +92,9 @@ export default function Level192({ lang, solved, onSolved, onMistake, onProgress
 
   return (
     <Scene bg="linear-gradient(180deg,#E4DEF2 0%,#D6CDE8 100%)">
-      {/* teacher desk (far side) with the basket */}
-      <div className="absolute" style={{ left: "5%", top: "6%", width: "34%" }}>
+      {/* teacher desk (far side) with the basket — moved lower so the desk
+          and the bobbing basket above it both stay fully visible */}
+      <div className="absolute" style={{ left: "5%", top: "15%", width: "34%" }}>
         <svg viewBox="0 0 140 70" className="block w-full" aria-hidden>
           <rect x="4" y="10" width="132" height="16" rx="8" fill="#A97142" stroke="#3B2E5A" strokeWidth="3.2" />
           <rect x="16" y="26" width="12" height="40" rx="6" fill="#8C5A2B" stroke="#3B2E5A" strokeWidth="2.8" />
@@ -115,7 +116,7 @@ export default function Level192({ lang, solved, onSolved, onMistake, onProgress
             className="absolute cursor-grab"
             style={{
               left: "18%",
-              top: "-58%",
+              top: "-46%",
               width: "62%",
               touchAction: "none",
               zIndex: drag ? 50 : 40,

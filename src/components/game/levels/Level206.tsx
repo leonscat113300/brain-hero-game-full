@@ -103,15 +103,43 @@ export default function Level206({ lang, solved, onSolved, onMistake, onProgress
     <Scene bg="linear-gradient(180deg,#E7F4F2 0%,#DCEDE9 100%)">
       {/* scientist with goggles */}
       <div className="absolute" style={{ left: "4%", top: "8%", width: "16%" }} aria-hidden>
-        <svg viewBox="0 0 60 92" className="block w-full">
-          <rect x="20" y="66" width="7" height="22" rx="3.5" fill="#3B2E5A" opacity="0.2" />
-          <rect x="33" y="66" width="7" height="22" rx="3.5" fill="#3B2E5A" opacity="0.2" />
-          <rect x="14" y="34" width="32" height="36" rx="13" fill="#FFD154" stroke="#3B2E5A" strokeWidth="3" />
-          <circle cx="30" cy="19" r="13" fill="#F6C79A" stroke="#3B2E5A" strokeWidth="3" />
-          <rect x="16" y="12" width="28" height="10" rx="5" fill="#B0BEC5" stroke="#3B2E5A" strokeWidth="2.4" />
-          <circle cx="25" cy="22" r="2.3" fill="#3B2E5A" />
-          <circle cx="35" cy="22" r="2.3" fill="#3B2E5A" />
-          <path d="M26 28 q4 4 8 0" fill="none" stroke="#3B2E5A" strokeWidth="2.2" strokeLinecap="round" />
+        <svg viewBox="0 0 90 138" className="block w-full">
+          {/* ground shadow */}
+          <ellipse cx="45" cy="132" rx="24" ry="4.5" fill="#3B2E5A" opacity="0.14" />
+          {/* legs + shoes */}
+          <path d="M37 92 L37 124 M53 92 L53 124" stroke="#3B2E5A" strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M37 92 L37 122 M53 92 L53 122" stroke="#33205E" strokeWidth="4.4" strokeLinecap="round" />
+          <ellipse cx="35.5" cy="127" rx="8" ry="4.6" fill="#455A64" stroke="#3B2E5A" strokeWidth="3" />
+          <ellipse cx="54.5" cy="127" rx="8" ry="4.6" fill="#455A64" stroke="#3B2E5A" strokeWidth="3" />
+          {/* yellow shirt */}
+          <rect x="28" y="48" width="34" height="46" rx="13" fill="#FFD154" stroke="#3B2E5A" strokeWidth="4" />
+          <path d="M37 48 L45 58 L53 48" fill="none" stroke="#3B2E5A" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="45" cy="68" r="1.8" fill="#3B2E5A" opacity="0.55" />
+          <circle cx="45" cy="78" r="1.8" fill="#3B2E5A" opacity="0.55" />
+          {/* head */}
+          <circle cx="45" cy="26" r="18" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="4.5" />
+          {/* hair */}
+          <path d="M27 24 Q26 8 45 8 Q64 8 63 24 Q58 16 45 16 Q32 16 27 24 Z" fill="#4E342E" stroke="#3B2E5A" strokeWidth="2.8" />
+          {/* safety goggles over the eyes */}
+          <circle cx="37" cy="28" r="6.8" fill="#E1F5FE" opacity="0.9" stroke="#3B2E5A" strokeWidth="2.8" />
+          <circle cx="53" cy="28" r="6.8" fill="#E1F5FE" opacity="0.9" stroke="#3B2E5A" strokeWidth="2.8" />
+          <path d="M43.8 28 L46.2 28" stroke="#3B2E5A" strokeWidth="3" strokeLinecap="round" />
+          <path d="M30.2 27 L27.4 22.6 M59.8 27 L62.6 22.6" stroke="#3B2E5A" strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="37" cy="28" r="2.5" fill="#3B2E5A" />
+          <circle cx="53" cy="28" r="2.5" fill="#3B2E5A" />
+          <circle cx="38" cy="27" r="1" fill="#FAFAFA" />
+          <circle cx="54" cy="27" r="1" fill="#FAFAFA" />
+          {/* smile + blush */}
+          <path d="M39 41 Q45 46 51 41" fill="none" stroke="#3B2E5A" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="31" cy="36" r="3.2" fill="#FFB3BE" opacity="0.8" />
+          <circle cx="59" cy="36" r="3.2" fill="#FFB3BE" opacity="0.8" />
+          {/* arms: presenting the hot bowl */}
+          <path d="M30 56 Q22 62 24 72" fill="none" stroke="#3B2E5A" strokeWidth="8" strokeLinecap="round" />
+          <path d="M30 56 Q22 62 24 72" fill="none" stroke="#FFD154" strokeWidth="4.8" strokeLinecap="round" />
+          <circle cx="24.5" cy="75" r="4.8" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.8" />
+          <path d="M60 56 Q72 54 78 44" fill="none" stroke="#3B2E5A" strokeWidth="8" strokeLinecap="round" />
+          <path d="M60 56 Q72 54 78 44" fill="none" stroke="#FFD154" strokeWidth="4.8" strokeLinecap="round" />
+          <circle cx="79.5" cy="41.5" r="4.8" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.8" />
         </svg>
       </div>
 

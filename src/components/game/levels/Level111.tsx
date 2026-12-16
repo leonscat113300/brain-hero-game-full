@@ -316,27 +316,49 @@ export default function Level111({ lang, solved, onSolved, onMistake, onProgress
       {/* landing spot for the snake (measured) */}
       <div ref={rightSpotRef} className="pointer-events-none absolute bottom-[9%] left-[71%] h-2 w-2" aria-hidden />
 
-      {/* stone wall with the narrow slit */}
+      {/* stone wall with the narrow slit — full-resolution rework:
+          the old render stretched a 120x400 viewBox to a 1:7 column so every
+          brick was squashed/distorted. Now the viewBox matches the real column
+          aspect (1:7.4) with 18 undistorted brick rows, a capping stone, per-brick
+          top highlights and an inner-shadowed slit that reads as cut-through. */}
       <div className="absolute left-[41%] top-0 z-10 h-full w-[18%]" aria-hidden>
-        <svg viewBox="0 0 120 400" preserveAspectRatio="none" className="h-full w-full">
-          {Array.from({ length: 9 }, (_, r) =>
+        <svg viewBox="0 0 120 800" preserveAspectRatio="none" className="h-full w-full">
+          {/* cap stone */}
+          <rect x="-3" y="0" width="126" height="26" rx="9" fill="#B9B2CB" stroke="#3B2E5A" strokeWidth="4" />
+          <rect x="8" y="30" width="104" height="7" rx="3.5" fill="#3B2E5A" opacity="0.14" />
+          {/* 18 staggered brick rows, height 42 each: 30 + 18*42 = 786 + base */}
+          {Array.from({ length: 18 }, (_, r) =>
             [0, 1, 2].map((c) => (
-              <rect
-                key={`b${r}-${c}`}
-                x={(r % 2 === 0 ? 0 : -30) + c * 60 - 4}
-                y={r * 44 + 2}
-                width={56}
-                height={40}
-                rx={8}
-                fill={(r + c) % 2 === 0 ? "#D8D4E4" : "#CFCADE"}
-                stroke="#3B2E5A"
-                strokeWidth={3}
-              />
+              <g key={`b${r}-${c}`}>
+                <rect
+                  x={(r % 2 === 0 ? 0 : -30) + c * 60 - 4}
+                  y={30 + r * 42 + 2}
+                  width={56}
+                  height={38}
+                  rx={7}
+                  fill={(r + c) % 2 === 0 ? "#D8D4E4" : "#CFCADE"}
+                  stroke="#3B2E5A"
+                  strokeWidth={3}
+                />
+                {/* brick top highlight for depth */}
+                <rect
+                  x={(r % 2 === 0 ? 0 : -30) + c * 60 - 4 + 6}
+                  y={30 + r * 42 + 6}
+                  width={44}
+                  height={6}
+                  rx={3}
+                  fill="#F1EEF8"
+                  opacity={0.65}
+                />
+              </g>
             ))
           )}
-          <ellipse cx="60" cy="396" rx="58" ry="7" fill="#3B2E5A" opacity="0.15" />
-          {/* the narrow vertical slit */}
-          <rect x="52" y="168" width="16" height="124" rx="8" fill="#33205E" stroke="#3B2E5A" strokeWidth="3" />
+          {/* base course */}
+          <rect x="-3" y="788" width="126" height="14" fill="#C4BDd6" stroke="#3B2E5A" strokeWidth="4" />
+          <ellipse cx="60" cy="795" rx="58" ry="7" fill="#3B2E5A" opacity="0.15" />
+          {/* the narrow vertical slit with inner shadow so it reads cut-through */}
+          <rect x="52" y="336" width="16" height="248" rx="8" fill="#33205E" stroke="#3B2E5A" strokeWidth="3" />
+          <rect x="56" y="344" width="4" height="232" rx="2" fill="#1D1436" opacity="0.8" />
         </svg>
       </div>
       {/* drop target over the slit */}

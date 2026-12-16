@@ -23,10 +23,23 @@ const PAUSE_MS = 1700;
 const MOVE_MS = 850;
 
 function FishShadowSvg() {
+  /* full, clearly-readable fish shadow (was a plain blob + triangle):
+     rounded body, forked tail fin, dorsal + pectoral fins, tiny eye —
+     still dark like a silhouette under ice, but unmistakably a fish */
   return (
-    <svg viewBox="0 0 70 34" className="block h-full w-full" aria-hidden>
-      <ellipse cx="30" cy="17" rx="24" ry="11" fill="#2E2547" opacity="0.75" />
-      <path d="M52 17 L68 6 L64 17 L68 28 Z" fill="#2E2547" opacity="0.75" className="l138-fish-tail" />
+    <svg viewBox="0 0 90 40" className="block h-full w-full" aria-hidden>
+      {/* tail fin (behind body) */}
+      <path d="M66 20 L88 6 L82 20 L88 34 Z" fill="#2E2547" className="l138-fish-tail" />
+      {/* dorsal fin */}
+      <path d="M28 9 Q38 0 48 8 Z" fill="#2E2547" />
+      {/* body */}
+      <ellipse cx="36" cy="20" rx="32" ry="13" fill="#2E2547" />
+      {/* belly curve highlight keeps the silhouette readable */}
+      <path d="M14 24 Q36 32 62 23" fill="none" stroke="#4A4070" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+      {/* pectoral fin */}
+      <path d="M40 24 Q46 32 54 28 Z" fill="#2E2547" />
+      {/* head + eye */}
+      <circle cx="12" cy="17" r="2.4" fill="#BFE7F5" opacity="0.9" />
     </svg>
   );
 }
@@ -190,11 +203,11 @@ export default function Level138({ lang, solved, onSolved, onMistake, onProgress
       <div className="absolute inset-x-0" style={{ top: "34%", bottom: "22%", background: "linear-gradient(180deg,#1EC8CF 0%,#2FA898 100%)", borderRadius: 18 }}>
         {/* the moving fish shadow (gentle bob + wagging tail) */}
         <div
-          className="absolute w-[16%]"
+          className="absolute w-[19%]"
           style={{
             left: `${shadowLeft}%`,
-            top: "18%",
-            height: "9%",
+            top: "17%",
+            height: "11%",
             transition: paused ? undefined : `left ${MOVE_MS}ms ease`,
             opacity: openHole !== null ? 0.25 : 1,
           }}

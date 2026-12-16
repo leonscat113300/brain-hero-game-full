@@ -11,7 +11,12 @@ import { Scene, sfx } from "./shared";
 /* DOCX solution: «آینهٔ روبه‌رو را لمس کن تا تصویر واقعی در خروجی        */
 /* آشکار شود.» / "Touch the facing mirror to reveal the real image at   */
 /* the exit."                                                           */
-/* Mechanic: Mirror-Touch Reveal (medium).                              */
+/* Mechanic: Mirror-Touch Reveal (medium → harder). The corridor is now
+   full of convincing deceivers: 4 nested reflection frames (one of them
+   reflects a tempting amber DOOR), plus a second dull side-wall mirror
+   that does NOT show the character's reflection. Only the BIG facing
+   mirror — the one that clearly reflects the character — reveals the
+   real exit. Wrong taps give explanatory, throttled feedback.          */
 /* SCENE: corridor of 4 nested door frames receding to the right at     */
 /* x 320/430/540/650 (y 240), each smaller + more transparent with a    */
 /* faint mirrored mini copy of the character inside ("infinite room");  */
@@ -113,6 +118,28 @@ function MirrorArt() {
   );
 }
 
+/* the dull side-wall DECOY mirror: same silvery frame, but its glass
+   only reflects the corridor's empty frames — never the character */
+function FakeMirrorArt() {
+  return (
+    <svg viewBox="0 0 130 220" className="block h-full w-full" aria-hidden>
+      <rect x="8" y="8" width="114" height="204" rx="26" fill="#C9D4DC" stroke="#8FA1B3" strokeWidth="7" />
+      <rect x="21" y="21" width="88" height="178" rx="18" fill="#DDE6EC" />
+      {/* reflection of the nested corridor frames (no character!) */}
+      <g opacity="0.8">
+        <rect x="38" y="118" width="54" height="66" rx="8" fill="none" stroke="#B9C6D2" strokeWidth="5" />
+        <rect x="50" y="132" width="30" height="40" rx="5" fill="none" stroke="#C7D2DC" strokeWidth="3" strokeDasharray="4 4" />
+        <rect x="52" y="66" width="26" height="32" rx="5" fill="none" stroke="#C0CCD7" strokeWidth="4" />
+        <rect x="60" y="36" width="14" height="18" rx="4" fill="none" stroke="#C7D2DC" strokeWidth="3" />
+      </g>
+      <path d="M 34 92 L 58 60" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity="0.35" />
+      {/* faint gray glints instead of gold sparkles */}
+      <circle cx="92" cy="52" r="3" fill="#E3EBF1" />
+      <circle cx="40" cy="160" r="2.6" fill="#E3EBF1" />
+    </svg>
+  );
+}
+
 /* animated crack lines drawn across the mirror glass */
 function CracksArt() {
   const paths = [
@@ -165,6 +192,7 @@ export default function Level475({ lang, solved, onSolved, onMistake, onProgress
   const [charGone, setCharGone] = useState(() => solved);
   const [celebrate, setCelebrate] = useState(() => solved);
   const [toast, setToast] = useState<{ fa: string; en: string } | null>(null);
+  const [fakeWobble, setFakeWobble] = useState(false);
   const lastWrongRef = useRef(0);
   const winRef = useRef(false);
   const timers = useRef<number[]>([]);
@@ -202,7 +230,21 @@ export default function Level475({ lang, solved, onSolved, onMistake, onProgress
   /* tapping a nested frame = just a reflection (throttled mistake) */
   function tapFrame() {
     if (solved || winRef.current || phase !== "idle") return;
-    wrong({ fa: "", en: "" });
+    wrong({
+      fa: "این‌ها فقط بازتاب‌اند؛ آینهٔ بزرگ را لمس کن!",
+      en: "Those are only reflections; touch the big facing mirror!",
+    });
+  }
+
+  /* the dull side mirror is a decoy: it reflects the corridor, not you */
+  function tapFakeMirror() {
+    if (solved || winRef.current || phase !== "idle") return;
+    setFakeWobble(true);
+    timers.current.push(window.setTimeout(() => setFakeWobble(false), 600));
+    wrong({
+      fa: "این آینه هم بازتاب است؛ تصویر تو در آن نیست!",
+      en: "That mirror is a reflection too; your image isn't in it!",
+    });
   }
 
   /* touching the big mirror reveals the real exit */
@@ -264,6 +306,7 @@ export default function Level475({ lang, solved, onSolved, onMistake, onProgress
         @keyframes l475-twinkle { from { opacity: .25; transform: scale(.7); } to { opacity: 1; transform: scale(1.15); } }
         @keyframes l475-crack { to { stroke-dashoffset: 0; } }
         @keyframes l475-flash { 0% { opacity: 0; } 25% { opacity: .95; } 100% { opacity: 0; } }
+        @keyframes l475-no { 0%,100% { transform: translate(-50%, -50%) rotate(0); } 25% { transform: translate(-50%, -50%) rotate(-5deg); } 60% { transform: translate(-50%, -50%) rotate(5deg); } }
         @keyframes l475-hop { 0%,100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -58%); } }
       `}</style>
 
@@ -319,7 +362,8 @@ export default function Level475({ lang, solved, onSolved, onMistake, onProgress
         >
           <div style={{ width: "100%", height: "100%", position: "relative", animation: hlFrames && !hidden[i] ? `l475-hint-soft 1.2s ease-in-out ${hintPulse}` : undefined }}>
             <FrameArt />
-            {/* faint mirrored mini copy of the character inside the frame */}
+            {/* faint mirrored mini copy of the character inside the frame —
+                EXCEPT frame 3, which deceptively reflects an amber door */}
             <div
               className="absolute"
               aria-hidden
@@ -332,11 +376,43 @@ export default function Level475({ lang, solved, onSolved, onMistake, onProgress
                 opacity: 0.5,
               }}
             >
-              <CharacterArt />
+              {i === 2 ? (
+                <div style={{ height: "100%", aspectRatio: "130 / 220", margin: "0 auto", opacity: 0.85 }}>
+                  <DoorArt />
+                </div>
+              ) : (
+                <CharacterArt />
+              )}
             </div>
           </div>
         </div>
       ))}
+
+      {/* the DECOY side-wall mirror (dull, reflects only the corridor —
+          tapping it is a throttled mistake; it dims once the door shows) */}
+      <div
+        className="absolute"
+        role={revealing ? undefined : "button"}
+        aria-label={fa ? "آینهٔ دیگر" : "the odd mirror"}
+        onClick={tapFakeMirror}
+        style={{
+          left: `${pctX(95)}%`,
+          top: `${pctY(150)}%`,
+          width: "10%",
+          minWidth: 80,
+          aspectRatio: "130 / 220",
+          transform: "translate(-50%, -50%)",
+          zIndex: 16,
+          opacity: doorShown ? 0.14 : 1,
+          transition: "opacity .6s ease",
+          cursor: revealing ? "default" : "pointer",
+          pointerEvents: revealing ? "none" : "auto",
+          filter: "drop-shadow(0 6px 10px rgba(0,0,0,.14))",
+          animation: fakeWobble ? "l475-no .55s ease both" : undefined,
+        }}
+      >
+        <FakeMirrorArt />
+      </div>
 
       {/* the real amber door, fading in behind the mirror */}
       <div
@@ -381,6 +457,22 @@ export default function Level475({ lang, solved, onSolved, onMistake, onProgress
       >
         <div style={{ width: "100%", height: "100%", position: "relative", animation: hlMirror ? `l475-hint${hlMirrorStrong ? "-strong" : ""} 1.1s ease-in-out ${hintPulse}` : undefined }}>
           <MirrorArt />
+          {/* the fair tell: the BIG mirror clearly reflects the character —
+              the dull side mirror and the faint frames never do */}
+          <div
+            className="absolute"
+            aria-hidden
+            style={{
+              left: "50%",
+              bottom: "9%",
+              height: "40%",
+              aspectRatio: "100 / 140",
+              transform: "translateX(-50%) scaleX(-1)",
+              opacity: 0.75,
+            }}
+          >
+            <CharacterArt />
+          </div>
           {flash && <CracksArt />}
           {flash && !solved && (
             <div

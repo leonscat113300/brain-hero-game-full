@@ -14,6 +14,10 @@ import { Scene, sfx } from "./shared";
 /* decorative!» is a lie), door 3 has fresh footprints leading to it   */
 /* (so «the exit is behind me; the footprints reach me» is TRUE).      */
 /* Mechanic: Statement-Sign Consistency Pick (medium). Final Trial.    */
+/* SCENE (rebuilt): a torch-lit castle corridor — pastel brick wall,   */
+/* flagstone floor, three arched wooden doors with iron hinges; a      */
+/* cobweb + spider on door 1, a heavy chained padlock on door 2, and   */
+/* fresh footprints leading to door 3 (which glows open on win).       */
 /* INTERACTION: tap a door — wrong doors get contradiction toasts,     */
 /* the consistent door opens with light.                               */
 /* WIN: light burst in door 3, banner + confetti. hintPulse: door 3.   */
@@ -24,6 +28,7 @@ import { Scene, sfx } from "./shared";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#827717", "#FFD154", "#C9A227", "#AFA02C"];
+const INK = "#3B2E5A";
 
 const DOORS = [
   {
@@ -94,15 +99,26 @@ export default function Level551({ lang, solved, onSolved, onMistake, onProgress
   return (
     <Scene bg="#F4F1DC">
       <style>{`
-        @keyframes l551-hint { 0%,100% { box-shadow: 0 0 3px rgba(255,209,84,.4); } 50% { box-shadow: 0 0 18px #FFD154; } }
+        @keyframes l551-hint { 0%,100% { box-shadow: 0 0 3px rgba(59,46,90,.4); } 50% { box-shadow: 0 0 18px #FFD154; } }
         @keyframes l551-glow { 0%,100% { opacity: .55; } 50% { opacity: .95; } }
       `}</style>
 
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="6" y="6" width="888" height="448" rx="30" fill="#E7E2C8" stroke="#827717" strokeWidth="7" />
-          {/* floor */}
+          <rect x="6" y="6" width="888" height="448" rx="30" fill="#E7E2C8" stroke={INK} strokeWidth="7" />
+          {/* brick wall */}
+          {Array.from({ length: 5 }, (_, r) =>
+            Array.from({ length: 7 }, (_, c) => (
+              <rect key={`br${r}-${c}`} x={16 + c * 126 + (r % 2) * 63} y={18 + r * 58} width="118" height="52" rx="8" fill="#F1ECDC" opacity="0.8" />
+            ))
+          )}
+          {/* floor of flagstones */}
           <rect x="6" y="318" width="888" height="136" rx="24" fill="#D9CFA6" />
+          {Array.from({ length: 3 }, (_, r) =>
+            Array.from({ length: 8 }, (_, c) => (
+              <rect key={`fg${r}-${c}`} x={18 + c * 110 + (r % 2) * 55} y={326 + r * 42} width="100" height="36" rx="8" fill="#D2C795" />
+            ))
+          )}
 
           {DOORS.map((d, i) => {
             const x1 = d.x - 55;
@@ -110,39 +126,60 @@ export default function Level551({ lang, solved, onSolved, onMistake, onProgress
             const open = i === 2 && celebrate;
             return (
               <g key={`d${i}`}>
-                {/* frame */}
-                <path d={`M ${x1} 318 L ${x1} 210 Q ${x1} 178 ${d.x - 30} 178 L ${d.x + 30} 178 Q ${x2} 178 ${x2} 210 L ${x2} 318 Z`} fill={open ? "#FFD154" : "#8D6E3F"} stroke="#5d4700" strokeWidth="6" />
-                {/* inner panel */}
-                <path d={`M ${x1 + 10} 318 L ${x1 + 10} 214 Q ${x1 + 10} 188 ${d.x - 22} 188 L ${d.x + 22} 188 Q ${x2 - 10} 188 ${x2 - 10} 214 L ${x2 - 10} 318 Z`} fill={open ? "#FFE792" : "#A5814F"} stroke="#5d4700" strokeWidth="3" style={open ? { animation: "l551-glow 1.2s ease-in-out infinite" } : undefined} />
-                {/* panels lines */}
+                {/* arch frame */}
+                <path d={`M ${x1} 318 L ${x1} 212 Q ${x1} 172 ${d.x - 32} 172 L ${d.x + 32} 172 Q ${x2} 172 ${x2} 212 L ${x2} 318 Z`} fill={open ? "#FFD154" : "#8D6E3F"} stroke="#5d4700" strokeWidth="6" />
+                {/* inner plank panel */}
+                <path d={`M ${x1 + 11} 318 L ${x1 + 11} 216 Q ${x1 + 11} 184 ${d.x - 24} 184 L ${d.x + 24} 184 Q ${x2 - 11} 184 ${x2 - 11} 216 L ${x2 - 11} 318 Z`} fill={open ? "#FFE792" : "#A5814F"} stroke="#5d4700" strokeWidth="3" style={open ? { animation: "l551-glow 1.2s ease-in-out infinite" } : undefined} />
+                {/* plank lines + iron hinges */}
                 {!open && (
-                  <g stroke="#7A5F38" strokeWidth="3">
-                    <line x1={d.x - 26} y1="196" x2={d.x - 26} y2="310" />
-                    <line x1={d.x + 26} y1="196" x2={d.x + 26} y2="310" />
+                  <g>
+                    <g stroke="#7A5F38" strokeWidth="3">
+                      <line x1={d.x - 26} y1="196" x2={d.x - 26} y2="310" />
+                      <line x1={d.x + 26} y1="196" x2={d.x + 26} y2="310" />
+                      <line x1={x1 + 11} y1="236" x2={x2 - 11} y2="236" />
+                      <line x1={x1 + 11} y1="282" x2={x2 - 11} y2="282" />
+                    </g>
+                    <rect x={x1 + 5} y="224" width="16" height="9" rx="3" fill="#5d4700" />
+                    <rect x={x2 - 21} y="224" width="16" height="9" rx="3" fill="#5d4700" />
+                    <rect x={x1 + 5} y="298" width="16" height="9" rx="3" fill="#5d4700" />
+                    <rect x={x2 - 21} y="298" width="16" height="9" rx="3" fill="#5d4700" />
                   </g>
                 )}
                 {/* knob */}
                 <circle cx={d.x + 34} cy="250" r="7" fill="#FFD154" stroke="#C9A227" strokeWidth="3" />
 
-                {/* door 1 cobweb */}
+                {/* door 1 cobweb + spider */}
                 {i === 0 && (
-                  <g stroke="#EDE6D2" strokeWidth="2.5" fill="none">
-                    <line x1={x1} y1="178" x2={x1 + 34} y2="212" />
-                    <line x1={x1} y1="178" x2={x1 + 18} y2="226" />
-                    <line x1={x1} y1="178" x2={x1 + 38} y2="192" />
-                    <path d={`M ${x1 + 12} 190 Q ${x1 + 20} 196 ${x1 + 24} 206`} />
-                    <path d={`M ${x1 + 22} 186 Q ${x1 + 28} 194 ${x1 + 30} 202`} />
-                    <path d={`M ${x1 + 30} 182 Q ${x1 + 34} 186 ${x1 + 36} 190`} />
-                    <circle cx={x1 + 26} cy="208" r="5" fill="#EDE6D2" stroke="none" />
+                  <g>
+                    <g stroke="#EDE6D2" strokeWidth="2.5" fill="none">
+                      <line x1={x1} y1="172" x2={x1 + 40} y2="214" />
+                      <line x1={x1} y1="172" x2={x1 + 20} y2="230" />
+                      <line x1={x1} y1="172" x2={x1 + 44} y2="188" />
+                      <path d={`M ${x1 + 14} 186 Q ${x1 + 24} 194 ${x1 + 28} 206`} />
+                      <path d={`M ${x1 + 26} 180 Q ${x1 + 34} 190 ${x1 + 36} 200`} />
+                      <path d={`M ${x1 + 34} 176 Q ${x1 + 40} 182 ${x1 + 42} 188`} />
+                    </g>
+                    <g>
+                      <circle cx={x1 + 30} cy="210" r="6" fill={INK} />
+                      <circle cx={x1 + 30} cy="204" r="3.5" fill={INK} />
+                      <g stroke={INK} strokeWidth="1.6" strokeLinecap="round">
+                        <line x1={x1 + 25} y1="206" x2={x1 + 18} y2="200" />
+                        <line x1={x1 + 25} y1="212" x2={x1 + 18} y2="218" />
+                        <line x1={x1 + 35} y1="206" x2={x1 + 42} y2="200" />
+                        <line x1={x1 + 35} y1="212" x2={x1 + 42} y2="218" />
+                      </g>
+                    </g>
                   </g>
                 )}
 
-                {/* door 2 padlock */}
+                {/* door 2 heavy chained padlock */}
                 {i === 1 && (
                   <g>
-                    <path d={`M ${d.x - 12} 262 v -14 q 0 -12 12 -12 q 12 0 12 12 v 14`} fill="none" stroke="#5d4700" strokeWidth="7" />
-                    <rect x={d.x - 20} y="262" width="40" height="30" rx="8" fill="#FFD154" stroke="#C9A227" strokeWidth="4" />
-                    <circle cx={d.x} cy="276" r="5" fill="#5d4700" />
+                    <path d={`M ${d.x - 26} 258 q 26 14 52 0`} fill="none" stroke="#5d4700" strokeWidth="8" strokeLinecap="round" />
+                    <path d={`M ${d.x - 12} 274 v -12 q 0 -12 12 -12 q 12 0 12 12 v 12`} fill="none" stroke="#5d4700" strokeWidth="7" />
+                    <rect x={d.x - 20} y="274" width="40" height="30" rx="8" fill="#FFD154" stroke="#C9A227" strokeWidth="4" />
+                    <circle cx={d.x} cy="288" r="5" fill="#5d4700" />
+                    <rect x={d.x - 6} y="283" width="12" height="9" rx="3" fill="none" stroke="#5d4700" strokeWidth="2.5" />
                   </g>
                 )}
 
@@ -158,6 +195,14 @@ export default function Level551({ lang, solved, onSolved, onMistake, onProgress
             );
           })}
 
+          {/* wall torches */}
+          {[92, 808].map((tx, k) => (
+            <g key={`tr${k}`}>
+              <rect x={tx - 5} y="130" width="10" height="26" rx="4" fill="#8C5A2B" stroke={INK} strokeWidth="3" />
+              <ellipse cx={tx} cy="120" rx="9" ry="14" fill="#FFD154" stroke="#C9A227" strokeWidth="3" style={{ animation: "l551-glow 1.6s ease-in-out infinite" }} />
+            </g>
+          ))}
+
           {/* footprints leading to door 3 */}
           {[
             [420, 396, -30], [470, 380, -12], [520, 366, 0], [570, 356, 8], [620, 350, 14], [662, 346, 18],
@@ -168,6 +213,11 @@ export default function Level551({ lang, solved, onSolved, onMistake, onProgress
       </div>
 
       {/* question chip */}
+      <div className="pointer-events-none absolute" style={{ left: 0, right: 0, top: "3.5%", margin: "0 auto", width: "fit-content", zIndex: 16, whiteSpace: "nowrap" }} role="status">
+        <span className="block rounded-full px-4 py-1.5 text-xs font-black" style={{ background: "#FFF8E1", border: `3px solid ${INK}`, color: INK }} dir={fa ? "rtl" : "ltr"}>
+          {fa ? "کدام در جمله‌ای دارد که با محیطش سازگار است؟" : "Which door's claim matches the evidence?"}
+        </span>
+      </div>
 
       {/* door tap zones */}
       {DOORS.map((d, i) => (
@@ -193,8 +243,8 @@ export default function Level551({ lang, solved, onSolved, onMistake, onProgress
 
       {/* plaques */}
       {DOORS.map((d, i) => (
-        <div key={`pl${i}`} className="pointer-events-none absolute" style={{ left: `${pctX(d.x)}%`, top: `${pctY(372)}%`, width: 106, transform: "translate(-50%, -50%)", zIndex: 18 }} role="status">
-          <span className="block rounded-lg px-1 py-0.5 text-center text-[7px] font-black leading-[9px]" style={{ background: "#FFFDF5", border: "2px solid #827717", color: "#5a5233" }} dir={fa ? "rtl" : "ltr"}>
+        <div key={`pl${i}`} className="pointer-events-none absolute" style={{ left: `${pctX(d.x)}%`, top: `${pctY(372)}%`, width: 116, transform: "translate(-50%, -50%)", zIndex: 18 }} role="status">
+          <span className="block rounded-lg px-1 py-0.5 text-center text-[7.5px] font-black leading-[10px]" style={{ background: "#FFFDF5", border: "2px solid #827717", color: "#5a5233" }} dir={fa ? "rtl" : "ltr"}>
             {fa ? d.plaque.fa : d.plaque.en}
           </span>
         </div>

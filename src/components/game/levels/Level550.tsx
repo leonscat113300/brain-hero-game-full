@@ -10,8 +10,9 @@ import { num } from "@/lib/game/utils";
 /* «آزمون نهایی مغز متفکر؛ سه قفل با سه الگوی متفاوت را باز کن —        */
 /* اول الگوی عددی، سپس شکل هندسی و در پایان ترتیب منطقی.»               */
 /* Mechanic: Triple-Stage Lock Chain (special). Final Trial.            */
-/* SCENE: a vault door with three lock plates; the active stage shows   */
-/* its mini puzzle on the left panel:                                   */
+/* SCENE (rebuilt): a stone vault room; the vault door on the right     */
+/* carries three round lock dials that turn green one by one; the       */
+/* active stage shows its mini puzzle on a parchment panel on the left: */
 /*   1) numeric: 2,4,8,16,? → tap 32 (×2 pattern)                       */
 /*   2) geometric: △ □ ⬠ ? → tap hexagon (sides 3→4→5→6)                */
 /*   3) logical order: drag تخم→جوجه→مرغ into slots 1,2,3               */
@@ -24,6 +25,7 @@ import { num } from "@/lib/game/utils";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#827717", "#FFD154", "#C9A227", "#AFA02C"];
+const INK = "#3B2E5A";
 const SNAP_R = 46;
 
 type Kind = "egg" | "chick" | "hen";
@@ -104,10 +106,11 @@ export default function Level550({ lang, solved, onSolved, onMistake, onProgress
   }
 
   /* stage-3 drag */
+  /* the art field is the 96%-wide / 82%-tall inset rect: correct both axes */
   function toSvg(clientX: number, clientY: number) {
     const r = sceneRef.current?.getBoundingClientRect();
     if (!r) return { x: 0, y: 0 };
-    return { x: ((clientX - r.left) / r.width) * 900, y: ((clientY - r.top) / r.height) * 460 };
+    return { x: ((clientX - r.left) / r.width) * 900, y: ((clientY - r.top) / r.height) * 460 * (96 / 82) };
   }
 
   function tileDown(i: number, e: React.PointerEvent) {
@@ -179,22 +182,31 @@ export default function Level550({ lang, solved, onSolved, onMistake, onProgress
   return (
     <Scene bg="#F4F1DC">
       <style>{`
-        @keyframes l550-hint { 0%,100% { box-shadow: 0 0 3px rgba(255,209,84,.4); } 50% { box-shadow: 0 0 18px #FFD154; } }
+        @keyframes l550-hint { 0%,100% { box-shadow: 0 0 3px rgba(59,46,90,.4); } 50% { box-shadow: 0 0 18px #FFD154; } }
         @keyframes l550-shine { 0%,100% { opacity: .1; } 50% { opacity: .85; } }
       `}</style>
 
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }} ref={sceneRef}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="6" y="6" width="888" height="448" rx="30" fill="#FBF8EA" stroke="#827717" strokeWidth="7" />
-          {/* door frame */}
-          <rect x="636" y="86" width="168" height="330" rx="20" fill="#E7E2C8" stroke="#827717" strokeWidth="6" />
+          <rect x="6" y="6" width="888" height="448" rx="30" fill="#FBF8EA" stroke={INK} strokeWidth="7" />
+          {/* stone wall blocks */}
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2, 3, 4, 5].map((c) => (
+              <rect key={`sb${r}-${c}`} x={14 + c * 148 + (r % 2) * 74} y={20 + r * 34} width="140" height="30" rx="6" fill="#EFE8D8" opacity="0.7" />
+            ))
+          )}
+          {/* wooden floor */}
+          <rect x="10" y="418" width="880" height="36" fill="#D9C6A4" />
+          <line x1="10" y1="418" x2="890" y2="418" stroke="#B99F72" strokeWidth="4" />
+          {/* vault door frame */}
+          <rect x="630" y="80" width="180" height="340" rx="22" fill="#E7E2C8" stroke={INK} strokeWidth="6" />
           {/* light beam when open */}
           {doorOpen && <polygon points="700,100 740,100 820,430 620,430" fill="#FFD154" opacity="0.8" style={{ animation: "l550-shine 1.4s ease-in-out infinite" }} />}
-          {/* door plate */}
+          {/* door plate with three lock dials */}
           <g style={{ transform: doorOpen ? "translateX(46px)" : "translateX(0)", opacity: doorOpen ? 0.25 : 1, transition: "transform .9s ease, opacity .9s ease", transformBox: "view-box" }}>
-            <rect x="652" y="102" width="136" height="298" rx="14" fill="#C9A227" stroke="#827717" strokeWidth="5" />
+            <rect x="646" y="96" width="148" height="308" rx="16" fill="#C9A227" stroke={INK} strokeWidth="5" />
+            <rect x="658" y="108" width="124" height="284" rx="12" fill="none" stroke="#827717" strokeWidth="3" opacity="0.6" />
             {[140, 230, 320].map((y, i) => {
-              const done = stage > i + 1 || (i + 1 === stage && false);
               const solvedNow = stage > i + 1 || solved;
               return (
                 <g key={`lp${i}`}>
@@ -202,30 +214,34 @@ export default function Level550({ lang, solved, onSolved, onMistake, onProgress
                   {solvedNow ? (
                     <path d={`M ${710} ${y} l 7 8 14 -15`} fill="none" stroke="#FFF7DE" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
                   ) : (
-                    <circle cx="720" cy={y} r="8" fill="#5d4700" />
+                    <>
+                      <circle cx="720" cy={y} r="8" fill="#5d4700" />
+                      <path d={`M 702 ${y - 10} a 20 20 0 0 1 36 0`} fill="none" stroke="#FFF7DE" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+                    </>
                   )}
                 </g>
               );
             })}
           </g>
-          {/* stage panel */}
-          <rect x="96" y="86" width="500" height="330" rx="20" fill="#FFFDF5" stroke="#827717" strokeWidth="5" />
+          {/* stage panel — parchment on gold frame */}
+          <rect x="90" y="80" width="512" height="342" rx="22" fill="#C9A227" stroke={INK} strokeWidth="5" />
+          <rect x="100" y="90" width="492" height="322" rx="16" fill="#FFFDF5" stroke="#C9A227" strokeWidth="4" />
           {/* stage 1 sequence numbers */}
           {stage === 1 && (
             <g>
               {["2", "4", "8", "16"].map((v, i) => (
                 <g key={`n${i}`}>
-                  <rect x={150 + i * 92} y="130" width="66" height="44" rx="10" fill="#E7E2C8" stroke="#827717" strokeWidth="3.5" />
-                  <text x={183 + i * 92} y="158" fontSize="17" fontWeight="900" fill="#5d4700" textAnchor="middle">{v}</text>
+                  <rect x={150 + i * 92} y="130" width="66" height="44" rx="12" fill="#E7E2C8" stroke={INK} strokeWidth="3.5" />
+                  <text x={183 + i * 92} y="158" fontSize="17" fontWeight="900" fill={INK} textAnchor="middle">{v}</text>
                 </g>
               ))}
-              <rect x="518" y="130" width="52" height="44" rx="10" fill="#FFFDF5" stroke="#C9A227" strokeWidth="3.5" strokeDasharray="6 5" />
+              <rect x="518" y="130" width="52" height="44" rx="12" fill="#FFFDF5" stroke="#C9A227" strokeWidth="3.5" strokeDasharray="6 5" />
               <text x="544" y="158" fontSize="17" fontWeight="900" fill="#C9A227" textAnchor="middle">؟</text>
             </g>
           )}
           {/* stage 2 sequence shapes */}
           {stage === 2 && (
-            <g stroke="#827717" strokeWidth="3.5" fill="#E7E2C8">
+            <g stroke={INK} strokeWidth="3.5" strokeLinejoin="round">
               <polygon points="196,174 166,174 181,146" fill="none" />
               <rect x="256" y="146" width="28" height="28" fill="none" />
               <polygon points="350,146 366,158 360,176 340,176 334,158" fill="none" />
@@ -239,7 +255,7 @@ export default function Level550({ lang, solved, onSolved, onMistake, onProgress
               const t = slots[i] !== null ? orderTiles[slots[i] as number] : null;
               return (
                 <g key={`sl${i}`}>
-                  <rect x={sx - 34} y={131} width="68" height="68" rx="14" fill={t ? "transparent" : "#F7F4E4"} stroke={t ? "transparent" : "#C9A227"} strokeWidth="3.5" strokeDasharray={t ? undefined : "7 6"} />
+                  <rect x={sx - 34} y={131} width="68" height="68" rx="16" fill={t ? "transparent" : "#F7F4E4"} stroke={t ? "transparent" : "#C9A227"} strokeWidth="3.5" strokeDasharray={t ? undefined : "7 6"} />
                   <circle cx={sx - 24} cy={139} r="11" fill="#827717" />
                   <text x={sx - 24} y={144} fontSize="11" fontWeight="900" fill="#FFF7DE" textAnchor="middle">{num(i + 1, fa ? "fa" : "en")}</text>
                 </g>
@@ -277,26 +293,30 @@ export default function Level550({ lang, solved, onSolved, onMistake, onProgress
                   <svg viewBox="0 0 62 62" className="mx-auto h-[36px] w-[36px]" aria-hidden>
                     {t.kind === "egg" && (
                       <g>
-                        <ellipse cx="31" cy="30" rx="18" ry="23" fill="#FFFDF5" stroke="#B8B39B" strokeWidth="3.5" />
-                        <circle cx="25" cy="26" r="2" fill="#D9CFA6" />
-                        <circle cx="36" cy="34" r="2" fill="#D9CFA6" />
+                        <ellipse cx="31" cy="30" rx="17" ry="22" fill="#FFFDF5" stroke={INK} strokeWidth="3.5" />
+                        <path d="M 22 20 q 9 -6 18 0" fill="none" stroke="#D9CFA6" strokeWidth="2.5" strokeLinecap="round" />
+                        <circle cx="26" cy="28" r="1.8" fill="#D9CFA6" />
+                        <circle cx="35" cy="36" r="1.8" fill="#D9CFA6" />
                       </g>
                     )}
                     {t.kind === "chick" && (
                       <g>
-                        <circle cx="31" cy="32" r="20" fill="#FFD154" stroke="#C9A227" strokeWidth="3.5" />
-                        <polygon points="47,32 58,35 47,38" fill="#E0704A" />
-                        <circle cx="25" cy="27" r="2.5" fill="#4E342E" />
-                        <circle cx="34" cy="27" r="2.5" fill="#4E342E" />
+                        <circle cx="31" cy="32" r="19" fill="#FFD154" stroke={INK} strokeWidth="3.5" />
+                        <path d="M 46 30 l 10 3 -10 3 Z" fill="#E0704A" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+                        <circle cx="26" cy="27" r="2.5" fill={INK} />
+                        <circle cx="35" cy="27" r="2.5" fill={INK} />
+                        <path d="M 28 36 q 3 3 6 0" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+                        <path d="M 12 22 q -4 -6 2 -8" fill="none" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
                       </g>
                     )}
                     {t.kind === "hen" && (
                       <g>
-                        <circle cx="31" cy="34" r="21" fill="#B0714C" stroke="#827717" strokeWidth="3.5" />
-                        <path d="M 24 14 q 3 -7 6 0 q 3 -7 6 0 q 3 -6 5 1" fill="#D8544A" stroke="#A33830" strokeWidth="2" />
-                        <circle cx="24" cy="28" r="2.5" fill="#3E2723" />
-                        <circle cx="33" cy="28" r="2.5" fill="#3E2723" />
-                        <polygon points="44,34 56,37 44,40" fill="#E0A62B" />
+                        <ellipse cx="31" cy="36" rx="19" ry="15" fill="#B0714C" stroke={INK} strokeWidth="3.5" />
+                        <circle cx="18" cy="24" r="10" fill="#B0714C" stroke={INK} strokeWidth="3.5" />
+                        <path d="M 13 12 q 3 -6 6 0 q 3 -6 6 0 q 2 -5 5 1" fill="#D8544A" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+                        <circle cx="15" cy="23" r="2" fill={INK} />
+                        <path d="M 8 24 l -5 2 5 2 Z" fill="#E0A62B" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+                        <path d="M 26 50 v 5 M 36 50 v 5" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
                       </g>
                     )}
                   </svg>
@@ -351,7 +371,7 @@ export default function Level550({ lang, solved, onSolved, onMistake, onProgress
                 width: 62,
                 height: 34,
                 background: chip.ok ? "radial-gradient(circle at 34% 30%, #FFE792, #E0A62B 78%)" : "#E7E2C8",
-                border: "2.5px solid #827717",
+                border: `2.5px solid ${INK}`,
                 boxShadow: "0 2px 0 #a97f1c",
                 cursor: frozen ? "default" : "pointer",
               }}

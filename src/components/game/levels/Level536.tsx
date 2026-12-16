@@ -11,9 +11,11 @@ import { num } from "@/lib/game/utils";
 /* Solution: flip the box upside down; mid-flip the ball drops out of  */
 /* the bottom slit. The door never opens.                              */
 /* Mechanic: Drag-Rotate Box Flip (easy). Trap Hall.                   */
-/* SCENE: cardboard box on the floor; closed door with tag «بسته»,     */
-/* a slit on the bottom face and a porthole showing the ball inside;   */
-/* drag knob with a down-arrow beside the box.                         */
+/* SCENE (rebuilt): trap-hall room with wainscot, a sunny window and   */
+/* a potted plant; a kraft cardboard box on a striped rug — closed     */
+/* door with hinges + «بسته» tag, a porthole showing the ball inside   */
+/* and a slit on the bottom face; a round drag knob with a down-arrow  */
+/* beside the box.                                                     */
 /* INTERACTION: drag the knob downward → box rotates clockwise around  */
 /* its center while arcing upward (0..170°). Past 100° the ball slips  */
 /* out of the slit and bounces on the floor (progress 0.7). On release */
@@ -28,11 +30,22 @@ import { num } from "@/lib/game/utils";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#1B5E20", "#FFD154", "#F48FB1", "#7CB56B"];
+const INK = "#3B2E5A";
 
 /* box geometry in scene coords */
 const BOX = { x: 400, y: 200, w: 190, h: 150 }; /* top-left + size */
 const FLOOR_Y = 392; /* floor top in scene coords */
 const EXIT_ANGLE = 100; /* ball slips out past this tilt */
+
+function BallArt({ size, glow }: { size: number; glow?: boolean }) {
+  return (
+    <svg viewBox="0 0 40 40" width={size} height={size} className="block" aria-hidden>
+      <circle cx="20" cy="20" r="17" fill="#FFB84D" stroke={glow ? "#7CB56B" : INK} strokeWidth="3.5" style={glow ? { filter: "drop-shadow(0 0 10px #7CB56B)" } : undefined} />
+      <ellipse cx="14" cy="13" rx="4.5" ry="3" fill="rgba(255,255,255,.65)" transform="rotate(-24 14 13)" />
+      <path d="M 20 10 L 22.2 15.4 L 28 15.8 L 23.5 19.4 L 25 24.8 L 20 21.6 L 15 24.8 L 16.5 19.4 L 12 15.8 L 17.8 15.4 Z" fill="#E5493D" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function Level536({ lang, solved, onSolved, onMistake, onProgress, hintPulse }: LevelProps) {
   const fa = lang === "fa";
@@ -136,19 +149,33 @@ export default function Level536({ lang, solved, onSolved, onMistake, onProgress
   return (
     <Scene bg="#E6F2E6">
       <style>{`
-        @keyframes l536-hint { 0%,100% { filter: drop-shadow(0 0 3px rgba(255,209,84,.4)); } 50% { filter: drop-shadow(0 0 13px #FFD154); } }
+        @keyframes l536-hint { 0%,100% { filter: drop-shadow(0 0 3px rgba(59,46,90,.4)); } 50% { filter: drop-shadow(0 0 13px #FFD154); } }
         @keyframes l536-drop { 0% { transform: translate(-50%, calc(-50% - 96px)); } 52% { transform: translate(-50%, -50%); } 68% { transform: translate(-50%, calc(-50% - 15px)); } 82% { transform: translate(-50%, -50%); } 91% { transform: translate(-50%, calc(-50% - 6px)); } 100% { transform: translate(-50%, -50%); } }
         @keyframes l536-glow { 0%,100% { filter: drop-shadow(0 0 5px #7CB56B); } 50% { filter: drop-shadow(0 0 15px #7CB56B); } }
       `}</style>
 
-      {/* backdrop */}
+      {/* trap-hall backdrop */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="6" y="6" width="888" height="448" rx="30" fill="#E6F2E6" stroke="#7BAF80" strokeWidth="7" />
+          <rect x="6" y="6" width="888" height="448" rx="30" fill="#E6F2E6" stroke={INK} strokeWidth="7" />
+          {/* wainscot */}
+          <rect x="10" y="300" width="880" height="10" rx="5" fill="#CFE6D2" stroke={INK} strokeWidth="2.5" />
           {/* floor */}
           <rect x="30" y={FLOOR_Y} width="840" height="40" rx="12" fill="#CFE6D2" stroke="#7BAF80" strokeWidth="4" />
-          <path d="M 140 344 q 14 -10 28 0" fill="none" stroke="#B5CFB8" strokeWidth="3" />
-          <path d="M 700 354 q 14 -10 28 0" fill="none" stroke="#B5CFB8" strokeWidth="3" />
+          {/* striped rug under the box */}
+          <ellipse cx="500" cy="400" rx="210" ry="18" fill="#DFF0F7" stroke="#9CC4E0" strokeWidth="3" />
+          <line x1="310" y1="396" x2="690" y2="396" stroke="#9CC4E0" strokeWidth="3" />
+          <line x1="322" y1="404" x2="678" y2="404" stroke="#9CC4E0" strokeWidth="3" />
+          {/* sunny window */}
+          <rect x="120" y="60" width="130" height="96" rx="12" fill="#FFFDF5" stroke={INK} strokeWidth="5" />
+          <rect x="132" y="72" width="106" height="72" rx="8" fill="#DFF0F7" />
+          <line x1="185" y1="72" x2="185" y2="144" stroke={INK} strokeWidth="3.5" />
+          <line x1="132" y1="108" x2="238" y2="108" stroke={INK} strokeWidth="3.5" />
+          <circle cx="160" cy="92" r="11" fill="#FFD154" stroke="#C9A227" strokeWidth="2.5" />
+          {/* hanging plant */}
+          <line x1="760" y1="12" x2="760" y2="52" stroke={INK} strokeWidth="3.5" />
+          <path d="M 744 52 h 32 l -4 18 h -24 Z" fill="#C96F4A" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
+          <path d="M 748 54 q -14 6 -16 22 M 772 54 q 14 6 16 22 M 760 54 q 0 14 0 26" stroke="#4E7D64" strokeWidth="3.5" fill="none" strokeLinecap="round" />
         </svg>
       </div>
 
@@ -156,7 +183,7 @@ export default function Level536({ lang, solved, onSolved, onMistake, onProgress
       {!ballOut ? (
         /* inside the porthole */
         <div className="pointer-events-none absolute" style={{ left: `${pctX(BOX.x + BOX.w - 46)}%`, top: `${pctY(BOX.y + 56)}%`, transform: "translate(-50%, -50%)", zIndex: 17 }} aria-hidden>
-          <div className="rounded-full" style={{ width: 34, height: 34, background: "radial-gradient(circle at 34% 30%, #FFB84D, #E07A2F 70%)", border: "3px solid #B25B1B" }} />
+          <BallArt size={34} />
         </div>
       ) : (
         /* dropped and bouncing on the floor, left of the box */
@@ -171,7 +198,7 @@ export default function Level536({ lang, solved, onSolved, onMistake, onProgress
           }}
           aria-hidden
         >
-          <div className="rounded-full" style={{ width: 40, height: 40, background: "radial-gradient(circle at 34% 30%, #FFB84D, #E07A2F 70%)", border: "3px solid #B25B1B", boxShadow: celebrate ? "0 0 14px #7CB56B" : undefined }} />
+          <BallArt size={40} glow={celebrate} />
         </div>
       )}
 
@@ -191,18 +218,25 @@ export default function Level536({ lang, solved, onSolved, onMistake, onProgress
       >
         <svg viewBox="0 0 190 150" className="block h-full w-full">
           {/* body */}
-          <rect x="4" y="6" width="182" height="140" rx="10" fill="#E8B26B" stroke="#A9743C" strokeWidth="5" />
+          <rect x="4" y="6" width="182" height="140" rx="12" fill="#E8B26B" stroke={INK} strokeWidth="5" />
+          {/* top flaps */}
+          <path d="M 4 6 L 30 20 M 186 6 L 160 20" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
           {/* tape lines */}
           <line x1="4" y1="34" x2="186" y2="34" stroke="#D9A055" strokeWidth="4" />
           <line x1="95" y1="6" x2="95" y2="34" stroke="#D9A055" strokeWidth="4" />
+          {/* cute stamp */}
+          <circle cx="40" cy="20" r="9" fill="none" stroke="#C9714A" strokeWidth="3" />
+          <path d="M 36 20 l 3 3 5 -6" stroke="#C9714A" strokeWidth="2.5" fill="none" strokeLinecap="round" />
           {/* porthole */}
-          <circle cx="150" cy="58" r="22" fill="#5D4037" stroke="#A9743C" strokeWidth="4" />
-          {!ballOut && <circle cx="150" cy="58" r="13" fill="#FFB84D" stroke="#B25B1B" strokeWidth="3" />}
-          {/* door (closed!) */}
-          <rect x="18" y="48" width="70" height="88" rx="8" fill="#D99B4E" stroke="#A9743C" strokeWidth="5" />
-          <circle cx="78" cy="94" r="6" fill="#8a5a26" />
+          <circle cx="150" cy="58" r="22" fill="#5D4037" stroke={INK} strokeWidth="4" />
+          {!ballOut && <circle cx="150" cy="58" r="13" fill="#FFB84D" stroke={INK} strokeWidth="3" />}
+          {/* door (closed!) with hinges */}
+          <rect x="18" y="48" width="70" height="88" rx="10" fill="#D99B4E" stroke={INK} strokeWidth="5" />
+          <rect x="14" y="58" width="9" height="12" rx="3" fill="#8C5A2B" stroke={INK} strokeWidth="2" />
+          <rect x="14" y="112" width="9" height="12" rx="3" fill="#8C5A2B" stroke={INK} strokeWidth="2" />
+          <circle cx="78" cy="94" r="6" fill="#8a5a26" stroke={INK} strokeWidth="2" />
           {/* bottom slit */}
-          <rect x="26" y="136" width="110" height="7" rx="3.5" fill="#5D4037" />
+          <rect x="26" y="136" width="110" height="7" rx="3.5" fill="#3B2E5A" />
         </svg>
         {/* door tap catcher */}
         {!frozen && !ballOut && (
@@ -229,7 +263,7 @@ export default function Level536({ lang, solved, onSolved, onMistake, onProgress
           aria-label={fa ? "دستگیرهٔ چرخش جعبه" : "box rotation handle"}
           aria-valuenow={Math.round(angle)}
         >
-          <div className="flex flex-col items-center rounded-full" style={{ width: 64, height: 64, background: "radial-gradient(circle at 34% 30%, #9FE0A8, #35604B 72%)", border: "4px solid #1B5E20", boxShadow: "0 4px 0 #103a13" }}>
+          <div className="flex flex-col items-center rounded-full" style={{ width: 64, height: 64, background: "radial-gradient(circle at 34% 30%, #9FE0A8, #35604B 72%)", border: `4px solid ${INK}`, boxShadow: "0 4px 0 #103a13" }}>
             <svg viewBox="0 0 24 24" className="mt-1 w-7" aria-hidden>
               <path d="M 12 4 v 13 M 6 12 l 6 7 6 -7" fill="none" stroke="#FFFDF5" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -243,7 +277,7 @@ export default function Level536({ lang, solved, onSolved, onMistake, onProgress
       {/* angle meter */}
       {!frozen && !ballOut && (
         <div className="pointer-events-none absolute" style={{ left: `${pctX(200)}%`, top: `${pctY(120)}%`, transform: "translate(-50%, -50%)", zIndex: 16, whiteSpace: "nowrap" }} role="status">
-          <span className="block rounded-full px-3 py-1 text-xs font-black" style={{ background: "#FFFDF5", border: "3px solid #1B5E20", color: "#1B5E20" }} dir="ltr">
+          <span className="block rounded-full px-3 py-1 text-xs font-black" style={{ background: "#FFFDF5", border: `3px solid ${INK}`, color: INK }} dir="ltr">
             {fa ? `${num(Math.round(angle), "fa")}°` : `${Math.round(angle)}°`}
           </span>
         </div>
@@ -251,7 +285,7 @@ export default function Level536({ lang, solved, onSolved, onMistake, onProgress
 
       {/* question chip */}
       <div className="pointer-events-none absolute" style={{ left: 0, right: 0, top: "5.5%", margin: "0 auto", width: "fit-content", zIndex: 16, whiteSpace: "nowrap" }} role="status">
-        <span className="block rounded-full px-4 py-1.5 text-xs font-black" style={{ background: "#FFF8E1", border: "3px solid #1B5E20", color: "#1B5E20" }} dir={fa ? "rtl" : "ltr"}>
+        <span className="block rounded-full px-4 py-1.5 text-xs font-black" style={{ background: "#FFF8E1", border: `3px solid ${INK}`, color: INK }} dir={fa ? "rtl" : "ltr"}>
           {fa ? "توپ را بدون باز کردن در، از جعبه بیرون بیاور!" : "Get the ball out without opening the door!"}
         </span>
       </div>

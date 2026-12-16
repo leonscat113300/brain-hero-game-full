@@ -132,14 +132,37 @@ export default function Level257({ lang, solved, onSolved, onMistake, onProgress
           )}
           {/* shopkeeper (appears when raised) */}
           {(raised || done) && (
-            <g transform="translate(270 120)" style={{ animation: "pop-in .5s ease both", transformOrigin: "20px 40px" }}>
-              <circle cx="20" cy="16" r="12" fill="#FFCC80" stroke="#3B2E5A" strokeWidth="3.5" />
-              <path d="M10 14 a12 12 0 0 1 20 -2" fill="#5D4037" stroke="#3B2E5A" strokeWidth="3" />
-              <circle cx="16" cy="15" r="1.8" fill="#3B2E5A" />
-              <circle cx="24" cy="15" r="1.8" fill="#3B2E5A" />
-              <path d="M14 21 q6 6 12 0" stroke="#3B2E5A" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-              <rect x="4" y="30" width="32" height="40" rx="10" fill="#EF6C00" stroke="#3B2E5A" strokeWidth="3.5" />
-              <path d="M2 44 l-8 -10 M38 44 l8 -10" stroke="#3B2E5A" strokeWidth="4" strokeLinecap="round" />
+            <g transform="translate(246 118)" style={{ animation: "pop-in .5s ease both", transformOrigin: "22px 40px" }}>
+              {/* shadow */}
+              <ellipse cx="22" cy="95" rx="20" ry="4" fill="#3B2E5A" opacity="0.14" />
+              {/* legs + shoes */}
+              <path d="M16 62 L16 86 M28 62 L28 86" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+              <path d="M16 62 L16 84 M28 62 L28 84" stroke="#33205E" strokeWidth="3.8" strokeLinecap="round" />
+              <ellipse cx="14.5" cy="90" rx="7" ry="4" fill="#6D4C41" stroke="#3B2E5A" strokeWidth="2.6" />
+              <ellipse cx="29.5" cy="90" rx="7" ry="4" fill="#6D4C41" stroke="#3B2E5A" strokeWidth="2.6" />
+              {/* orange shirt + white apron */}
+              <rect x="6" y="30" width="32" height="36" rx="11" fill="#EF6C00" stroke="#3B2E5A" strokeWidth="3.5" />
+              <path d="M14 38 L30 38 L32 62 Q22 66 12 62 Z" fill="#FFF8E1" stroke="#3B2E5A" strokeWidth="2.6" strokeLinejoin="round" />
+              <path d="M14 38 L16 32 M30 38 L28 32" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
+              {/* arms up cheering */}
+              <path d="M8 36 Q0 28 2 18" fill="none" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+              <path d="M8 36 Q0 28 2 18" fill="none" stroke="#EF6C00" strokeWidth="3.8" strokeLinecap="round" />
+              <circle cx="2.5" cy="14.5" r="4" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.4" />
+              <path d="M36 36 Q44 28 41 18" fill="none" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+              <path d="M36 36 Q44 28 41 18" fill="none" stroke="#EF6C00" strokeWidth="3.8" strokeLinecap="round" />
+              <circle cx="40.5" cy="14.5" r="4" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.4" />
+              {/* head */}
+              <circle cx="22" cy="14" r="12" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="3.5" />
+              {/* hair */}
+              <path d="M10 12 Q10 1 22 1 Q34 1 34 12 Q29 6 22 6 Q15 6 10 12 Z" fill="#5D4037" stroke="#3B2E5A" strokeWidth="2.4" />
+              {/* happy face */}
+              <circle cx="17.5" cy="12.5" r="2.4" fill="#3B2E5A" />
+              <circle cx="26.5" cy="12.5" r="2.4" fill="#3B2E5A" />
+              <circle cx="18.3" cy="11.7" r="0.9" fill="#FAFAFA" />
+              <circle cx="27.3" cy="11.7" r="0.9" fill="#FAFAFA" />
+              <path d="M16 18 Q22 24 28 18" fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
+              <circle cx="13" cy="16.5" r="2.2" fill="#FFB3BE" opacity="0.85" />
+              <circle cx="31" cy="16.5" r="2.2" fill="#FFB3BE" opacity="0.85" />
             </g>
           )}
         </svg>

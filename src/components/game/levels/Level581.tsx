@@ -13,15 +13,16 @@ import { num } from "@/lib/game/utils";
 /* the ONE permitted visit: lit bulb = switch 2, warm (off) bulb =     */
 /* switch 1, cold bulb = switch 3.                                     */
 /* Mechanic: "One-Visit Plan Replay" (special, unique).                */
-/* SCENE: two-room house cutaway (#1B2B2A outer, #253D3B inner frame   */
-/* stroke #7FC8C0). LEFT room = switch wall panel (#334E4C) at x≈150   */
-/* with 3 lever buttons (y 150/230/310, plate labels ۱/۲/۳, lever up   */
-/* = on with gold glow / down = off), master mini-avatar (teal robe)   */
-/* beside it, floor line. RIGHT room = the dark lamp room behind a     */
-/* closed wooden door (#8C5A2B, gold knob, «اتاق چراغ‌ها» plate) at    */
-/* x≈700 y≈250; on entry the door swings (l581-door) revealing 3 bulb  */
-/* sockets with ceiling wires at slots (620,150) (760,150) (690,300), */
-/* fixed permutation ROOM_PERM=[1,2,0]: slot0↔switch2, slot1↔switch3,  */
+/* SCENE (rebuilt): a moonlit two-room house cutaway (#1B2B2A outer,   */
+/* teal inner walls, gable roof + chimney + crescent moon). LEFT room  */
+/* = cozy switch wall (#3E5B58 panel) at x≈150 with 3 lever buttons    */
+/* (y 150/230/310, plate labels ۱/۲/۳, lever up = on with gold glow /  */
+/* down = off), master mini-avatar (teal robe) beside it, rug, floor.  */
+/* RIGHT room = the dark lamp room behind a closed wooden door         */
+/* (#8C5A2B, gold knob, «اتاق چراغ‌ها» plate) at x≈700 y≈250; on      */
+/* entry the door swings (l581-door) revealing 3 bulb sockets with     */
+/* ceiling wires at slots (620,150) (760,150) (690,300), fixed         */
+/* permutation ROOM_PERM=[1,2,0]: slot0↔switch2, slot1↔switch3,        */
 /* slot2↔switch1.                                                      */
 /* HEAT SIMULATION: while !frozen && !entered a 100ms interval adds    */
 /* +100ms (cap 5000) to warmMs[i] for every switch held on; warmth     */
@@ -79,6 +80,7 @@ const QUESTIONS = [
   { fa: "", en: "" },
   { fa: "", en: "" },
 ];
+void QUESTIONS;
 
 const PLAN_STEPS = [
   { fa: "", en: "" },
@@ -270,6 +272,7 @@ export default function Level581({ lang, solved, onSolved, onMistake, onProgress
   const currentStep = planDone.findIndex((d) => !d);
 
   const showQuestion = !frozen && phase === "identify" && !linked[qIndex];
+  void showQuestion;
   const identifyActive = !frozen && phase === "identify" && !linked[qIndex];
   const leverLocked = entered || frozen;
 
@@ -290,18 +293,25 @@ export default function Level581({ lang, solved, onSolved, onMistake, onProgress
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <rect x="6" y="6" width="888" height="448" rx="30" fill="#253D3B" stroke="#7FC8C0" strokeWidth="7" />
+          {/* night sky strip + roof gable + chimney + moon */}
+          <path d="M 16 60 L 230 14 L 444 60 Z" fill="#20332F" stroke="#7FC8C0" strokeWidth="2.5" />
+          <rect x="356" y="14" width="26" height="34" rx="5" fill="#2A5C5A" stroke="#7FC8C0" strokeWidth="2" />
+          <path d="M 836 16 a 14 14 0 1 0 10 24 a 11 11 0 0 1 -10 -24" fill="#FFE08A" opacity="0.9" />
+          <circle cx="500" cy="30" r="1.8" fill="#7FC8C0" opacity="0.8" />
+          <circle cx="560" cy="20" r="1.4" fill="#7FC8C0" opacity="0.6" />
+          <circle cx="612" cy="34" r="1.6" fill="#7FC8C0" opacity="0.7" />
           {/* left (switch) room + right (dark lamp) room interiors */}
-          <rect x="16" y="14" width="436" height="428" rx="22" fill="#2C4745" />
-          <rect x="470" y="14" width="414" height="428" rx="22" fill="#1E3230" />
+          <rect x="16" y="66" width="436" height="376" rx="22" fill="#2C4745" />
+          <rect x="470" y="66" width="414" height="376" rx="22" fill="#1E3230" />
           {/* faint dots in the dark lamp room */}
-          <circle cx="520" cy="72" r="3.5" fill="#2A5C5A" opacity="0.9" />
-          <circle cx="846" cy="88" r="4.5" fill="#2A5C5A" opacity="0.9" />
+          <circle cx="520" cy="110" r="3.5" fill="#2A5C5A" opacity="0.9" />
+          <circle cx="846" cy="120" r="4.5" fill="#2A5C5A" opacity="0.9" />
           <circle cx="508" cy="356" r="3" fill="#2A5C5A" opacity="0.8" />
           <path d="M826,352 L832,362 L826,372 L820,362 Z" fill="#2A5C5A" opacity="0.8" />
           {/* divider wall with doorframe gap */}
-          <rect x="450" y="12" width="16" height="152" rx="7" fill="#2A5C5A" stroke="#7FC8C0" strokeWidth="2.5" />
+          <rect x="450" y="64" width="16" height="152" rx="7" fill="#2A5C5A" stroke="#7FC8C0" strokeWidth="2.5" />
           <rect x="450" y="318" width="16" height="124" rx="7" fill="#2A5C5A" stroke="#7FC8C0" strokeWidth="2.5" />
-          {/* floors */}
+          {/* floors + rug */}
           <line x1="26" y1="404" x2="440" y2="404" stroke="#3E5B58" strokeWidth="5" strokeLinecap="round" />
           <line x1="478" y1="404" x2="870" y2="404" stroke="#2A5C5A" strokeWidth="5" strokeLinecap="round" />
           <ellipse cx="300" cy="384" rx="58" ry="11" fill="none" stroke="#3E5B58" strokeWidth="3" strokeDasharray="9 7" />
@@ -318,7 +328,7 @@ export default function Level581({ lang, solved, onSolved, onMistake, onProgress
           {/* per-lever art (lives in the scene so it scales; buttons are pure hit zones) */}
           {LEVER_Y.map((ly, i) => (
             <g key={`leverArt${i}`}>
-              <rect x="122" y={ly - 30} width="56" height="52" rx="10" fill="#3E5B58" stroke="#2A5C5A" strokeWidth="2.5" />
+              <rect x="122" y={ly - 30} width="56" height="52" rx="12" fill="#3E5B58" stroke="#2A5C5A" strokeWidth="2.5" />
               <rect x="144" y={ly - 20} width="12" height="36" rx="6" fill="#2A5C5A" />
               <rect
                 x="134"
@@ -343,13 +353,18 @@ export default function Level581({ lang, solved, onSolved, onMistake, onProgress
               </text>
             </g>
           ))}
-          {/* master mini-avatar (round head, teal robe) near the panel */}
+          {/* master mini-avatar (round head, teal robe, lantern) near the panel */}
           <g>
-            <path d="M38,254 Q52,220 66,254 Z" fill="#2A5C5A" stroke="#1F4442" strokeWidth="2.5" strokeLinejoin="round" />
-            <circle cx="52" cy="214" r="11" fill="#F7D3B0" stroke="#8C5A2B" strokeWidth="2.5" />
-            <circle cx="48" cy="212" r="1.6" fill="#3B2E2A" />
-            <circle cx="56" cy="212" r="1.6" fill="#3B2E2A" />
-            <path d="M48,219 Q52,222 56,219" stroke="#3B2E2A" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            <path d="M 28 258 Q 30 226 52 222 Q 74 226 76 258 Z" fill="#2A5C5A" stroke="#1F4442" strokeWidth="2.5" strokeLinejoin="round" />
+            <line x1="52" y1="228" x2="52" y2="250" stroke="#1F4442" strokeWidth="2" />
+            <circle cx="52" cy="206" r="13" fill="#F7D3B0" stroke="#8C5A2B" strokeWidth="2.5" />
+            <path d="M 40 200 Q 44 190 56 192 Q 64 194 64 202 Q 52 196 40 200 Z" fill="#7FC8C0" stroke="#1F4442" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="47" cy="207" r="1.7" fill="#3B2E2A" />
+            <circle cx="57" cy="207" r="1.7" fill="#3B2E2A" />
+            <path d="M 48 213 Q 52 216 56 213" stroke="#3B2E2A" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            {/* lantern */}
+            <rect x="80" y="238" width="10" height="16" rx="3" fill="#3E5B58" stroke="#1F4442" strokeWidth="1.6" />
+            <circle cx="85" cy="246" r="3.4" fill="#FFD154" style={{ animation: "l581-tw 1.8s ease-in-out infinite" }} />
           </g>
           {/* doorway opening behind the door leaf */}
           <rect x="632" y="168" width="150" height="184" rx="12" fill="#0C1817" stroke="#7FC8C0" strokeWidth="3" />
@@ -442,9 +457,11 @@ export default function Level581({ lang, solved, onSolved, onMistake, onProgress
               transform: doorAnim === "none" && entered ? "perspective(700px) rotateY(-72deg)" : undefined,
             }}
           >
-            <rect x="638" y="174" width="138" height="172" rx="10" fill="#8C5A2B" stroke="#6B4A2B" strokeWidth="4" />
-            <rect x="652" y="188" width="110" height="144" rx="8" fill="none" stroke="#6B4A2B" strokeWidth="2.5" opacity="0.7" />
+            <rect x="638" y="174" width="138" height="172" rx="12" fill="#8C5A2B" stroke="#6B4A2B" strokeWidth="4" />
+            <rect x="652" y="188" width="110" height="144" rx="10" fill="none" stroke="#6B4A2B" strokeWidth="2.5" opacity="0.7" />
             <circle cx="762" cy="266" r="6" fill="#FFD154" stroke="#6B4A2B" strokeWidth="2" />
+            <circle cx="756" cy="200" r="3" fill="#6B4A2B" />
+            <circle cx="756" cy="316" r="3" fill="#6B4A2B" />
           </g>
           {/* link wires lever → bulb, drawn one per correct identification */}
           {LEVER_Y.map((ly, i) =>
@@ -522,10 +539,6 @@ export default function Level581({ lang, solved, onSolved, onMistake, onProgress
         </div>
       </div>
       )}
-
-      {/* riddle chip */}
-
-      {/* sequential master question chip (identify phase) */}
 
       {/* the three lever buttons */}
       {LEVER_Y.map((ly, i) => (
@@ -650,8 +663,8 @@ export default function Level581({ lang, solved, onSolved, onMistake, onProgress
             </span>
           </div>
           {CONFETTI_COLORS.map((c, i) => (
-            <svg key={`cf${i}`} viewBox="0 0 16 16" className="pointer-events-none absolute z-40 w-[3.2%]" style={{ left: `${16 + i * 20}%`, top: "9%", animation: `confetti-fall 1.5s ${i * 0.15}s ease-in forwards` }} aria-hidden>
-              <path d="M 8 1 L 10 6 L 15 6.4 L 11.2 9.8 L 12.6 14.6 L 8 12 L 3.4 14.6 L 4.8 9.8 L 1 6.4 L 6 6 Z" fill={c} stroke="#8C5A2B" strokeWidth="1.4" />
+            <svg key={`cf${i}`} viewBox="0 0 16 16" className="pointer-events-none absolute z-40 w-[3.2%]" style={{ left: `${16 + i * 20}%`, top: "9%", animation: `confetti-fall 1.5s ${i * 0.12}s ease-in forwards` }} aria-hidden>
+              <path d="M 8 1 L 10 6 L 15 6.4 L 11.2 9.8 L 12.6 14.6 L 8 12 L 3.4 14.6 L 4.8 9.8 L 1 6.4 L 6 6 Z" fill={c} stroke="#8C5A2B" strokeWidth="1.2" />
             </svg>
           ))}
         </>

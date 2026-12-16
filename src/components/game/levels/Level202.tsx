@@ -221,18 +221,46 @@ export default function Level202({ lang, solved, onSolved, onMistake, onProgress
 
       {/* the little chemist */}
       <div className="absolute" style={{ right: "6%", bottom: "8%", width: "17%" }} aria-hidden>
-        <svg viewBox="0 0 60 90" className="block w-full">
-          <rect x="26" y="70" width="8" height="18" rx="4" fill="#3B2E5A" opacity="0.2" />
-          <rect x="15" y="44" width="30" height="32" rx="12" fill="#FAFAFA" stroke="#3B2E5A" strokeWidth="3" />
-          <rect x="15" y="44" width="30" height="12" rx="6" fill="#1EC8CF" stroke="#3B2E5A" strokeWidth="3" />
-          <circle cx="30" cy="24" r="13" fill="#F6C79A" stroke="#3B2E5A" strokeWidth="3" />
-          <path d="M18 18 Q21 8 30 8 Q39 8 42 18 L42 24 Q36 17 30 17 Q24 17 18 24 Z" fill="#2C2C2C" />
-          <circle cx="26" cy="25" r="5.5" fill="none" stroke="#3B2E5A" strokeWidth="2.4" />
-          <circle cx="34" cy="25" r="5.5" fill="none" stroke="#3B2E5A" strokeWidth="2.4" />
-          <path d="M31.5 25 L28.5 25" stroke="#3B2E5A" strokeWidth="2" />
-          <circle cx="26" cy="25" r="2" fill="#3B2E5A" />
-          <circle cx="34" cy="25" r="2" fill="#3B2E5A" />
-          <path d={done ? "M25 32 Q30 37 35 32" : "M26 33 Q30 30 34 33"} fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
+        <svg viewBox="0 0 90 135" className="block w-full">
+          {/* ground shadow */}
+          <ellipse cx="45" cy="129" rx="24" ry="4.5" fill="#3B2E5A" opacity="0.14" />
+          {/* legs + shoes */}
+          <path d="M36 88 L36 120 M54 88 L54 120" stroke="#3B2E5A" strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M36 88 L36 118 M54 88 L54 118" stroke="#33205E" strokeWidth="4.4" strokeLinecap="round" />
+          <ellipse cx="34.5" cy="123" rx="8" ry="4.6" fill="#1EC8CF" stroke="#3B2E5A" strokeWidth="3" />
+          <ellipse cx="55.5" cy="123" rx="8" ry="4.6" fill="#1EC8CF" stroke="#3B2E5A" strokeWidth="3" />
+          {/* lab coat with teal collar */}
+          <rect x="27" y="46" width="36" height="44" rx="13" fill="#FAFAFA" stroke="#3B2E5A" strokeWidth="4" />
+          <path d="M45 58 L45 88" stroke="#3B2E5A" strokeWidth="2.2" opacity="0.45" />
+          <path d="M36 47 L45 57 L54 47 Q45 42 36 47 Z" fill="#1EC8CF" stroke="#3B2E5A" strokeWidth="2.6" strokeLinejoin="round" />
+          <circle cx="39" cy="66" r="1.7" fill="#3B2E5A" opacity="0.6" />
+          <circle cx="39" cy="76" r="1.7" fill="#3B2E5A" opacity="0.6" />
+          {/* head */}
+          <circle cx="45" cy="28" r="18" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="4.5" />
+          {/* spiky hair */}
+          <path d="M27 26 Q26 10 45 9 Q64 10 63 26 Q58 17 51 20 L48 12 L43 19 L36 13 L33 21 Q28 18 27 26 Z" fill="#2C2C2C" stroke="#3B2E5A" strokeWidth="2.8" strokeLinejoin="round" />
+          {/* safety goggles */}
+          <circle cx="34" cy="30" r="6.6" fill="#E7F4F2" opacity="0.85" stroke="#3B2E5A" strokeWidth="2.8" />
+          <circle cx="56" cy="30" r="6.6" fill="#E7F4F2" opacity="0.85" stroke="#3B2E5A" strokeWidth="2.8" />
+          <path d="M40.6 30 L49.4 30" stroke="#3B2E5A" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="34" cy="30" r="2.4" fill="#3B2E5A" />
+          <circle cx="56" cy="30" r="2.4" fill="#3B2E5A" />
+          <circle cx="35" cy="29.1" r="1" fill="#FAFAFA" />
+          <circle cx="57" cy="29.1" r="1" fill="#FAFAFA" />
+          {/* mouth + blush */}
+          {done ? <path d="M37 42 Q45 50 53 42" fill="none" stroke="#3B2E5A" strokeWidth="2.8" strokeLinecap="round" /> : <path d="M39 43 Q45 39 51 43" fill="none" stroke="#3B2E5A" strokeWidth="2.6" strokeLinecap="round" />}
+          <circle cx="29" cy="38" r="3" fill="#FFB3BE" opacity="0.8" />
+          <circle cx="61" cy="38" r="3" fill="#FFB3BE" opacity="0.8" />
+          {/* arms: one holding a mini flask */}
+          <path d="M29 54 Q20 64 22 74" fill="none" stroke="#3B2E5A" strokeWidth="8" strokeLinecap="round" />
+          <path d="M29 54 Q20 64 22 74" fill="none" stroke="#FAFAFA" strokeWidth="4.8" strokeLinecap="round" />
+          <circle cx="22.5" cy="77" r="4.6" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.8" />
+          <path d="M61 54 Q72 60 74 48" fill="none" stroke="#3B2E5A" strokeWidth="8" strokeLinecap="round" />
+          <path d="M61 54 Q72 60 74 48" fill="none" stroke="#FAFAFA" strokeWidth="4.8" strokeLinecap="round" />
+          <circle cx="74.5" cy="45" r="4.6" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.8" />
+          <path d="M73 36 L73 40 L69 49 Q68 52 71 52 L78 52 Q81 52 80 49 L76 40 L76 36 Z" fill="#FAFAFA" stroke="#3B2E5A" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M70.6 47.5 L78.4 47.5 L79.6 50 Q79.8 51 78.6 51 L70.4 51 Q69.2 51 69.4 50 Z" fill="#E05AC8" />
+          <rect x="71.6" y="33" width="6" height="4" rx="1.6" fill="#B23A9E" stroke="#3B2E5A" strokeWidth="1.8" />
         </svg>
       </div>
 

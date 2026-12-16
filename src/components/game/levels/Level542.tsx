@@ -165,8 +165,8 @@ export default function Level542({ lang, solved, onSolved, onMistake, onProgress
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }} ref={sceneRef}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <rect x="6" y="6" width="888" height="448" rx="30" fill="#E6F2E6" stroke="#7BAF80" strokeWidth="7" />
-          {/* tray */}
-          <rect x="212" y="322" width="476" height="86" rx="18" fill="#F9FCF7" stroke="#7BAF80" strokeWidth="4" />
+          {/* tray (widened left so the label pill sits fully on it) */}
+          <rect x="140" y="322" width="548" height="86" rx="18" fill="#F9FCF7" stroke="#7BAF80" strokeWidth="4" />
           {/* sample arrows */}
           {[0, 1, 2, 3].map((i) => (
             <g key={`sa${i}`} stroke="#B5CFB8" strokeWidth="4" fill="none">
@@ -291,8 +291,8 @@ export default function Level542({ lang, solved, onSolved, onMistake, onProgress
         ) : null
       )}
 
-      {/* tray label */}
-      <div className="pointer-events-none absolute" style={{ left: `${pctX(250)}%`, top: `${pctY(340)}%`, transform: "translate(-50%, -50%)", zIndex: 18, whiteSpace: "nowrap" }} role="status">
+      {/* tray label (moved to the LEFT so it never crowds the beads) */}
+      <div className="pointer-events-none absolute" style={{ left: `${pctX(190)}%`, top: `${pctY(340)}%`, transform: "translate(-50%, -50%)", zIndex: 18, whiteSpace: "nowrap" }} role="status">
         <span className="block rounded-full px-2.5 py-0.5 text-[9px] font-black" style={{ background: "#1B5E20", color: "#FFFDF5" }} dir={fa ? "rtl" : "ltr"}>
           {fa ? "مهره‌های آزاد" : "loose beads"}
         </span>

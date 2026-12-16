@@ -220,8 +220,8 @@ export default function Level518({ lang, solved, onSolved, onMistake, onProgress
         </svg>
       </div>
 
-      {/* counter «N از ۸» */}
-      <div className="pointer-events-none absolute" style={{ left: `${pctX(790)}%`, top: `${pctY(80)}%`, transform: "translate(-50%, -50%)", zIndex: 20, whiteSpace: "nowrap" }} role="status">
+      {/* counter «N از ۸» (moved down from the top edge so it is never clipped) */}
+      <div className="pointer-events-none absolute" style={{ left: `${pctX(790)}%`, top: `${pctY(150)}%`, transform: "translate(-50%, -50%)", zIndex: 20, whiteSpace: "nowrap" }} role="status">
         <span className="block rounded-full px-3 py-1 text-sm font-black" style={{ background: "#FFFDF5", border: "3px solid #C9A227", color: "#5D4037" }} dir={fa ? "rtl" : "ltr"}>
           {fa ? `${num(found.size, lang)} از ${num(8, lang)}` : `${found.size} of 8`}
         </span>

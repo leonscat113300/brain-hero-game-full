@@ -279,9 +279,10 @@ export default function Level420({ lang, solved, onSolved, onMistake, onProgress
         </svg>
       </div>
 
-      {/* count chips REMOVED per feedback: the three cream pills (windows /
-          clocks / paintings) formed a white band over the scenery. Tapping
-          objects still counts (gold glow + tick) and the dials still auto-fill. */}
+      {/* NOTE: the three cream count-chip guide shapes (windows/clocks/paintings)
+          were removed per design review — nothing faint/guide-like is overlaid on
+          the room any more. Tapping objects still counts (gold glow + tick) and
+          the dials still auto-fill to 3-2-4 when every category is complete. */}
 
       {/* the door: warm light behind + swinging face + lock panel */}
       <div
@@ -491,7 +492,7 @@ export default function Level420({ lang, solved, onSolved, onMistake, onProgress
             role="status"
           >
             <span className="text-sm font-black" dir={fa ? "rtl" : "ltr"}>
-              {fa ? "قفل سه‌رقمی باز شد! 🔐✨" : "The three-digit lock is open! 🔐✨"}
+              {fa ? "قفل سه‌رقمی باز شد!" : "The three-digit lock is open!"}
             </span>
           </div>
           {CONFETTI_COLORS.map((c, i) => (

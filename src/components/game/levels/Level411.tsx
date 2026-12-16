@@ -22,6 +22,10 @@ import { Scene, sfx, useDragMove, overElement } from "./shared";
 /* rate-limited mistake «این شکافِ این حرف نیست؛ به کلید رمز نگاه       */
 /* کن». All 3 placed → the paper shows «پدر» big and glowing,          */
 /* sfx.chime → sparkle → fanfare → pill + confetti → onSolved ≈2s.     */
+/* FULL VISUAL REBUILD: spy-office mood — slate wall with a pinned     */
+/* evidence corkboard, desk lamp, the cipher key card NOW actually     */
+/* rendered on the desk (it was described but missing before), richer  */
+/* desk wood, keep every interactive coordinate identical.             */
 /* HARD RULE: tile/slot refs live in useRef arrays accessed ONLY as    */
 /* .current[i] (Level393 multi-drag pattern). hintPulse pulses the     */
 /* key card.                                                           */
@@ -53,6 +57,23 @@ function KeyShape({ kind }: { kind: "circle" | "triangle" | "square" }) {
       {kind === "triangle" && <path d="M 14 4 L 24 23 L 4 23 Z" fill="none" stroke="#C9A227" strokeWidth="3" strokeLinejoin="round" />}
       {kind === "square" && <rect x="4.5" y="4.5" width="19" height="19" rx="3" fill="none" stroke="#C9A227" strokeWidth="3" />}
     </svg>
+  );
+}
+
+/* one row of the cipher key card: shape → letter */
+function KeyRow({ kind, ch }: { kind: "circle" | "triangle" | "square"; ch: string }) {
+  return (
+    <div className="flex items-center justify-between" style={{ gap: 4 }}>
+      <span className="block shrink-0 rounded-md" style={{ width: 26, height: 26, background: "#FFFDF5", border: "2px solid #D9C6A6", padding: 3 }}>
+        <KeyShape kind={kind} />
+      </span>
+      <svg viewBox="0 0 24 12" className="shrink-0" style={{ width: 20 }} aria-hidden>
+        <path d="M 3 6 H 19 M 14 2 L 20 6 L 14 10" stroke="#B98E5A" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span className="flex shrink-0 items-center justify-center rounded-md font-black" style={{ width: 26, height: 26, background: "#FFF4DF", border: "2px solid #C9A227", color: "#4A3660", fontSize: 16 }} dir="rtl">
+        {ch}
+      </span>
+    </div>
   );
 }
 
@@ -138,8 +159,8 @@ export default function Level411({ lang, solved, onSolved, onMistake, onProgress
       setShakeSlot(hit);
       timers.current.push(setTimeout(() => setShakeSlot(null), 700));
       onMistake({
-        fa: "این شکافِ این حرف نیست؛ حرف دیگری را امتحان کن",
-        en: "That slot is not for this letter; try another one",
+        fa: "این شکافِ این حرف نیست؛ به کلید رمز نگاه کن",
+        en: "That slot is not for this letter; check the cipher key",
       });
       return;
     }
@@ -151,8 +172,10 @@ export default function Level411({ lang, solved, onSolved, onMistake, onProgress
   const drag2 = useDragMove((_d, api) => dropTile(2, api));
   const drags = [drag0, drag1, drag2];
 
+  const hlKey = hintPulse > 0 && !done && !solved;
+
   return (
-    <Scene bg="#F1E7DD">
+    <Scene bg="#242E42">
       <style>{`
         @keyframes l411-hint { 0%,100% { filter: drop-shadow(0 0 4px rgba(255,209,84,.45)); } 50% { filter: drop-shadow(0 0 14px #FFD154); } }
         @keyframes l411-no { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
@@ -160,32 +183,46 @@ export default function Level411({ lang, solved, onSolved, onMistake, onProgress
         @keyframes l411-word-pulse { 0%,100% { transform: scale(1); text-shadow: 0 0 8px rgba(255,209,84,.9); } 50% { transform: scale(1.1); text-shadow: 0 0 20px #FFD154; } }
       `}</style>
 
-      {/* desk with spy evidence */}
+      {/* spy-office scenery */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "16%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="25" y="25" width="850" height="410" rx="28" fill="#FBF3E7" stroke="#5D4037" strokeWidth="6" />
-          {/* bunting on the wall strip */}
-          <line x1="40" y1="52" x2="860" y2="52" stroke="#B98E5A" strokeWidth="3" />
+          <rect x="25" y="25" width="850" height="410" rx="28" fill="#2E3A50" stroke="#1C2431" strokeWidth="6" />
+          {/* faint wall dots */}
           {[
-            { x: 90, c: "#FFD154" },
-            { x: 220, c: "#F48FB1" },
-            { x: 350, c: "#7FCB8F" },
-            { x: 480, c: "#7EA8D8" },
-            { x: 610, c: "#FFD154" },
-            { x: 740, c: "#F48FB1" },
-          ].map((f, k) => (
-            <path key={`fl${k}`} d={`M ${f.x} 52 L ${f.x + 26} 52 L ${f.x + 13} 76 Z`} fill={f.c} stroke="#C9A227" strokeWidth="2" />
+            [70, 60], [150, 44], [240, 62], [330, 48], [600, 44], [700, 60], [860, 52],
+          ].map(([dx, dy], i) => (
+            <circle key={`wd${i}`} cx={dx} cy={dy} r="2.6" fill="#3C4A66" />
           ))}
-          {/* big wooden desk surface */}
-          <rect x="40" y="104" width="820" height="326" rx="20" fill="#8D6E63" stroke="#5D4037" strokeWidth="5" />
-          <rect x="40" y="104" width="820" height="12" rx="6" fill="#A98274" />
-          {[150, 210, 270, 330, 390].map((y) => (
-            <line key={y} x1="50" y1={y} x2="850" y2={y} stroke="#7A5F55" strokeWidth="2.5" opacity=".45" />
+          {/* pinned evidence corkboard (decor, top-right) */}
+          <rect x="640" y="42" width="228" height="92" rx="12" fill="#8A6D3B" stroke="#5D4037" strokeWidth="5" />
+          <rect x="654" y="54" width="44" height="52" rx="5" fill="#FFFDF5" stroke="#D9C6A6" strokeWidth="2.5" transform="rotate(-4 676 80)" />
+          <rect x="716" y="58" width="44" height="52" rx="5" fill="#FFFDF5" stroke="#D9C6A6" strokeWidth="2.5" transform="rotate(3 738 84)" />
+          <rect x="778" y="54" width="44" height="52" rx="5" fill="#FFFDF5" stroke="#D9C6A6" strokeWidth="2.5" transform="rotate(-2 800 80)" />
+          <path d="M 676 70 L 738 76 L 800 68" fill="none" stroke="#E57373" strokeWidth="2.5" />
+          <circle cx="676" cy="70" r="3.4" fill="#E57373" />
+          <circle cx="738" cy="76" r="3.4" fill="#E57373" />
+          <circle cx="800" cy="68" r="3.4" fill="#E57373" />
+          <rect x="662" y="62" width="28" height="30" rx="3" fill="#7EA8D8" transform="rotate(-4 676 77)" />
+          <rect x="724" y="66" width="28" height="30" rx="3" fill="#F48FB1" transform="rotate(3 738 81)" />
+          <rect x="786" y="62" width="28" height="30" rx="3" fill="#7FCB8F" transform="rotate(-2 800 77)" />
+          {/* big wooden desk */}
+          <rect x="40" y="120" width="820" height="310" rx="18" fill="#8D6E63" stroke="#5D4037" strokeWidth="5" />
+          <rect x="40" y="120" width="820" height="14" rx="7" fill="#A98274" />
+          {[180, 240, 300, 360, 420].map((y) => (
+            <line key={y} x1="52" y1={y} x2="848" y2={y} stroke="#7A5F55" strokeWidth="2.5" opacity=".45" />
           ))}
+          {/* desk lamp (decor, right) */}
+          <g transform="translate(836 152)">
+            <ellipse cx="0" cy="34" rx="26" ry="6" fill="#3E2E28" />
+            <path d="M 0 32 L -6 -6" stroke="#3E2E28" strokeWidth="7" strokeLinecap="round" />
+            <path d="M -6 -6 Q -22 -18 -34 -8" fill="none" stroke="#3E2E28" strokeWidth="7" strokeLinecap="round" />
+            <path d="M -46 -22 L -22 -4 L -40 6 Z" fill="#FFB300" stroke="#B05A3C" strokeWidth="3" />
+            <circle cx="-34" cy="-4" r="4" fill="#FFF3C4" opacity="0.9" />
+          </g>
           {/* coffee cup décor */}
-          <rect x="796" y="138" width="36" height="28" rx="7" fill="#FFFDF5" stroke="#B98E5A" strokeWidth="3" />
-          <path d="M 832 144 Q 844 150 832 158" stroke="#B98E5A" strokeWidth="3" fill="none" />
-          <path d="M 806 128 Q 803 122 807 116 M 818 128 Q 815 122 819 116" stroke="#C9C4B8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          <rect x="768" y="196" width="36" height="28" rx="7" fill="#FFFDF5" stroke="#B98E5A" strokeWidth="3" />
+          <path d="M 804 202 Q 816 208 804 216" stroke="#B98E5A" strokeWidth="3" fill="none" />
+          <path d="M 778 186 Q 775 180 779 174 M 790 186 Q 787 180 791 174" stroke="#C9C4B8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
           {/* magnifier décor lying on the desk */}
           <g transform="rotate(28 92 402)">
             <circle cx="92" cy="402" r="20" fill="rgba(214,236,255,.5)" stroke="#C9A227" strokeWidth="5" />
@@ -196,8 +233,9 @@ export default function Level411({ lang, solved, onSolved, onMistake, onProgress
             <rect x="714" y="394" width="52" height="9" rx="3" fill="#FFD154" stroke="#C9A227" strokeWidth="2" />
             <path d="M 766 394 L 778 398.5 L 766 403 Z" fill="#E8A26B" stroke="#C9A227" strokeWidth="2" />
           </g>
-          {/* message paper strip */}
+          {/* message paper strip with a washi tape */}
           <rect x="300" y="150" width="300" height="150" rx="16" fill="#FFFDF5" stroke="#B98E5A" strokeWidth="4" />
+          <rect x="416" y="142" width="70" height="16" rx="4" fill="#BEE3F2" opacity="0.75" transform="rotate(-3 451 150)" />
           <path d="M 316 168 L 584 168" stroke="#E8D5B5" strokeWidth="2.5" strokeDasharray="6 6" />
         </svg>
       </div>
@@ -207,6 +245,34 @@ export default function Level411({ lang, solved, onSolved, onMistake, onProgress
         <p className="text-center text-[.78rem] font-black text-[#8D6E63]" style={{ margin: 0, ...CAPTION_STYLE }} dir={fa ? "rtl" : "ltr"}>
           {fa ? "از راست بخوان" : "Read from the right"}
         </p>
+      </div>
+
+      {/* cipher key card on the desk (left) — the decode reference */}
+      <div
+        className="absolute rounded-2xl"
+        style={{
+          left: `${pctX(184)}%`,
+          top: `${pctY(185)}%`,
+          width: "17.5%",
+          minWidth: 128,
+          transform: "translate(-50%, -50%)",
+          zIndex: 13,
+          background: "#FFF8E7",
+          border: "3px solid #C9A227",
+          boxShadow: "0 4px 8px rgba(0,0,0,.25)",
+          padding: 6,
+          animation: hlKey ? `l411-hint 1.1s ease-in-out ${hintPulse}` : undefined,
+        }}
+        aria-hidden
+      >
+        <p className="mb-1 text-center text-[10.5px] font-black" style={{ color: "#8D6E63", margin: 0 }} dir={fa ? "rtl" : "ltr"}>
+          {fa ? "کلید رمز" : "cipher key"}
+        </p>
+        <div className="flex flex-col" style={{ gap: 3 }}>
+          <KeyRow kind="square" ch="پ" />
+          <KeyRow kind="triangle" ch="د" />
+          <KeyRow kind="circle" ch="ر" />
+        </div>
       </div>
 
       {/* shape slots on the paper */}
@@ -328,7 +394,7 @@ export default function Level411({ lang, solved, onSolved, onMistake, onProgress
             role="status"
           >
             <span className="text-sm font-black" dir={fa ? "rtl" : "ltr"}>
-              {fa ? "پیام رمزگشایی شد: پدر! ✨" : "Message decoded: it reads 'father'! ✨"}
+              {fa ? "پیام رمزگشایی شد: پدر!" : "Message decoded: it reads 'father'!"}
             </span>
           </div>
           {CONFETTI_COLORS.map((c, i) => (

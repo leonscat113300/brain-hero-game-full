@@ -112,13 +112,7 @@ export default function Level545({ lang, solved, onSolved, onMistake, onProgress
           <rect x="6" y="6" width="888" height="448" rx="30" fill="#FBF8EA" stroke="#827717" strokeWidth="7" />
           {/* stage floor */}
           <rect x="30" y="322" width="840" height="96" rx="20" fill="#E9E3C4" />
-          {/* podium numbers */}
-          {PX.map((x, i) => (
-            <g key={`pd${i}`}>
-              <circle cx={x} cy={338} r="17" fill="#827717" />
-              <text x={x} y={345} fontSize="17" fontWeight="900" fill="#FFF7DE" textAnchor="middle">{num(i + 1, fa ? "fa" : "en")}</text>
-            </g>
-          ))}
+          {/* (unwanted numbered guide circles removed — puzzle keeps its own answer chips) */}
         </svg>
       </div>
 

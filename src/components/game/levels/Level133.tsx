@@ -44,61 +44,99 @@ function MouseSvg() {
 }
 
 function CatSvg() {
+  /* complete side-profile cat redraw: full body with back haunch, front
+     paws, striped tail wrapped around, detailed head with inner ears,
+     muzzle, whiskers and stripes — all strokes share the game's ink style */
   return (
     <svg viewBox="0 0 100 100" className="block h-full w-full" aria-hidden>
-      {/* outlined tail with white tip */}
-      <path d="M80 74 Q98 68 92 46" fill="none" stroke="#3B2E5A" strokeWidth="7" strokeLinecap="round" />
-      <path d="M80 74 Q95 68 90 48" fill="none" stroke="#FF9E5E" strokeWidth="3.4" strokeLinecap="round" />
-      <circle cx="91" cy="45" r="4.5" fill="#FFF3D6" stroke="#3B2E5A" strokeWidth="2.6" />
-      {/* ears (behind head) */}
-      <path d="M24 28 L20 8 L40 18 Z" fill="#FFB27A" stroke="#3B2E5A" strokeWidth="3.5" strokeLinejoin="round" />
-      <path d="M44 16 L54 6 L58 24 Z" fill="#FFB27A" stroke="#3B2E5A" strokeWidth="3.5" strokeLinejoin="round" />
-      <path d="M26 22 L25 13 L34 18 Z" fill="#FF6B81" opacity="0.55" />
-      <path d="M46 17 L52 11 L53 20 Z" fill="#FF6B81" opacity="0.55" />
-      {/* body + belly */}
-      <ellipse cx="54" cy="66" rx="28" ry="22" fill="#FF9E5E" stroke="#3B2E5A" strokeWidth="4.5" />
-      <ellipse cx="54" cy="72" rx="16" ry="12" fill="#FFC494" />
+      {/* tail wrapped around the front */}
+      <path d="M74 84 Q92 82 92 62 Q92 50 82 50" fill="none" stroke="#3B2E5A" strokeWidth="9" strokeLinecap="round" />
+      <path d="M74 84 Q92 82 92 62 Q92 50 82 50" fill="none" stroke="#FF9E5E" strokeWidth="4.6" strokeLinecap="round" />
+      <circle cx="82" cy="50" r="3.4" fill="#FFF3D6" stroke="#3B2E5A" strokeWidth="2.4" />
+      {/* back haunch */}
+      <ellipse cx="66" cy="66" rx="21" ry="19" fill="#FF9E5E" stroke="#3B2E5A" strokeWidth="4.5" />
+      {/* chest/body */}
+      <path d="M36 88 Q30 62 42 48 Q52 38 62 44 Q72 50 70 66 Q68 82 62 88 Z" fill="#FF9E5E" stroke="#3B2E5A" strokeWidth="4.5" strokeLinejoin="round" />
+      {/* belly patch */}
+      <ellipse cx="52" cy="76" rx="12" ry="10" fill="#FFC494" />
+      {/* back paw */}
+      <ellipse cx="66" cy="89" rx="10" ry="5" fill="#FFC494" stroke="#3B2E5A" strokeWidth="3" />
+      {/* front paws */}
+      <ellipse cx="40" cy="90" rx="9" ry="4.6" fill="#FFC494" stroke="#3B2E5A" strokeWidth="3" />
+      <ellipse cx="52" cy="91" rx="9" ry="4.6" fill="#FFC494" stroke="#3B2E5A" strokeWidth="3" />
+      {/* stripes on the back */}
+      <path d="M64 50 Q68 56 66 62 M70 56 Q73 62 71 68" fill="none" stroke="#E89B2E" strokeWidth="3" strokeLinecap="round" />
+      {/* ears (outer + inner) */}
+      <path d="M30 26 L24 6 L44 16 Z" fill="#FFB27A" stroke="#3B2E5A" strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M50 12 L58 2 L64 20 Z" fill="#FFB27A" stroke="#3B2E5A" strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M31 21 L28 11 L38 16.5 Z" fill="#FF6B81" opacity="0.6" />
+      <path d="M53 13 L58 7 L60 17 Z" fill="#FF6B81" opacity="0.6" />
       {/* head */}
-      <circle cx="36" cy="36" r="17" fill="#FFB27A" stroke="#3B2E5A" strokeWidth="4.5" />
-      {/* paws */}
-      <ellipse cx="44" cy="88" rx="7" ry="4" fill="#FFC494" stroke="#3B2E5A" strokeWidth="3" />
-      <ellipse cx="64" cy="88" rx="7" ry="4" fill="#FFC494" stroke="#3B2E5A" strokeWidth="3" />
-      {/* face */}
-      <circle cx="30" cy="36" r="2.8" fill="#3B2E5A" />
-      <circle cx="43" cy="36" r="2.8" fill="#3B2E5A" />
-      <path d="M34 42 L40 42 L37 46 Z" fill="#FF6B81" stroke="#3B2E5A" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M32 48 Q34.5 51 37 48 Q39.5 51 42 48" fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="42" cy="34" r="18" fill="#FFB27A" stroke="#3B2E5A" strokeWidth="4.5" />
+      {/* forehead stripes */}
+      <path d="M42 18 L42 24 M36 19 L37 24 M48 19 L47 24" stroke="#E89B2E" strokeWidth="2.6" strokeLinecap="round" />
+      {/* muzzle */}
+      <ellipse cx="42" cy="42" rx="10" ry="7" fill="#FFC494" />
+      {/* eyes */}
+      <ellipse cx="34" cy="33" rx="3" ry="3.6" fill="#3B2E5A" />
+      <ellipse cx="35.2" cy="31.8" rx="1" ry="1.2" fill="#FAFAFA" />
+      <ellipse cx="48" cy="33" rx="3" ry="3.6" fill="#3B2E5A" />
+      <ellipse cx="49.2" cy="31.8" rx="1" ry="1.2" fill="#FAFAFA" />
+      {/* nose + mouth */}
+      <path d="M39 39 L45 39 L42 43 Z" fill="#FF6B81" stroke="#3B2E5A" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M42 43 L42 46 M42 46 Q38 49 35 46 M42 46 Q46 49 49 46" fill="none" stroke="#3B2E5A" strokeWidth="2" strokeLinecap="round" />
       {/* whiskers */}
-      <path d="M20 42 L10 40 M20 47 L11 48" stroke="#3B2E5A" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M52 42 L62 40 M52 47 L61 48" stroke="#3B2E5A" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M28 40 L16 37 M29 44 L17 45 M56 40 L68 37 M55 44 L67 45" stroke="#3B2E5A" strokeWidth="2" strokeLinecap="round" />
+      {/* blush */}
+      <circle cx="29" cy="41" r="2.4" fill="#FF9FB2" opacity="0.8" />
+      <circle cx="55" cy="41" r="2.4" fill="#FF9FB2" opacity="0.8" />
     </svg>
   );
 }
 
 function ElephantSvg() {
+  /* complete side-profile elephant redraw: barrel body, four column legs
+     with toenails, big flappy ear, domed head, long curled trunk with
+     rings, white tusk, tail with tuft — nothing cropped, nothing partial */
   return (
     <svg viewBox="0 0 100 100" className="block h-full w-full" aria-hidden>
       {/* tail with tuft */}
-      <path d="M88 50 Q96 58 93 70" fill="none" stroke="#3B2E5A" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="93" cy="72" r="2.6" fill="#3B2E5A" />
-      {/* legs (behind body) */}
-      <rect x="40" y="72" width="13" height="21" rx="6" fill="#A6A0C3" stroke="#3B2E5A" strokeWidth="4" />
-      <rect x="56" y="75" width="13" height="18" rx="6" fill="#918BB1" stroke="#3B2E5A" strokeWidth="4" />
-      <rect x="72" y="72" width="13" height="21" rx="6" fill="#A6A0C3" stroke="#3B2E5A" strokeWidth="4" />
-      {/* body + subtle belly shading */}
-      <ellipse cx="61" cy="56" rx="31" ry="25" fill="#A6A0C3" stroke="#3B2E5A" strokeWidth="4.5" />
-      <ellipse cx="66" cy="62" rx="17" ry="11" fill="#B5B0CF" />
+      <path d="M86 52 Q95 60 92 74" fill="none" stroke="#3B2E5A" strokeWidth="5" strokeLinecap="round" />
+      <path d="M86 52 Q95 60 92 74" fill="none" stroke="#A6A0C3" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="92" cy="76" r="2.6" fill="#3B2E5A" />
+      {/* far legs */}
+      <rect x="42" y="66" width="12" height="28" rx="6" fill="#918BB1" stroke="#3B2E5A" strokeWidth="4" />
+      <rect x="70" y="66" width="12" height="28" rx="6" fill="#918BB1" stroke="#3B2E5A" strokeWidth="4" />
+      {/* body */}
+      <ellipse cx="60" cy="52" rx="30" ry="24" fill="#A6A0C3" stroke="#3B2E5A" strokeWidth="4.5" />
+      {/* near legs */}
+      <rect x="36" y="68" width="13" height="27" rx="6" fill="#A6A0C3" stroke="#3B2E5A" strokeWidth="4" />
+      <rect x="66" y="68" width="13" height="27" rx="6" fill="#A6A0C3" stroke="#3B2E5A" strokeWidth="4" />
+      {/* toenails */}
+      <ellipse cx="40" cy="95" rx="4" ry="2" fill="#DCDCE6" stroke="#3B2E5A" strokeWidth="1.6" />
+      <ellipse cx="72" cy="95" rx="4" ry="2" fill="#DCDCE6" stroke="#3B2E5A" strokeWidth="1.6" />
+      <ellipse cx="45" cy="93" rx="3.4" ry="1.7" fill="#DCDCE6" stroke="#3B2E5A" strokeWidth="1.4" opacity="0.8" />
+      {/* back shading */}
+      <ellipse cx="66" cy="60" rx="16" ry="9" fill="#B5B0CF" opacity="0.9" />
       {/* head */}
-      <circle cx="31" cy="37" r="19" fill="#B5B0CF" stroke="#3B2E5A" strokeWidth="4.5" />
-      {/* ear */}
-      <ellipse cx="43" cy="37" rx="10" ry="13" fill="#C4BFDA" stroke="#3B2E5A" strokeWidth="3.5" />
-      {/* outlined trunk */}
-      <path d="M19 46 Q11 60 17 76 Q21 86 31 84" fill="none" stroke="#3B2E5A" strokeWidth="9" strokeLinecap="round" />
-      <path d="M19 46 Q13 60 18 75 Q22 84 30 83" fill="none" stroke="#A6A0C3" strokeWidth="4.5" strokeLinecap="round" />
-      {/* face */}
-      <circle cx="27" cy="33" r="3" fill="#3B2E5A" />
-      <circle cx="28" cy="32" r="1.1" fill="#FAFAFA" />
-      <path d="M28 44 Q33 48 38 45" fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="28" cy="36" r="20" fill="#B5B0CF" stroke="#3B2E5A" strokeWidth="4.5" />
+      {/* big ear */}
+      <ellipse cx="40" cy="36" rx="13" ry="16" fill="#C4BFDA" stroke="#3B2E5A" strokeWidth="3.5" />
+      <ellipse cx="41" cy="36" rx="8" ry="11" fill="#918BB1" opacity="0.6" />
+      {/* trunk: outlined, curled, with segment rings */}
+      <path d="M14 44 Q6 58 12 74 Q16 86 28 88 Q36 89 38 84" fill="none" stroke="#3B2E5A" strokeWidth="11" strokeLinecap="round" />
+      <path d="M14 44 Q6 58 12 74 Q16 86 28 88 Q36 89 38 84" fill="none" stroke="#A6A0C3" strokeWidth="6" strokeLinecap="round" />
+      <path d="M11 62 Q16 63 19 61 M13 74 Q18 75 21 73" stroke="#8B85AB" strokeWidth="2" strokeLinecap="round" fill="none" />
+      {/* tusk */}
+      <path d="M20 52 Q26 62 36 62" fill="none" stroke="#FAFAFA" strokeWidth="4.4" strokeLinecap="round" />
+      <path d="M20 52 Q26 62 36 62" fill="none" stroke="#3B2E5A" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      {/* eye + brow + smile */}
+      <circle cx="25" cy="30" r="3.2" fill="#3B2E5A" />
+      <circle cx="26.2" cy="28.8" r="1.1" fill="#FAFAFA" />
+      <path d="M18 24 Q21 22 25 23" fill="none" stroke="#3B2E5A" strokeWidth="2" strokeLinecap="round" />
+      <path d="M24 40 Q28 43 33 41" fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
+      {/* blush */}
+      <circle cx="18" cy="36" r="3" fill="#FF9FB2" opacity="0.75" />
     </svg>
   );
 }

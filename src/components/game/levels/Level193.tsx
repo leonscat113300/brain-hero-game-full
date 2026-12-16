@@ -178,8 +178,9 @@ export default function Level193({ lang, solved, onSolved, onMistake, onProgress
         <path d="M0 28 h400" stroke="#3B2E5A" strokeWidth="3" opacity="0.2" />
       </svg>
 
-      {/* three students with desks + claims (compact so evidence stays visible) */}
-      <div className="absolute inset-x-0 flex items-start justify-center gap-[3%]" style={{ top: "2%", padding: "0 3%" }}>
+      {/* three students with desks + claims — moved down toward the vertical
+          center so every desk, kid and evidence item is fully visible */}
+      <div className="absolute inset-x-0 flex items-start justify-center gap-[3%]" style={{ top: "13%", padding: "0 3%" }}>
         {KIDS.map((k) => {
           const isLiar = k.id === "c";
           const mood = liarFound ? (isLiar ? "sad" : "happy") : "normal";
@@ -211,7 +212,7 @@ export default function Level193({ lang, solved, onSolved, onMistake, onProgress
                 onClick={() => pick(k.id)}
                 disabled={solved}
                 aria-label={fa ? (k.id === "c" ? "رضا" : k.id === "a" ? "سینا" : "آرمان") : k.id === "c" ? "Reza" : k.id === "a" ? "Sayna" : "Arman"}
-                className="relative block w-[44%] cursor-pointer"
+                className="relative block w-[48%] cursor-pointer"
                 style={{
                   animation: wrongPick === k.id ? "shake-hard .5s ease" : undefined,
                   filter: hintPulse > 0 && isLiar && !solved ? "drop-shadow(0 0 12px #FFD154)" : undefined,

@@ -16,9 +16,11 @@ const POS: Array<{ left: number; top: number }> = [
   { left: 22, top: 13 },
   { left: 50, top: 11 },
   { left: 78, top: 13 },
-  { left: 26, top: 47 },
-  { left: 52, top: 45 },
-  { left: 78, top: 47 },
+  /* bottom row nudged right so mommy rabbit (left edge) stays fully visible
+     and no apple covers her face */
+  { left: 34, top: 47 },
+  { left: 59, top: 45 },
+  { left: 85, top: 47 },
 ];
 
 function AppleSvg({ wormy, out }: { wormy: boolean; out: boolean }) {

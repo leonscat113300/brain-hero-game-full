@@ -132,16 +132,16 @@ export default function Level365({ lang, solved, onSolved, onMistake, onProgress
           {/* grass ground */}
           <rect x="0" y="348" width="900" height="112" fill="#A5D6A7" />
           <rect x="0" y="348" width="900" height="8" fill="#8BC34A" />
-          {[100, 340, 470, 620, 800].map((x, i) => (
+          {[300, 520, 600, 760, 850].map((x, i) => (
             <path key={i} d={`M ${x} 396 q 4 -12 8 0 M ${x + 11} 399 q 4 -10 8 0`} stroke="#7CB65E" strokeWidth="3.4" fill="none" strokeLinecap="round" />
           ))}
           {/* flowers */}
           {[
-            { x: 130, y: 398, c: "#F48FB1" },
-            { x: 330, y: 412, c: "#FFD54F" },
-            { x: 460, y: 396, c: "#BA68C8" },
-            { x: 640, y: 412, c: "#F48FB1" },
-            { x: 790, y: 398, c: "#FFD54F" },
+            { x: 300, y: 412, c: "#F48FB1" },
+            { x: 545, y: 398, c: "#FFD54F" },
+            { x: 680, y: 412, c: "#BA68C8" },
+            { x: 810, y: 398, c: "#F48FB1" },
+            { x: 720, y: 396, c: "#FFD54F" },
           ].map((f, i) => (
             <g key={i} transform={`translate(${f.x} ${f.y})`}>
               <line x1="0" y1="4" x2="0" y2="18" stroke="#4E9B5F" strokeWidth="3" />
@@ -152,13 +152,13 @@ export default function Level365({ lang, solved, onSolved, onMistake, onProgress
             </g>
           ))}
 
-          {/* tree stump */}
-          <path d="M 152 344 L 152 392 Q 200 404 248 392 L 248 344 Z" fill="#8D6E63" stroke="#6D4C41" strokeWidth="5" />
-          <ellipse cx="200" cy="344" rx="48" ry="14" fill="#C89B6B" stroke="#6D4C41" strokeWidth="4" />
-          <ellipse cx="200" cy="344" rx="30" ry="8" fill="none" stroke="#A9825B" strokeWidth="3" />
+          {/* tree stump (center stage, under the fairy) */}
+          <path d="M 432 344 L 432 392 Q 480 406 528 392 L 528 344 Z" fill="#8D6E63" stroke="#6D4C41" strokeWidth="5" />
+          <ellipse cx="480" cy="344" rx="48" ry="14" fill="#C89B6B" stroke="#6D4C41" strokeWidth="4" />
+          <ellipse cx="480" cy="344" rx="30" ry="8" fill="none" stroke="#A9825B" strokeWidth="3" />
 
           {/* ===== the fairy (lifts off the stump after the wings attach) ===== */}
-          <g transform="translate(200 318)">
+          <g transform="translate(480 318)">
             <g style={{ transform: lift ? "translateY(-46px)" : "translateY(0px)", transition: "transform 1.1s cubic-bezier(.34,1.2,.5,1)" }}>
               <g style={{ animation: float ? "bob 1.9s ease-in-out infinite" : undefined }}>
                 {/* attached wings behind her back */}
@@ -229,10 +229,10 @@ export default function Level365({ lang, solved, onSolved, onMistake, onProgress
           {/* sparkle trail while she hovers */}
           {float &&
             [
-              { x: 162, y: 252 },
-              { x: 244, y: 244 },
-              { x: 186, y: 216 },
-              { x: 226, y: 208 },
+              { x: 442, y: 252 },
+              { x: 524, y: 244 },
+              { x: 466, y: 216 },
+              { x: 506, y: 208 },
             ].map((s, i) => (
               <g key={i} transform={`translate(${s.x} ${s.y})`}>
                 <circle r={3.5 + (i % 2)} fill="#FFE082" style={{ animation: `float-up 1.3s ${i * 0.3}s ease-out infinite` }} />
@@ -248,19 +248,19 @@ export default function Level365({ lang, solved, onSolved, onMistake, onProgress
         disabled={attached || done || solved}
         onClick={tapFairy}
         className="absolute rounded-full border-none bg-transparent p-0"
-        style={{ left: `${pctX(200)}%`, top: `${pctY(300)}%`, width: "17%", aspectRatio: "1 / 1.2", transform: "translate(-50%, -50%)", cursor: attached || done || solved ? "default" : "pointer", filter: hlFairy ? "drop-shadow(0 0 10px rgba(255,209,84,.75))" : undefined, zIndex: 12 }}
+        style={{ left: `${pctX(480)}%`, top: `${pctY(300)}%`, width: "17%", aspectRatio: "1 / 1.2", transform: "translate(-50%, -50%)", cursor: attached || done || solved ? "default" : "pointer", filter: hlFairy ? "drop-shadow(0 0 10px rgba(255,209,84,.75))" : undefined, zIndex: 12 }}
       />
 
       {/* invisible fairy drop zone */}
       <div
         ref={fairyRef}
         className="pointer-events-none absolute"
-        style={{ left: `${pctX(200)}%`, top: `${pctY(300)}%`, width: "18%", aspectRatio: "1 / 1.2", transform: "translate(-50%, -50%)" }}
+        style={{ left: `${pctX(480)}%`, top: `${pctY(300)}%`, width: "18%", aspectRatio: "1 / 1.2", transform: "translate(-50%, -50%)" }}
         aria-hidden
       />
 
-      {/* the wooden chest with glowing seam */}
-      <div className="absolute" style={{ left: "60%", top: "34%", width: "27%", minWidth: 160, zIndex: 15, filter: hlBox ? "drop-shadow(0 0 12px #FFD154)" : undefined }}>
+      {/* the wooden chest with glowing seam — moved to the LEFT side, richly detailed */}
+      <div className="absolute" style={{ left: "3%", top: "40%", width: "24%", minWidth: 130, zIndex: 15, filter: hlBox ? "drop-shadow(0 0 12px #FFD154)" : undefined }}>
         <button
           type="button"
           aria-label={fa ? "جعبهٔ چوبی" : "wooden box"}
@@ -273,24 +273,47 @@ export default function Level365({ lang, solved, onSolved, onMistake, onProgress
             {/* sparkles above the closed chest */}
             {!boxOpen && (
               <>
-                <path d="M 58 26 l 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#FFD154" style={{ animation: "breathe 1.1s ease-in-out infinite" }} />
-                <path d="M 164 40 l 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 5 -1.6 Z" fill="#FFE082" style={{ animation: "breathe 1.4s .3s ease-in-out infinite" }} />
+                <path d="M 58 20 l 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#FFD154" style={{ animation: "breathe 1.1s ease-in-out infinite" }} />
+                <path d="M 168 30 l 1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 5 -1.6 Z" fill="#FFE082" style={{ animation: "breathe 1.4s .3s ease-in-out infinite" }} />
               </>
             )}
             {/* glow leaking from the lid seam */}
             {!boxOpen && (
-              <rect x="34" y="76" width="152" height="7" rx="3.5" fill="#FFD154" style={{ animation: "breathe 1.3s ease-in-out infinite", filter: "drop-shadow(0 0 6px rgba(255,209,84,.85))" }} />
+              <rect x="32" y="80" width="156" height="6" rx="3" fill="#FFD154" style={{ animation: "breathe 1.3s ease-in-out infinite", filter: "drop-shadow(0 0 6px rgba(255,209,84,.85))" }} />
             )}
             {/* interior + inner glow once open */}
-            <rect x="34" y="76" width="152" height="12" fill="#3E2B20" />
-            {boxOpen && <rect x="40" y="77" width="140" height="9" rx="4" fill="#FFD154" opacity="0.55" style={{ animation: "breathe 1.4s ease-in-out infinite" }} />}
-            {/* base box */}
-            <rect x="28" y="82" width="164" height="72" rx="12" fill="#A1622F" stroke="#6D4C2F" strokeWidth="5" />
-            <line x1="32" y1="108" x2="188" y2="108" stroke="#8A4E24" strokeWidth="3" />
-            <line x1="32" y1="130" x2="188" y2="130" stroke="#8A4E24" strokeWidth="3" />
-            <rect x="52" y="82" width="16" height="72" fill="#5D4037" rx="3" />
-            <rect x="152" y="82" width="16" height="72" fill="#5D4037" rx="3" />
-            {/* lid flips open at the hinge */}
+            <rect x="32" y="80" width="156" height="12" fill="#3E2B20" />
+            {boxOpen && <rect x="38" y="81" width="144" height="9" rx="4" fill="#FFD154" opacity="0.55" style={{ animation: "breathe 1.4s ease-in-out infinite" }} />}
+            {/* feet */}
+            <rect x="36" y="156" width="22" height="9" rx="4" fill="#5D4037" stroke="#3E2723" strokeWidth="2" />
+            <rect x="162" y="156" width="22" height="9" rx="4" fill="#5D4037" stroke="#3E2723" strokeWidth="2" />
+            {/* base box with warm wood planks */}
+            <rect x="26" y="84" width="168" height="74" rx="10" fill="#A1622F" stroke="#6D4C2F" strokeWidth="5" />
+            <line x1="30" y1="104" x2="190" y2="104" stroke="#8A4E24" strokeWidth="3" />
+            <line x1="30" y1="124" x2="190" y2="124" stroke="#8A4E24" strokeWidth="3" />
+            <line x1="30" y1="144" x2="190" y2="144" stroke="#8A4E24" strokeWidth="3" />
+            <line x1="66" y1="86" x2="66" y2="156" stroke="#8A4E24" strokeWidth="2" opacity="0.6" />
+            <line x1="110" y1="86" x2="110" y2="156" stroke="#8A4E24" strokeWidth="2" opacity="0.6" />
+            <line x1="154" y1="86" x2="154" y2="156" stroke="#8A4E24" strokeWidth="2" opacity="0.6" />
+            {/* iron bands with rivets */}
+            <rect x="26" y="96" width="168" height="9" rx="4" fill="#4E342E" stroke="#3E2723" strokeWidth="2" />
+            <rect x="26" y="138" width="168" height="9" rx="4" fill="#4E342E" stroke="#3E2723" strokeWidth="2" />
+            {[38, 72, 148, 182].map((x) => (
+              <g key={`rv1${x}`}>
+                <circle cx={x} cy="100.5" r="2.2" fill="#B0BEC5" />
+                <circle cx={x} cy="142.5" r="2.2" fill="#B0BEC5" />
+              </g>
+            ))}
+            {/* corner brackets */}
+            <path d="M 26 92 L 26 84 Q 26 84 34 84 L 44 84 L 44 92 Z" fill="#4E342E" stroke="#3E2723" strokeWidth="2" />
+            <path d="M 194 92 L 194 84 Q 194 84 186 84 L 176 84 L 176 92 Z" fill="#4E342E" stroke="#3E2723" strokeWidth="2" />
+            <path d="M 26 150 L 26 158 L 44 158 L 44 150 Z" fill="#4E342E" stroke="#3E2723" strokeWidth="2" />
+            <path d="M 194 150 L 194 158 L 176 158 L 176 150 Z" fill="#4E342E" stroke="#3E2723" strokeWidth="2" />
+            {/* lock plate + keyhole */}
+            <rect x="97" y="96" width="26" height="26" rx="5" fill="#FFD154" stroke="#C9A227" strokeWidth="3" />
+            <circle cx="110" cy="106" r="3.4" fill="#5D4037" />
+            <path d="M 108 106 L 106 116 L 114 116 L 112 106 Z" fill="#5D4037" />
+            {/* arched lid flips open at the hinge */}
             <g
               style={{
                 transform: boxOpen ? "rotate(-104deg)" : "rotate(0deg)",
@@ -299,10 +322,17 @@ export default function Level365({ lang, solved, onSolved, onMistake, onProgress
                 transition: "transform .55s cubic-bezier(.3,1.3,.5,1)",
               }}
             >
-              <rect x="22" y="34" width="176" height="46" rx="20" fill="#B06F35" stroke="#6D4C2F" strokeWidth="5" />
-              <line x1="40" y1="46" x2="180" y2="46" stroke="#8A4E24" strokeWidth="3" />
-              <rect x="98" y="64" width="24" height="18" rx="4" fill="#FFD154" stroke="#C9A227" strokeWidth="3" />
-              <circle cx="110" cy="73" r="2.6" fill="#6D4C2F" />
+              <path d="M 26 84 L 26 56 Q 26 28 62 26 L 158 26 Q 194 28 194 56 L 194 84 Z" fill="#B06F35" stroke="#6D4C2F" strokeWidth="5" />
+              <path d="M 34 74 Q 110 62 186 74" fill="none" stroke="#8A4E24" strokeWidth="3" />
+              <path d="M 34 58 Q 110 46 186 58" fill="none" stroke="#8A4E24" strokeWidth="3" />
+              <path d="M 34 44 Q 110 32 186 44" fill="none" stroke="#8A4E24" strokeWidth="3" opacity="0.8" />
+              <rect x="26" y="64" width="168" height="9" rx="4" fill="#4E342E" stroke="#3E2723" strokeWidth="2" />
+              {[38, 72, 148, 182].map((x) => (
+                <circle key={`rv2${x}`} cx={x} cy="68.5" r="2.2" fill="#B0BEC5" />
+              ))}
+              {/* hasp that meets the lock plate */}
+              <rect x="99" y="72" width="22" height="14" rx="4" fill="#FFD154" stroke="#C9A227" strokeWidth="3" />
+              <circle cx="110" cy="79" r="2.6" fill="#6D4C2F" />
             </g>
           </svg>
         </button>
@@ -315,7 +345,7 @@ export default function Level365({ lang, solved, onSolved, onMistake, onProgress
           {...(solved || done ? {} : dragWings.bind)}
           className="absolute"
           style={{
-            left: "63.5%",
+            left: "6%",
             top: "13%",
             width: "18%",
             minWidth: 100,
@@ -345,7 +375,7 @@ export default function Level365({ lang, solved, onSolved, onMistake, onProgress
             style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: "#4A3660", border: "3px solid #C9A227", borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }}
             role="status"
           >
-            <span className="text-sm font-black">{fa ? "پری پرواز کرد! 🧚✨" : "The fairy flies! 🧚✨"}</span>
+            <span className="text-sm font-black">{fa ? "پری پرواز کرد!" : "The fairy flies!"}</span>
           </div>
           {[0, 1, 2, 3].map((i) => (
             <svg key={i} viewBox="0 0 16 16" className="pointer-events-none absolute z-40 w-[3.2%]" style={{ left: `${16 + i * 20}%`, top: "9%", animation: `confetti-fall 1.5s ${i * 0.15}s ease-in forwards` }} aria-hidden>

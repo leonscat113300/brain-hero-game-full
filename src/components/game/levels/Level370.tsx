@@ -226,7 +226,7 @@ export default function Level370({ lang, solved, onSolved, onMistake, onProgress
                   </text>
                 )}
                 {placed > i && (
-                  <g transform={`translate(${s.x} ${s.y}) scale(0.62)`} style={{ animation: "pop-in .35s ease both" }}>
+                  <g transform={`translate(${s.x} ${s.y}) scale(0.78)`} style={{ animation: "pop-in .35s ease both", filter: "drop-shadow(0 0 8px rgba(255,209,84,.8))" }}>
                     {ORDER[i] === "eye" ? <EyeArt /> : ORDER[i] === "key" ? <KeyArt /> : <HeartArt />}
                   </g>
                 )}
@@ -260,6 +260,24 @@ export default function Level370({ lang, solved, onSolved, onMistake, onProgress
           {/* wooden token tray below the desk — moved left so the three tokens rest in the clearly visible center-left of the scene */}
           <rect x="120" y="398" width="400" height="32" rx="10" fill="#8A6D3B" stroke="#5D4037" strokeWidth="5" />
           <line x1="132" y1="406" x2="508" y2="406" stroke="#5D4037" strokeWidth="3" opacity="0.5" />
+
+          {/* AFTER solving: the three placed shapes stay on show — a neat, fully
+              visible centered row of gold medallions on the desk front (they no
+              longer vanish into a corner) */}
+          {(bookOpen || done) && (
+            <g>
+              {ORDER.map((sym, i) => (
+                <g key={`rc${sym}`} transform={`translate(${360 + i * 90} 316)`} style={{ animation: `pop-in .45s ${0.15 + i * 0.12}s ease both` }}>
+                  <circle r="32" fill="#FFF8E1" stroke="#C9A227" strokeWidth="5" />
+                  <circle r="37" fill="none" stroke="#FFE082" strokeWidth="2.5" opacity="0.85" style={{ animation: "breathe 1.6s ease-in-out infinite" }} />
+                  <g transform="scale(0.95)">{sym === "eye" ? <EyeArt /> : sym === "key" ? <KeyArt /> : <HeartArt />}</g>
+                  <text y="50" textAnchor="middle" fontSize="15" fontWeight={900} fill="#8A6D3B">
+                    {i + 1}
+                  </text>
+                </g>
+              ))}
+            </g>
+          )}
         </svg>
       </div>
 
@@ -359,7 +377,7 @@ export default function Level370({ lang, solved, onSolved, onMistake, onProgress
       {done && (
         <>
           <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: "#4A3660", border: "3px solid #C9A227", borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
-            <span className="text-sm font-black">{fa ? "طلسم باز شد! 📖✨" : "Spellbook unlocked! 📖✨"}</span>
+            <span className="text-sm font-black">{fa ? "طلسم باز شد!" : "Spellbook unlocked!"}</span>
           </div>
           {[0, 1, 2, 3].map((i) => (
             <svg key={i} viewBox="0 0 16 16" className="pointer-events-none absolute z-40 w-[3.2%]" style={{ left: `${16 + i * 20}%`, top: "9%", animation: `confetti-fall 1.5s ${i * 0.15}s ease-in forwards` }} aria-hidden>

@@ -11,14 +11,15 @@ import { num } from "@/lib/game/utils";
 /* اتفاق افتاده است؟» — answer: the panel where the glass is still      */
 /* WHOLE (لیوان سالم) happened BEFORE the others.                       */
 /* Mechanic: Story-Panel First-Moment Pick (medium).                    */
-/* SCENE: cozy kitchen — cream tiles, sunny window top-left, jar shelf  */
-/* top-right; the master (round head, white beard, purple robe) waits   */
-/* at the right with a speech bubble «کدام اول شد؟». Four wooden        */
-/* framed panels in a 2×2 grid (P1 180,165 / P2 445,165 / P3 180,345 /  */
-/* P4 445,345) show the same counter at four moments: P1 glass WHOLE    */
-/* + sleeping cat (CORRECT), P2 glass tilted at the counter edge with   */
-/* drops falling, P3 glass mid-fall with cracks + flying shards,        */
-/* P4 shards piled on the floor beside a broom + sad puddle.            */
+/* SCENE (rebuilt): cozy kitchen — cream tiles, sunny window top-left,  */
+/* jar shelf top-right; the master (round head, white beard, purple     */
+/* robe) waits at the right with a speech bubble «کدام اول شد؟». Four   */
+/* wooden framed panels in a 2×2 grid (P1 180,165 / P2 445,165 /        */
+/* P3 180,345 / P4 445,345) show the same counter at four moments:      */
+/* P1 glass WHOLE + sleeping cat (CORRECT), P2 glass tilted at the      */
+/* counter edge with drops falling, P3 glass mid-fall with cracks +     */
+/* flying shards, P4 shards piled on the floor beside a broom + sad     */
+/* puddle.                                                              */
 /* INTERACTION: tap a panel. Correct P1 → film replay: panels light up  */
 /* in story order P1→P2→P3→P4 (gold ring + ۱..۴ number badge with       */
 /* sfx.tick at 0/350/700/1050ms) then win() with extended timings       */
@@ -32,6 +33,7 @@ import { num } from "@/lib/game/utils";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#B87333", "#D89A5B", "#FFD154", "#8C5A2B"];
+const INK = "#3B2E5A";
 
 const PANELS = [
   { x: 180, y: 165, fa: "بالا-چپ", en: "top-left" },
@@ -68,18 +70,21 @@ function PanelArt({ m }: { m: number }) {
       {/* moment 1 — glass standing WHOLE and full, cat sleeping, all calm */}
       {m === 0 && (
         <>
-          <rect x="65" y="56" width="26" height="40" rx="4" fill="#DFF1FB" fillOpacity="0.9" stroke="#6FA8CD" strokeWidth="3" />
+          <rect x="65" y="56" width="26" height="40" rx="5" fill="#DFF1FB" fillOpacity="0.92" stroke={INK} strokeWidth="3.5" />
           <rect x="68" y="74" width="20" height="19" rx="3" fill="#8FC7EA" />
           <ellipse cx="78" cy="74" rx="10" ry="2.6" fill="#B9DDF0" />
           <line x1="70" y1="62" x2="70" y2="72" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
-          <g stroke="#C68A4F" strokeWidth="3">
-            <ellipse cx="158" cy="112" rx="27" ry="13" fill="#F2B279" />
-            <path d="M 133 112 Q 123 104 132 96" fill="none" strokeLinecap="round" />
-            <circle cx="183" cy="106" r="11" fill="#F2B279" />
-            <path d="M 175 99 L 172 90 L 181 93 Z" fill="#F2B279" strokeLinejoin="round" />
-            <path d="M 188 97 L 193 89 L 195 98 Z" fill="#F2B279" strokeLinejoin="round" />
-            <path d="M 178 107 Q 181 110 184 107" fill="none" stroke="#8D5B2F" strokeWidth="2" strokeLinecap="round" />
+          {/* sleeping cat */}
+          <g>
+            <ellipse cx="158" cy="112" rx="27" ry="13" fill="#F2B279" stroke={INK} strokeWidth="3.5" />
+            <path d="M 133 112 Q 123 104 132 96" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+            <circle cx="183" cy="106" r="11" fill="#F2B279" stroke={INK} strokeWidth="3.5" />
+            <path d="M 175 99 L 172 90 L 181 93 Z" fill="#F2B279" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+            <path d="M 188 97 L 193 89 L 195 98 Z" fill="#F2B279" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+            <path d="M 178 106 q 1.5 2 3 0 M 184 106 q 1.5 2 3 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M 181 111 Q 184 113 187 111" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
             <path d="M 146 104 Q 150 108 146 112 M 156 102 Q 160 107 156 113" fill="none" stroke="#D89A5B" strokeWidth="2.5" strokeLinecap="round" />
+            <text x="166" y="82" fontSize="12" fontWeight="900" fill="#8D5B2F" textAnchor="middle">z z</text>
           </g>
         </>
       )}
@@ -88,20 +93,20 @@ function PanelArt({ m }: { m: number }) {
       {m === 1 && (
         <>
           <g transform="translate(160 78) rotate(38)">
-            <rect x="-13" y="-20" width="26" height="40" rx="4" fill="#DFF1FB" fillOpacity="0.9" stroke="#6FA8CD" strokeWidth="3" />
+            <rect x="-13" y="-20" width="26" height="40" rx="5" fill="#DFF1FB" fillOpacity="0.92" stroke={INK} strokeWidth="3.5" />
             <rect x="-10" y="0" width="20" height="17" rx="3" fill="#8FC7EA" />
           </g>
-          <circle cx="178" cy="112" r="4" fill="#8FC7EA" stroke="#6FA8CD" strokeWidth="2" />
-          <circle cx="188" cy="126" r="3.5" fill="#8FC7EA" stroke="#6FA8CD" strokeWidth="2" />
-          <circle cx="196" cy="140" r="3" fill="#8FC7EA" stroke="#6FA8CD" strokeWidth="2" />
-          <g stroke="#C68A4F" strokeWidth="3">
-            <ellipse cx="104" cy="118" rx="17" ry="11" fill="#F2B279" />
-            <circle cx="120" cy="106" r="10" fill="#F2B279" />
-            <path d="M 112 99 L 108 91 L 117 94 Z" fill="#F2B279" strokeLinejoin="round" />
-            <path d="M 124 98 L 129 91 L 130 99 Z" fill="#F2B279" strokeLinejoin="round" />
-            <circle cx="117" cy="105" r="1.8" fill="#4A3421" stroke="none" />
-            <circle cx="124" cy="105" r="1.8" fill="#4A3421" stroke="none" />
-            <path d="M 90 122 Q 82 110 90 104" fill="none" strokeLinecap="round" />
+          <circle cx="178" cy="112" r="4" fill="#8FC7EA" stroke={INK} strokeWidth="2" />
+          <circle cx="188" cy="126" r="3.5" fill="#8FC7EA" stroke={INK} strokeWidth="2" />
+          <circle cx="196" cy="140" r="3" fill="#8FC7EA" stroke={INK} strokeWidth="2" />
+          <g>
+            <ellipse cx="104" cy="118" rx="17" ry="11" fill="#F2B279" stroke={INK} strokeWidth="3.5" />
+            <circle cx="120" cy="106" r="10" fill="#F2B279" stroke={INK} strokeWidth="3.5" />
+            <path d="M 112 99 L 108 91 L 117 94 Z" fill="#F2B279" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+            <path d="M 124 98 L 129 91 L 130 99 Z" fill="#F2B279" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+            <circle cx="117" cy="105" r="1.8" fill={INK} />
+            <circle cx="124" cy="105" r="1.8" fill={INK} />
+            <path d="M 90 122 Q 82 110 90 104" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
           </g>
         </>
       )}
@@ -112,22 +117,22 @@ function PanelArt({ m }: { m: number }) {
           <path d="M 158 94 Q 170 82 186 80" fill="none" stroke="#B0C8D8" strokeWidth="2.5" strokeDasharray="5 5" strokeLinecap="round" />
           <path d="M 150 104 Q 166 92 188 90" fill="none" stroke="#B0C8D8" strokeWidth="2.5" strokeDasharray="5 5" strokeLinecap="round" />
           <g transform="translate(190 112) rotate(74)">
-            <rect x="-13" y="-20" width="26" height="40" rx="4" fill="#DFF1FB" fillOpacity="0.9" stroke="#6FA8CD" strokeWidth="3" />
+            <rect x="-13" y="-20" width="26" height="40" rx="5" fill="#DFF1FB" fillOpacity="0.92" stroke={INK} strokeWidth="3.5" />
             <rect x="-10" y="-4" width="20" height="20" rx="3" fill="#8FC7EA" />
             <path d="M -6 -14 L 0 -6 L -5 2 M 6 -10 L 2 0" fill="none" stroke="#4A6E85" strokeWidth="2" strokeLinecap="round" />
           </g>
           <path d="M 148 84 L 156 90 L 146 94 Z" fill="#CFE8F5" stroke="#7FB2D0" strokeWidth="2.5" strokeLinejoin="round" />
           <path d="M 166 66 L 174 74 L 163 76 Z" fill="#CFE8F5" stroke="#7FB2D0" strokeWidth="2.5" strokeLinejoin="round" />
           <path d="M 198 62 L 206 68 L 196 72 Z" fill="#CFE8F5" stroke="#7FB2D0" strokeWidth="2.5" strokeLinejoin="round" />
-          <g stroke="#C68A4F" strokeWidth="3">
-            <ellipse cx="104" cy="118" rx="17" ry="11" fill="#F2B279" />
-            <circle cx="120" cy="106" r="10" fill="#F2B279" />
-            <path d="M 110 98 L 104 92 L 115 93 Z" fill="#F2B279" strokeLinejoin="round" />
-            <path d="M 122 97 L 128 90 L 130 98 Z" fill="#F2B279" strokeLinejoin="round" />
+          <g>
+            <ellipse cx="104" cy="118" rx="17" ry="11" fill="#F2B279" stroke={INK} strokeWidth="3.5" />
+            <circle cx="120" cy="106" r="10" fill="#F2B279" stroke={INK} strokeWidth="3.5" />
+            <path d="M 110 98 L 104 92 L 115 93 Z" fill="#F2B279" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+            <path d="M 122 97 L 128 90 L 130 98 Z" fill="#F2B279" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
             <circle cx="116" cy="105" r="3.4" fill="#FFFDF5" stroke="#8D5B2F" strokeWidth="1.5" />
             <circle cx="124" cy="105" r="3.4" fill="#FFFDF5" stroke="#8D5B2F" strokeWidth="1.5" />
-            <circle cx="116" cy="105" r="1.4" fill="#4A3421" stroke="none" />
-            <circle cx="124" cy="105" r="1.4" fill="#4A3421" stroke="none" />
+            <circle cx="116" cy="105" r="1.4" fill={INK} />
+            <circle cx="124" cy="105" r="1.4" fill={INK} />
           </g>
         </>
       )}
@@ -136,7 +141,7 @@ function PanelArt({ m }: { m: number }) {
       {m === 3 && (
         <>
           <line x1="58" y1="30" x2="92" y2="118" stroke="#C68A4F" strokeWidth="5" strokeLinecap="round" />
-          <path d="M 84 112 L 106 120 L 100 140 L 76 132 Z" fill="#E8B04B" stroke="#B07A2A" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M 84 112 L 106 120 L 100 140 L 76 132 Z" fill="#E8B04B" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
           <path d="M 88 122 L 92 134 M 94 124 L 98 136 M 82 120 L 86 132" stroke="#B07A2A" strokeWidth="2" strokeLinecap="round" />
           <path d="M 116 132 L 126 118 L 136 132 Z" fill="#CFE8F5" stroke="#7FB2D0" strokeWidth="2.5" strokeLinejoin="round" />
           <path d="M 132 132 L 144 122 L 152 132 Z" fill="#CFE8F5" stroke="#7FB2D0" strokeWidth="2.5" strokeLinejoin="round" />
@@ -228,19 +233,14 @@ export default function Level563({ lang, solved, onSolved, onMistake, onProgress
             <line key={`th${y}`} x1="12" y1={y} x2="888" y2={y} stroke="#F3E3C8" strokeWidth="2.5" />
           ))}
           {/* window with sun top-left */}
-          <rect x="56" y="24" width="152" height="76" rx="10" fill="#DFF0F7" stroke="#C9A227" strokeWidth="5" />
-          <line x1="132" y1="24" x2="132" y2="100" stroke="#C9A227" strokeWidth="3.5" />
-          <line x1="56" y1="62" x2="208" y2="62" stroke="#C9A227" strokeWidth="3.5" />
-          <polygon points="70,42 120,42 190,118 120,118" fill="#FFE792" opacity="0.3" />
-          <circle cx="96" cy="52" r="13" fill="#FFD154" stroke="#C9A227" strokeWidth="3" />
-          {[0, 1, 2, 3, 4, 5].map((i) => {
-            const a = (i * Math.PI) / 3;
-            return (
-              <line key={`wr${i}`} x1={96 + Math.cos(a) * 17} y1={52 + Math.sin(a) * 17} x2={96 + Math.cos(a) * 22} y2={52 + Math.sin(a) * 22} stroke="#C9A227" strokeWidth="3" strokeLinecap="round" />
-            );
-          })}
+          <rect x="56" y="24" width="152" height="76" rx="12" fill="#FFFDF5" stroke={INK} strokeWidth="5" />
+          <rect x="66" y="34" width="132" height="56" rx="8" fill="#DFF0F7" />
+          <line x1="132" y1="34" x2="132" y2="90" stroke={INK} strokeWidth="3.5" />
+          <line x1="66" y1="62" x2="198" y2="62" stroke={INK} strokeWidth="3.5" />
+          <circle cx="98" cy="50" r="11" fill="#FFD154" stroke="#C9A227" strokeWidth="2.5" />
+          <path d="M 150 74 l 20 -16 10 24 Z" fill="#B5E3B0" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
           {/* jar shelf top-right */}
-          <rect x="636" y="52" width="226" height="10" rx="5" fill="#A9713B" stroke="#7A4A21" strokeWidth="3" />
+          <rect x="636" y="52" width="226" height="10" rx="5" fill="#A9713B" stroke={INK} strokeWidth="3" />
           <rect x="652" y="62" width="8" height="16" fill="#7A4A21" />
           <rect x="838" y="62" width="8" height="16" fill="#7A4A21" />
           {[
@@ -250,33 +250,43 @@ export default function Level563({ lang, solved, onSolved, onMistake, onProgress
             { x: 816, y: 30, w: 26, h: 22, c: "#F5CDB8" },
           ].map((j) => (
             <g key={`jar${j.x}`}>
-              <rect x={j.x} y={j.y} width={j.w} height={j.h} rx="5" fill={j.c} stroke="#B07A2A" strokeWidth="3" />
-              <rect x={j.x + 3} y={j.y - 5} width={j.w - 6} height="7" rx="3" fill="#C98F5F" stroke="#B07A2A" strokeWidth="2.5" />
+              <rect x={j.x} y={j.y} width={j.w} height={j.h} rx="5" fill={j.c} stroke={INK} strokeWidth="3" />
+              <rect x={j.x + 3} y={j.y - 5} width={j.w - 6} height="7" rx="3" fill="#C98F5F" stroke={INK} strokeWidth="2.5" />
             </g>
           ))}
-          {/* the master, right side */}
+          {/* the master, right side (complete body, ink outlines) */}
           <g>
-            <path d="M 688 344 Q 688 300 720 294 Q 752 300 752 344 Z" fill="#9575CD" stroke="#6A4FA3" strokeWidth="4" strokeLinejoin="round" />
-            <line x1="720" y1="302" x2="720" y2="344" stroke="#6A4FA3" strokeWidth="3" />
-            <path d="M 692 314 Q 676 322 678 336" stroke="#6A4FA3" strokeWidth="7" fill="none" strokeLinecap="round" />
-            <path d="M 748 314 Q 764 322 762 336" stroke="#6A4FA3" strokeWidth="7" fill="none" strokeLinecap="round" />
-            <circle cx="720" cy="264" r="24" fill="#FFDCB8" stroke="#C68A4F" strokeWidth="4" />
-            <path d="M 700 268 Q 698 298 720 302 Q 742 298 740 268 Q 730 280 720 280 Q 710 280 700 268 Z" fill="#FFFDF5" stroke="#C9C2B8" strokeWidth="3" strokeLinejoin="round" />
-            <path d="M 698 252 Q 700 234 720 232 Q 740 234 742 252 Q 720 244 698 252 Z" fill="#7E57C2" stroke="#5B3FA0" strokeWidth="3" strokeLinejoin="round" />
-            <circle cx="712" cy="258" r="2.8" fill="#4A3421" />
-            <circle cx="728" cy="258" r="2.8" fill="#4A3421" />
-            <path d="M 705 250 Q 711 247 716 250 M 724 250 Q 729 247 735 250" stroke="#8D8478" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+            {/* robe */}
+            <path d="M 684 352 Q 684 300 720 292 Q 756 300 756 352 Z" fill="#9575CD" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+            <line x1="720" y1="300" x2="720" y2="348" stroke="#6A4FA3" strokeWidth="3" />
+            <circle cx="720" cy="322" r="4.5" fill="#FFD154" stroke={INK} strokeWidth="1.6" />
+            {/* arms */}
+            <path d="M 690 314 Q 672 322 674 338" stroke={INK} strokeWidth="8" fill="none" strokeLinecap="round" />
+            <path d="M 690 314 Q 672 322 674 338" stroke="#9575CD" strokeWidth="4.5" fill="none" strokeLinecap="round" />
+            <path d="M 750 314 Q 768 322 766 338" stroke={INK} strokeWidth="8" fill="none" strokeLinecap="round" />
+            <path d="M 750 314 Q 768 322 766 338" stroke="#9575CD" strokeWidth="4.5" fill="none" strokeLinecap="round" />
+            {/* head */}
+            <circle cx="720" cy="262" r="25" fill="#FFDCB8" stroke={INK} strokeWidth="4" />
+            {/* beard */}
+            <path d="M 698 268 Q 696 300 720 304 Q 744 300 742 268 Q 731 282 720 282 Q 709 282 698 268 Z" fill="#FFFDF5" stroke="#C9C2B8" strokeWidth="3" strokeLinejoin="round" />
+            {/* hat */}
+            <path d="M 697 250 Q 699 230 720 228 Q 741 230 743 250 Q 720 241 697 250 Z" fill="#7E57C2" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+            <circle cx="720" cy="229" r="5" fill="#FFD154" stroke={INK} strokeWidth="2" />
+            {/* face */}
+            <circle cx="711" cy="257" r="2.8" fill={INK} />
+            <circle cx="729" cy="257" r="2.8" fill={INK} />
+            <path d="M 705 249 Q 710 246 715 249 M 725 249 Q 730 246 735 249" stroke="#8D8478" strokeWidth="2.5" fill="none" strokeLinecap="round" />
           </g>
         </svg>
       </div>
 
       {/* speech bubble above the master */}
       <div className="absolute flex flex-col items-center" style={{ left: `${pctX(720)}%`, top: `${pctY(198)}%`, transform: "translate(-50%, -50%)", zIndex: 16 }}>
-        <span className="rounded-2xl px-3 py-1.5 text-[13px] font-black" style={{ background: "#FFFDF5", border: "3px solid #6A4FA3", color: "#6A4FA3", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
+        <span className="rounded-2xl px-3 py-1.5 text-[13px] font-black" style={{ background: "#FFFDF5", border: `3px solid ${INK}`, color: "#6A4FA3", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
           {fa ? "کدام اول شد؟" : "Which came first?"}
         </span>
         <svg viewBox="0 0 18 12" width="18" height="12" aria-hidden>
-          <path d="M 1 0 L 17 0 L 9 11 Z" fill="#FFFDF5" stroke="#6A4FA3" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M 1 0 L 17 0 L 9 11 Z" fill="#FFFDF5" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
         </svg>
       </div>
 

@@ -7,14 +7,14 @@ import { num } from "@/lib/game/utils";
 
 /* ------------------------------------------------------------------ */
 /* Level 515 — The Sheep Trap («تلهٔ گوسفندها»). World 54 meadow: a    */
-/* fenced pen (80-430, y150-330) holding 17 tiny sheep, a wooden sign  */
-/* (560-850, y80-200) that reads «همه به‌جز ۹ فرار می‌کنند!», and the   */
-/* shepherd's ROTARY DIAL (center ~690,330): a wooden wheel with       */
-/* numbers ۰..۲۰ on a 270° arc — drag the knob (pointer angle → value  */
-/* snap) and watch the big center display. A lever «بشمار!» stands at  */
-/* (~838,382); a whistle hangs on the fence (250,210) → sfx + jiggle,  */
-/* but NO sheep ever leave early (the trap must hold). MECHANIC:       */
-/* pointer-angle rotary dial + lever (fresh — no keypad, no range bar).*/
+/* fenced pen holding 17 tiny sheep, a wooden sign that reads          */
+/* «همه به‌جز ۹ فرار می‌کنند!», and the shepherd's ROTARY DIAL: a      */
+/* wooden wheel with numbers ۰..۲۰ on a 270° arc — drag the knob       */
+/* (pointer angle → value snap) and watch the big center display.      */
+/* A lever «بشمار!» stands at (~838,382); a whistle hangs on the fence */
+/* (250,210) → sfx + jiggle, but NO sheep ever leave early (the trap   */
+/* must hold). MECHANIC: pointer-angle rotary dial + lever (fresh —    */
+/* no keypad, no range bar).                                           */
 /* Lever with 9 → gate opens, 9 sheep hop out in a line, badge ۹,      */
 /* confetti → win. Value 8 → sheep head-shake (the classic 17−9 trap), */
 /* 2nd time the special toast. Other values → mistake + «دوباره بشمار!»*/
@@ -24,6 +24,7 @@ import { num } from "@/lib/game/utils";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#FFD154", "#F48FB1", "#B26A00", "#7CB56B"];
+const INK = "#3B2E5A";
 
 const SHEEP_XY: [number, number][] = [
   [124, 196], [170, 182], [214, 198], [258, 184], [302, 200], [346, 186], [388, 200],
@@ -35,14 +36,23 @@ const OUT_XY: [number, number][] = Array.from({ length: 9 }, (_, i) => [118 + i 
 function SheepArt() {
   return (
     <svg viewBox="0 0 60 44" className="block h-full w-full" aria-hidden>
-      <ellipse cx="28" cy="24" rx="17" ry="12" fill="#FFFDF6" stroke="#8A6E4F" strokeWidth="3" />
-      <circle cx="16" cy="18" r="7" fill="#FFFDF6" stroke="#8A6E4F" strokeWidth="2.5" />
-      <circle cx="24" cy="14" r="7" fill="#FFFDF6" stroke="#8A6E4F" strokeWidth="2.5" />
-      <circle cx="34" cy="14" r="7" fill="#FFFDF6" stroke="#8A6E4F" strokeWidth="2.5" />
-      <circle cx="44" cy="20" r="8" fill="#5D4037" stroke="#3E2723" strokeWidth="2.5" />
-      <circle cx="47" cy="18" r="1.6" fill="#FFFDF6" />
-      <rect x="20" y="33" width="4" height="8" rx="2" fill="#5D4037" />
-      <rect x="32" y="33" width="4" height="8" rx="2" fill="#5D4037" />
+      {/* legs */}
+      <rect x="18" y="31" width="4.5" height="10" rx="2.2" fill="#6D4C41" stroke={INK} strokeWidth="1.6" />
+      <rect x="30" y="31" width="4.5" height="10" rx="2.2" fill="#6D4C41" stroke={INK} strokeWidth="1.6" />
+      <rect x="40" y="31" width="4.5" height="10" rx="2.2" fill="#6D4C41" stroke={INK} strokeWidth="1.6" />
+      {/* fluffy body */}
+      <ellipse cx="30" cy="23" rx="18" ry="12" fill="#FFFDF6" stroke={INK} strokeWidth="3" />
+      <circle cx="18" cy="17" r="6" fill="#FFFDF6" stroke={INK} strokeWidth="2.2" />
+      <circle cx="27" cy="13" r="6.5" fill="#FFFDF6" stroke={INK} strokeWidth="2.2" />
+      <circle cx="37" cy="14" r="6" fill="#FFFDF6" stroke={INK} strokeWidth="2.2" />
+      {/* head */}
+      <circle cx="45" cy="20" r="8.5" fill="#6D4C41" stroke={INK} strokeWidth="2.5" />
+      <ellipse cx="40" cy="12" rx="4" ry="3" fill="#6D4C41" stroke={INK} strokeWidth="1.8" transform="rotate(-24 40 12)" />
+      <circle cx="48" cy="18.5" r="1.7" fill="#FFFDF6" />
+      <circle cx="48.7" cy="18.2" r="0.7" fill={INK} />
+      <path d="M 44 24.5 Q 46.5 26.5 49 24.5" stroke="#FFFDF6" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      {/* tail nub */}
+      <circle cx="11" cy="21" r="3" fill="#FFFDF6" stroke={INK} strokeWidth="1.8" />
     </svg>
   );
 }
@@ -61,28 +71,32 @@ function DialArt({ value, lang }: { value: number; lang: "fa" | "en" }) {
         y1={110 + 88 * sin}
         x2={110 + (major ? 78 : 82) * cos}
         y2={110 + (major ? 78 : 82) * sin}
-        stroke="#8C5A2B"
+        stroke={major ? INK : "#8C5A2B"}
         strokeWidth={major ? 4 : 2.5}
         strokeLinecap="round"
       />
     );
     ticks.push(
-      <text key={`tx${i}`} x={110 + 70 * cos} y={110 + 70 * sin + 4} textAnchor="middle" fill={major ? "#5D3A21" : "#8C5A2B"} fontSize={major ? 12 : 10} fontWeight={800}>
+      <text key={`tx${i}`} x={110 + 70 * cos} y={110 + 70 * sin + 4} textAnchor="middle" fill={major ? INK : "#8C5A2B"} fontSize={major ? 12 : 10} fontWeight={800}>
         {num(i, lang)}
       </text>
     );
   }
   return (
     <svg viewBox="0 0 220 220" className="block h-full w-full" aria-hidden>
-      <circle cx="110" cy="110" r="102" fill="#C77B3B" stroke="#8C5A2B" strokeWidth="8" />
-      <circle cx="110" cy="110" r="86" fill="#F7E7C5" stroke="#B26A00" strokeWidth="4" />
+      {/* wooden dial body */}
+      <circle cx="110" cy="110" r="102" fill="#C98A4B" stroke={INK} strokeWidth="8" />
+      <circle cx="110" cy="110" r="88" fill="#FBF3DF" stroke="#8C5A2B" strokeWidth="4" />
       {ticks}
+      {/* pointer knob (rotates with the value) */}
       <g transform={`rotate(${value * 13.5 - 135} 110 110)`}>
-        <line x1="110" y1="76" x2="110" y2="52" stroke="#C0483B" strokeWidth="9" strokeLinecap="round" />
-        <circle cx="110" cy="52" r="10" fill="#C0483B" stroke="#A33328" strokeWidth="3.5" />
+        <line x1="110" y1="76" x2="110" y2="52" stroke="#E5493D" strokeWidth="9" strokeLinecap="round" />
+        <circle cx="110" cy="52" r="10" fill="#E5493D" stroke={INK} strokeWidth="3.5" />
+        <circle cx="107" cy="49" r="2.6" fill="rgba(255,255,255,.7)" />
       </g>
-      <circle cx="110" cy="110" r="34" fill="#FFFDF5" stroke="#8C5A2B" strokeWidth="5" />
-      <text x="110" y="121" textAnchor="middle" fill="#5D3A21" fontSize="30" fontWeight={900}>
+      {/* center display */}
+      <circle cx="110" cy="110" r="34" fill="#FFFDF5" stroke={INK} strokeWidth="5" />
+      <text x="110" y="121" textAnchor="middle" fill={INK} fontSize="30" fontWeight={900}>
         {num(value, lang)}
       </text>
     </svg>
@@ -228,43 +242,72 @@ export default function Level515({ lang, solved, onSolved, onMistake, onProgress
         {/* meadow + pen + sign scenery */}
         <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
           <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-            <rect x="6" y="6" width="888" height="448" rx="30" fill="#FAEDD8" stroke="#8C5A2B" strokeWidth="7" />
+            <rect x="6" y="6" width="888" height="448" rx="30" fill="#FAEDD8" stroke={INK} strokeWidth="7" />
+            {/* sun with rays */}
             <circle cx="110" cy="72" r="24" fill="#FFD154" stroke="#E5A231" strokeWidth="4" />
-            <ellipse cx="620" cy="330" rx="150" ry="24" fill="#D7EBB4" />
-            <ellipse cx="180" cy="390" rx="130" ry="22" fill="#D7EBB4" />
-            <rect x="6" y="340" width="888" height="114" fill="#C8E6A0" />
-            <line x1="6" y1="340" x2="894" y2="340" stroke="#A5C97E" strokeWidth="4" />
-            {[70, 470, 490, 86, 500, 96, 480].map((fx, k) => (
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
+              const a = (k * Math.PI) / 4;
+              return <line key={`sr${k}`} x1={110 + 29 * Math.cos(a)} y1={72 + 29 * Math.sin(a)} x2={110 + 37 * Math.cos(a)} y2={72 + 37 * Math.sin(a)} stroke="#E5A231" strokeWidth="3.5" strokeLinecap="round" />;
+            })}
+            {/* clouds */}
+            <ellipse cx="420" cy="66" rx="42" ry="13" fill="#FFFDF6" opacity="0.9" />
+            <ellipse cx="452" cy="58" rx="26" ry="11" fill="#FFFDF6" opacity="0.9" />
+            <ellipse cx="330" cy="80" rx="26" ry="10" fill="#FFFDF6" opacity="0.75" />
+            {/* rolling hills */}
+            <ellipse cx="620" cy="348" rx="200" ry="42" fill="#DCF0BC" />
+            <ellipse cx="160" cy="410" rx="220" ry="44" fill="#DCF0BC" />
+            {/* grass floor */}
+            <rect x="6" y="352" width="888" height="102" fill="#C8E6A0" />
+            <line x1="6" y1="352" x2="894" y2="352" stroke="#A5C97E" strokeWidth="4" />
+            {/* flowers + grass tufts */}
+            {[[70, 372, "#F48FB1"], [724, 380, "#FFFDF6"], [770, 366, "#F48FB1"], [92, 404, "#FFFDF6"], [676, 420, "#F48FB1"], [540, 388, "#FFFDF6"], [452, 426, "#F48FB1"]].map(([fx, fy, fc], k) => (
               <g key={`fl${k}`}>
-                <circle cx={fx + (k % 3) * 5} cy={356 + (k % 4) * 22} r="4" fill={k % 2 ? "#F48FB1" : "#FFFDF6"} stroke="#C25E8A" strokeWidth="1.5" />
+                <line x1={fx as number} y1={fy as number} x2={fx as number} y2={(fy as number) + 10} stroke="#7CB56B" strokeWidth="2.5" strokeLinecap="round" />
+                <circle cx={fx as number} cy={fy as number} r="4.5" fill={fc as string} stroke={INK} strokeWidth="1.6" />
               </g>
             ))}
             {/* pen grass */}
             <rect x="88" y="160" width="334" height="164" rx="14" fill="#D7EBB4" />
             {/* fence rails (front rail split by the gate) */}
-            <rect x="80" y="172" width="350" height="12" rx="6" fill="#B26A00" stroke="#8C5A2B" strokeWidth="3" />
-            <rect x="80" y="240" width="350" height="12" rx="6" fill="#B26A00" stroke="#8C5A2B" strokeWidth="3" />
-            <rect x="80" y="300" width="136" height="12" rx="6" fill="#B26A00" stroke="#8C5A2B" strokeWidth="3" />
-            <rect x="284" y="300" width="146" height="12" rx="6" fill="#B26A00" stroke="#8C5A2B" strokeWidth="3" />
+            <rect x="80" y="172" width="350" height="12" rx="6" fill="#B26A00" stroke={INK} strokeWidth="3" />
+            <rect x="80" y="240" width="350" height="12" rx="6" fill="#B26A00" stroke={INK} strokeWidth="3" />
+            <rect x="80" y="300" width="136" height="12" rx="6" fill="#B26A00" stroke={INK} strokeWidth="3" />
+            <rect x="284" y="300" width="146" height="12" rx="6" fill="#B26A00" stroke={INK} strokeWidth="3" />
             {[86, 150, 214, 286, 350, 414].map((px) => (
-              <rect key={px} x={px - 6} y="152" width="12" height="182" rx="5" fill="#A9713B" stroke="#8C5A2B" strokeWidth="3" />
+              <g key={px}>
+                <rect x={px - 6} y="150" width="12" height="184" rx="5" fill="#A9713B" stroke={INK} strokeWidth="3" />
+                <circle cx={px} cy="152" r="3" fill={INK} />
+              </g>
             ))}
             {/* front gate doors (swing open on win) */}
-            <rect x="216" y="296" width="34" height="38" rx="4" fill="#A9713B" stroke="#8C5A2B" strokeWidth="3" style={{ transformBox: "fill-box", transformOrigin: "left center", transform: gateOpen ? "scaleX(.15)" : "scaleX(1)", transition: "transform .6s ease-in-out" }} />
-            <rect x="250" y="296" width="34" height="38" rx="4" fill="#A9713B" stroke="#8C5A2B" strokeWidth="3" style={{ transformBox: "fill-box", transformOrigin: "right center", transform: gateOpen ? "scaleX(.15)" : "scaleX(1)", transition: "transform .6s ease-in-out" }} />
+            <rect x="216" y="296" width="34" height="38" rx="4" fill="#A9713B" stroke={INK} strokeWidth="3" style={{ transformBox: "fill-box", transformOrigin: "left center", transform: gateOpen ? "scaleX(.15)" : "scaleX(1)", transition: "transform .6s ease-in-out" }} />
+            <rect x="250" y="296" width="34" height="38" rx="4" fill="#A9713B" stroke={INK} strokeWidth="3" style={{ transformBox: "fill-box", transformOrigin: "right center", transform: gateOpen ? "scaleX(.15)" : "scaleX(1)", transition: "transform .6s ease-in-out" }} />
+            {/* shepherd with crook watching over the gate */}
+            <g>
+              <path d="M 34 372 Q 34 344 54 340 Q 74 344 74 372 Z" fill="#7CB56B" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
+              <line x1="54" y1="346" x2="54" y2="366" stroke={INK} strokeWidth="2.5" />
+              <path d="M 36 352 Q 22 356 22 372" stroke={INK} strokeWidth="6" fill="none" strokeLinecap="round" />
+              <circle cx="54" cy="322" r="14" fill="#F5D3A8" stroke={INK} strokeWidth="3.5" />
+              <path d="M 42 316 Q 46 306 58 308 Q 66 310 66 318 Q 54 312 42 316 Z" fill="#8C5A2B" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+              <circle cx="49" cy="323" r="1.8" fill={INK} />
+              <circle cx="59" cy="323" r="1.8" fill={INK} />
+              <path d="M 50 329 Q 54 331 58 329" stroke={INK} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+            </g>
           </svg>
         </div>
 
         {/* wooden sign with the trap question */}
         <div className="absolute" style={{ left: `${pctX(705)}%`, top: `${pctY(140)}%`, width: "33%", minWidth: 280, aspectRatio: "300 / 152", transform: "translate(-50%, -50%)", zIndex: 12, animation: hlSign ? "l515-hint 1.1s ease-in-out infinite" : undefined, filter: "drop-shadow(0 4px 6px rgba(80,50,15,.2))" }}>
           <svg viewBox="0 0 300 152" className="block h-full w-full" aria-hidden>
-            <rect x="140" y="104" width="20" height="44" rx="6" fill="#8C5A2B" />
-            <rect x="8" y="8" width="284" height="100" rx="14" fill="#B26A00" stroke="#8C5A2B" strokeWidth="5" />
-            <rect x="18" y="18" width="264" height="80" rx="10" fill="#F7E7C5" stroke="#8C5A2B" strokeWidth="3" />
-            <text x="150" y="48" textAnchor="middle" fill="#5D3A21" fontSize="17" fontWeight={900}>
+            <rect x="140" y="102" width="20" height="46" rx="7" fill="#8C5A2B" stroke={INK} strokeWidth="3" />
+            <rect x="8" y="8" width="284" height="100" rx="16" fill="#B26A00" stroke={INK} strokeWidth="5" />
+            <rect x="18" y="18" width="264" height="80" rx="11" fill="#FBF3DF" stroke="#8C5A2B" strokeWidth="3" />
+            <circle cx="30" cy="30" r="2.6" fill={INK} />
+            <circle cx="270" cy="30" r="2.6" fill={INK} />
+            <text x="150" y="50" textAnchor="middle" fill={INK} fontSize="17" fontWeight={900}>
               {fa ? `همه به‌جز ${num(9, lang)} فرار می‌کنند!` : "All but 9 run away!"}
             </text>
-            <text x="150" y="80" textAnchor="middle" fill="#8C5A2B" fontSize="14" fontWeight={800}>
+            <text x="150" y="82" textAnchor="middle" fill="#8C5A2B" fontSize="14" fontWeight={800}>
               {fa ? "چند گوسفند ماند؟" : "How many remain?"}
             </text>
           </svg>
@@ -307,10 +350,11 @@ export default function Level515({ lang, solved, onSolved, onMistake, onProgress
           style={{ left: `${pctX(250)}%`, top: `${pctY(210)}%`, width: "11%", minWidth: 80, aspectRatio: "1 / 1", transform: "translate(-50%, -50%)", zIndex: 18, cursor: frozen ? "default" : "pointer" }}
         >
           <svg viewBox="0 0 80 80" className="block h-full w-full" aria-hidden>
-            <circle cx="40" cy="40" r="34" fill="#C77B3B" stroke="#8C5A2B" strokeWidth="5" />
-            <rect x="20" y="34" width="24" height="12" rx="5" fill="#F7E7C5" stroke="#8C5A2B" strokeWidth="3" />
-            <rect x="40" y="28" width="20" height="24" rx="8" fill="#F7E7C5" stroke="#8C5A2B" strokeWidth="3" />
-            <circle cx="50" cy="40" r="4" fill="#8C5A2B" />
+            <circle cx="40" cy="40" r="34" fill="#C98A4B" stroke={INK} strokeWidth="5" />
+            <path d="M 20 36 h 26 v 8 h -26 z" fill="#FBF3DF" stroke={INK} strokeWidth="3" />
+            <rect x="42" y="28" width="18" height="24" rx="9" fill="#FBF3DF" stroke={INK} strokeWidth="3" />
+            <circle cx="51" cy="40" r="4" fill={INK} />
+            <circle cx="40" cy="40" r="34" fill="none" stroke={INK} strokeWidth="5" />
           </svg>
         </button>
 
@@ -354,12 +398,13 @@ export default function Level515({ lang, solved, onSolved, onMistake, onProgress
           style={{ left: `${pctX(838)}%`, top: `${pctY(382)}%`, width: "11%", minWidth: 92, aspectRatio: "90 / 76", transform: "translate(-50%, -50%)", zIndex: 26, cursor: frozen ? "default" : "pointer", animation: hlLever ? "l515-hint 1.1s ease-in-out infinite" : undefined }}
         >
           <svg viewBox="0 0 90 76" className="block h-full w-full" aria-hidden>
-            <rect x="14" y="44" width="62" height="18" rx="9" fill="#8C5A2B" />
-            <text x="45" y="57" textAnchor="middle" fill="#F7E7C5" fontSize="13" fontWeight={900}>
-              {fa ? "" : ""}
+            <rect x="12" y="44" width="66" height="20" rx="10" fill="#8C5A2B" stroke={INK} strokeWidth="4" />
+            <text x="45" y="58" textAnchor="middle" fill="#FBF3DF" fontSize="11" fontWeight={900}>
+              {fa ? "بشمار!" : "count!"}
             </text>
-            <rect x="42" y="14" width="10" height="34" rx="5" fill="#A9713B" stroke="#8C5A2B" strokeWidth="3" transform="rotate(12 47 48)" />
-            <circle cx="64" cy="14" r="13" fill="#E5493D" stroke="#A33328" strokeWidth="4" />
+            <rect x="42" y="14" width="10" height="34" rx="5" fill="#A9713B" stroke={INK} strokeWidth="3" transform="rotate(12 47 48)" />
+            <circle cx="64" cy="14" r="13" fill="#E5493D" stroke={INK} strokeWidth="4" />
+            <circle cx="60.5" cy="11" r="3" fill="rgba(255,255,255,.6)" />
           </svg>
         </button>
 

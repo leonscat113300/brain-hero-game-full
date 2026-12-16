@@ -27,27 +27,50 @@ function BatterySvg() {
 function ScientistSvg({ happy }: { happy: boolean }) {
   return (
     <svg viewBox="0 0 70 100" className="block w-full" aria-hidden>
-      <rect x="26" y="80" width="8" height="18" rx="4" fill="#3B2E5A" opacity="0.2" />
-      <rect x="40" y="80" width="8" height="18" rx="4" fill="#3B2E5A" opacity="0.2" />
-      <rect x="18" y="50" width="34" height="34" rx="13" fill="#FAFAFA" stroke="#3B2E5A" strokeWidth="3" />
-      <rect x="18" y="50" width="34" height="14" rx="7" fill="#E15A74" stroke="#3B2E5A" strokeWidth="3" />
-      <circle cx="35" cy="28" r="16" fill="#F6C79A" stroke="#3B2E5A" strokeWidth="3" />
-      <path d="M20 20 Q24 10 35 10 Q46 10 50 20 L50 26 Q43 18 35 18 Q27 18 20 26 Z" fill="#6B4A2B" />
+      {/* ground shadow */}
+      <ellipse cx="35" cy="96" rx="22" ry="4" fill="#3B2E5A" opacity="0.14" />
+      {/* legs (trousers) + shoes */}
+      <path d="M28 78 L28 91 M42 78 L42 91" stroke="#3B2E5A" strokeWidth="7.5" strokeLinecap="round" />
+      <path d="M28 78 L28 89 M42 78 L42 89" stroke="#33205E" strokeWidth="4.4" strokeLinecap="round" />
+      <ellipse cx="26.5" cy="93.5" rx="7.5" ry="4.4" fill="#78909C" stroke="#3B2E5A" strokeWidth="3" />
+      <ellipse cx="43.5" cy="93.5" rx="7.5" ry="4.4" fill="#78909C" stroke="#3B2E5A" strokeWidth="3" />
+      {/* lab coat */}
+      <rect x="18" y="44" width="34" height="36" rx="12" fill="#FAFAFA" stroke="#3B2E5A" strokeWidth="4" />
+      <path d="M35 58 L35 78" stroke="#3B2E5A" strokeWidth="2.2" opacity="0.45" />
+      <path d="M27 45 L35 55 L43 45 Q35 40 27 45 Z" fill="#E15A74" stroke="#3B2E5A" strokeWidth="2.6" strokeLinejoin="round" />
+      <circle cx="30" cy="62" r="1.7" fill="#3B2E5A" opacity="0.6" />
+      <circle cx="30" cy="70" r="1.7" fill="#3B2E5A" opacity="0.6" />
+      {/* sleeves + hands */}
+      <path d="M20 50 Q14 60 16 70" fill="none" stroke="#3B2E5A" strokeWidth="8" strokeLinecap="round" />
+      <path d="M20 50 Q14 60 16 70" fill="none" stroke="#FAFAFA" strokeWidth="4.8" strokeLinecap="round" />
+      <circle cx="16.5" cy="73" r="4.6" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.8" />
+      <path d="M50 50 Q56 60 54 70" fill="none" stroke="#3B2E5A" strokeWidth="8" strokeLinecap="round" />
+      <path d="M50 50 Q56 60 54 70" fill="none" stroke="#FAFAFA" strokeWidth="4.8" strokeLinecap="round" />
+      <circle cx="53.5" cy="73" r="4.6" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.8" />
+      {/* head */}
+      <circle cx="35" cy="26" r="17" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="4.5" />
+      {/* hair */}
+      <path d="M19 24 Q19 8 35 8 Q51 8 51 24 Q46 15 35 15 Q24 15 19 24 Z" fill="#6B4A2B" stroke="#3B2E5A" strokeWidth="2.8" />
+      <path d="M50 15 Q56 12 57 18" fill="none" stroke="#6B4A2B" strokeWidth="3" strokeLinecap="round" />
       {happy ? (
         <>
-          <path d="M26 28 Q29 24 32 28 M38 28 Q41 24 44 28" fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M28 35 Q35 41 42 35" fill="none" stroke="#3B2E5A" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M26 26 Q29 23 32 26 M38 26 Q41 23 44 26" fill="none" stroke="#3B2E5A" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M28 33 Q35 40 42 33" fill="none" stroke="#3B2E5A" strokeWidth="2.8" strokeLinecap="round" />
         </>
       ) : (
         <>
-          <circle cx="21" cy="29" r="7.5" fill="none" stroke="#3B2E5A" strokeWidth="2.6" />
-          <circle cx="49" cy="29" r="7.5" fill="none" stroke="#3B2E5A" strokeWidth="2.6" />
-          <path d="M28.5 29 L41.5 29" stroke="#3B2E5A" strokeWidth="2.6" />
-          <circle cx="21" cy="29" r="2.4" fill="#3B2E5A" />
-          <circle cx="49" cy="29" r="2.4" fill="#3B2E5A" />
-          <path d="M29 38 Q35 35 41 38" fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="27" cy="27" r="6.2" fill="#E7F4F2" opacity="0.85" stroke="#3B2E5A" strokeWidth="2.6" />
+          <circle cx="43" cy="27" r="6.2" fill="#E7F4F2" opacity="0.85" stroke="#3B2E5A" strokeWidth="2.6" />
+          <path d="M33.2 27 L36.8 27" stroke="#3B2E5A" strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="27" cy="27" r="2.3" fill="#3B2E5A" />
+          <circle cx="43" cy="27" r="2.3" fill="#3B2E5A" />
+          <circle cx="27.9" cy="26.2" r="0.9" fill="#FAFAFA" />
+          <circle cx="43.9" cy="26.2" r="0.9" fill="#FAFAFA" />
+          <path d="M29 36 Q35 33 41 36" fill="none" stroke="#3B2E5A" strokeWidth="2.5" strokeLinecap="round" />
         </>
       )}
+      <circle cx="21" cy="33" r="2.6" fill="#FFB3BE" opacity="0.8" />
+      <circle cx="49" cy="33" r="2.6" fill="#FFB3BE" opacity="0.8" />
     </svg>
   );
 }

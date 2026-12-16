@@ -122,9 +122,10 @@ public class MainActivity extends Activity {
           "(function(){try{" +
           "var K='brain-challenge-save-r2';" +
           "var raw=localStorage.getItem(K);" +
-          "if(!raw){localStorage.setItem(K,JSON.stringify({state:{lang:'LANG'},version:7}));location.reload();return;}" +
+          "if(!raw){localStorage.setItem(K,JSON.stringify({state:{lang:'LANG'},version:8}));location.reload();return;}" +
           "var d=JSON.parse(raw);" +
           "if(d&&d.state&&!d.state.lang){d.state.lang='LANG';localStorage.setItem(K,JSON.stringify(d));location.reload();}" +
+          "window.__exitApp=function(){try{AndroidGameBridge.exitApp();}catch(e){}};" +
           "}catch(e){}})();";
         v.evaluateJavascript(seed, null);
       }
@@ -172,6 +173,24 @@ public class MainActivity extends Activity {
 
     /* production stability: never expose remote debugging */
     v.setWebContentsDebuggingEnabled(false);
+
+    /* native bridge: the in-game exit dialog asks the activity to close for real */
+    v.addJavascriptInterface(new Object() {
+      @android.webkit.JavascriptInterface
+      public void exitApp() {
+        runOnUiThread(() -> {
+          try {
+            if (web != null) web.loadUrl("about:blank");
+          } catch (Throwable ignored) {
+          }
+          try {
+            finishAndRemoveTask();
+          } catch (Throwable ignored) {
+            finish();
+          }
+        });
+      }
+    }, "AndroidGameBridge");
     return v;
   }
 
@@ -230,6 +249,27 @@ public class MainActivity extends Activity {
         });
     } else {
       super.onBackPressed();
+    }
+  }
+
+  @Override
+  protected void onPause() {
+    /* Home button / app switch: the webview pauses itself, but WebAudio can
+       keep playing on some devices — tell the game to hard-kill every sound
+       (music loop + AudioContext) before pausing. */
+    if (web != null) {
+      web.evaluateJavascript("(function(){try{if(window.__onAppPause)window.__onAppPause();}catch(e){}})()", null);
+      web.onPause();
+    }
+    super.onPause();
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    if (web != null) {
+      web.onResume();
+      web.evaluateJavascript("(function(){try{if(window.__onAppResume)window.__onAppResume();}catch(e){}})()", null);
     }
   }
 

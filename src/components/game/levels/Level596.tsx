@@ -11,28 +11,31 @@ import { num } from "@/lib/game/utils";
 /* ستون قرار بگیرند.» solution: «علامت‌ها را مثل یک جدول لاتین مرتب    */
 /* کن؛ در هر ردیف و ستون هر علامت فقط یک بار قرار بگیرد.»             */
 /* Mechanic: Latin-Square Sign Placement (special).                   */
-/* SCENE: dark study wall (#2E2233) above a wooden table; a 4×4 grid  */
-/* of 62×62 cells (12px gap) at scene (300,46). The locked diagonal   */
-/* is pre-filled: star / moon / leaf / drop with a gold corner lock   */
-/* dot. A wooden tray at the bottom holds four chips (sign icon +     */
-/* count badge with num()); counts start at 3 each.                   */
-/* PLAY: drag a chip (its own useDragMove; ghost follows). On release */
-/* the nearest EMPTY cell center within 80px is picked; if the sign   */
-/* already exists in that row or column → REJECT (cell shakes, toast  */
+/* SCENE (rebuilt): a cozy midnight study — deep plum wall with faint  */
+/* paneling and a string of fairy lights, a bookshelf with jars, a     */
+/* moon tapestry, and a wooden table with grain; the 4×4 grid of cream */
+/* tiles (62×62 cells, 12px gap) at scene (300,46). The locked         */
+/* diagonal is pre-filled: star / moon / leaf / drop with a gold corner*/
+/* lock pin. A wooden tray at the bottom holds four chips (sign icon + */
+/* count badge with num()); counts start at 3 each.                    */
+/* PLAY: drag a chip (its own useDragMove; ghost follows). On release  */
+/* the nearest EMPTY cell center within 80px is picked; if the sign    */
+/* already exists in that row or column → REJECT (cell shakes, toast   */
 /* «در این ردیف یا ستون تکراری است!»), else the sign is placed        */
-/* (count−1, sfx.pop). Tapping a placed non-locked sign returns it to */
+/* (count−1, sfx.pop). Tapping a placed non-locked sign returns it to  */
 /* the tray (+1, sfx.tick). When all 16 cells are filled → formal     */
-/* Latin validation (each sign once per row and column) → win.        */
-/* onProgress: 0.3 first placement, 0.7 at 8 placed, 1 on win.        */
-/* hintPulse: the first empty cell + the first valid tray chip for it */
-/* both pulse gold (l596-hint).                                       */
-/* DIFFERS from lights-out flipping and tap-grid games: Latin-square  */
-/* uniqueness placement with drag-from-tray.                          */
+/* Latin validation (each sign once per row and column) → win.         */
+/* onProgress: 0.3 first placement, 0.7 at 8 placed, 1 on win.         */
+/* hintPulse: the first empty cell + the first valid tray chip for it  */
+/* both pulse gold (l596-hint).                                        */
+/* DIFFERS from lights-out flipping and tap-grid games: Latin-square   */
+/* uniqueness placement with drag-from-tray.                           */
 /* ------------------------------------------------------------------ */
 
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#FFD154", "#C9A0DC", "#7FD8A0", "#7FD8CF"];
+const INK = "#3B2E5A";
 
 type Sym = "star" | "moon" | "leaf" | "drop";
 type Grid = Array<Array<Sym | null>>;
@@ -83,14 +86,14 @@ function SignIcon({ s, size = 30 }: { s: Sym; size?: number | string }) {
   if (s === "star") {
     return (
       <svg viewBox="0 0 30 30" width={size} height={size} aria-hidden>
-        <path d="M15,2 L17.9,10 L26.5,10.5 L19.8,15.6 L22,23.8 L15,19.2 L8,23.8 L10.2,15.6 L3.5,10.5 L12.1,10 Z" fill="#FFD154" stroke="#C9A227" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M15,2 L17.9,10 L26.5,10.5 L19.8,15.6 L22,23.8 L15,19.2 L8,23.8 L10.2,15.6 L3.5,10.5 L12.1,10 Z" fill="#FFD154" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
       </svg>
     );
   }
   if (s === "moon") {
     return (
       <svg viewBox="0 0 30 30" width={size} height={size} aria-hidden>
-        <path d="M20,3 a12.5,12.5 0 1 0 7,22.5 a15,15 0 0 1 -7,-22.5" fill="#C9A0DC" stroke="#7C5BA6" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M20,3 a12.5,12.5 0 1 0 7,22.5 a15,15 0 0 1 -7,-22.5" fill="#C9A0DC" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
         <circle cx="22" cy="8" r="1.6" fill="#FFFDF5" />
         <circle cx="25" cy="13" r="1.2" fill="#FFFDF5" />
       </svg>
@@ -99,15 +102,15 @@ function SignIcon({ s, size = 30 }: { s: Sym; size?: number | string }) {
   if (s === "leaf") {
     return (
       <svg viewBox="0 0 30 30" width={size} height={size} aria-hidden>
-        <path d="M15,27 C6,21 6,10 15,3 C24,10 24,21 15,27 Z" fill="#7FD8A0" stroke="#3E8F62" strokeWidth="2.5" strokeLinejoin="round" />
-        <path d="M15,6 L15,26" stroke="#3E8F62" strokeWidth="2" strokeLinecap="round" />
-        <path d="M15,12 L20,9 M15,17 L21,14 M15,12 L10,9 M15,17 L9,14" stroke="#3E8F62" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M15,27 C6,21 6,10 15,3 C24,10 24,21 15,27 Z" fill="#7FD8A0" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M15,6 L15,26" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+        <path d="M15,12 L20,9 M15,17 L21,14 M15,12 L10,9 M15,17 L9,14" stroke={INK} strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 30 30" width={size} height={size} aria-hidden>
-      <path d="M15,3 C15,3 6,15 6,19.5 A9,9 0 0 0 24,19.5 C24,15 15,3 15,3 Z" fill="#7FD8CF" stroke="#3E8FA0" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M15,3 C15,3 6,15 6,19.5 A9,9 0 0 0 24,19.5 C24,15 15,3 15,3 Z" fill="#7FD8CF" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
       <ellipse cx="12" cy="19" rx="2.6" ry="3.6" fill="#FFFDF5" opacity="0.6" />
     </svg>
   );
@@ -268,21 +271,36 @@ export default function Level596({ lang, solved, onSolved, onMistake, onProgress
       <style>{`
         @keyframes l596-hint { 0%,100% { box-shadow: 0 0 3px rgba(255,209,84,.4); } 50% { box-shadow: 0 0 18px #FFD154; } }
         @keyframes l596-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+        @keyframes l596-tw { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
       `}</style>
 
-      {/* study wall + wooden table + tray */}
+      {/* midnight study: plum wall, fairy lights, shelf, tapestry, table, tray */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <rect x="6" y="6" width="888" height="448" rx="30" fill="#2E2233" stroke="#1A1420" strokeWidth="7" />
           {/* faint wall panels */}
           <rect x="40" y="34" width="220" height="270" rx="12" fill="#372A3D" opacity="0.6" />
           <rect x="650" y="50" width="200" height="240" rx="12" fill="#372A3D" opacity="0.6" />
-          {/* left shelf with books */}
+          {/* string of fairy lights */}
+          <path d="M 30 40 Q 240 78 450 44 Q 660 12 870 52" fill="none" stroke="#4E3A5C" strokeWidth="2.5" />
+          {[100, 200, 300, 400, 500, 600, 700, 800].map((fx, k) => {
+            const t = (fx - 30) / 840;
+            const fy = 40 + Math.sin(t * Math.PI * 2) * 16 - t * 4;
+            return (
+              <g key={`fs${k}`}>
+                <line x1={fx} y1={fy} x2={fx} y2={fy + 9} stroke="#4E3A5C" strokeWidth="2" />
+                <circle cx={fx} cy={fy + 13} r="4" fill={k % 2 ? "#FFD154" : "#C9A0DC"} style={{ animation: `l596-tw 2s ${(k * 0.25).toFixed(2)}s ease-in-out infinite` }} />
+              </g>
+            );
+          })}
+          {/* left shelf with books + jars */}
           <rect x="70" y="168" width="130" height="9" rx="3" fill="#4E3A5C" />
           <rect x="70" y="240" width="130" height="9" rx="3" fill="#4E3A5C" />
           {[[78, 140, 14, 28, "#55415F"], [96, 146, 12, 22, "#6E4A62"], [112, 138, 15, 30, "#4E3A5C"], [132, 144, 12, 24, "#7A3A5C"], [84, 214, 13, 26, "#6E4A62"], [102, 218, 11, 22, "#55415F"], [118, 212, 14, 28, "#7A3A5C"]].map(([bx, by, bw, bh, bc], k) => (
             <rect key={`sb${k}`} x={bx as number} y={by as number} width={bw as number} height={bh as number} rx="2" fill={bc as string} />
           ))}
+          <rect x="152" y="222" width="16" height="18" rx="4" fill="#8FA9C9" />
+          <rect x="156" y="216" width="8" height="6" rx="2" fill="#C08E4C" />
           {/* right tapestry with a moon */}
           <rect x="686" y="70" width="140" height="170" rx="10" fill="#4E3A5C" stroke="#372A3D" strokeWidth="5" />
           <path d="M770,110 a26,26 0 1 0 18,44 a21,21 0 0 1 -18,-44" fill="#C9A0DC" opacity="0.85" />
@@ -328,7 +346,7 @@ export default function Level596({ lang, solved, onSolved, onMistake, onProgress
                   top: `${((r * STEP) / GRID_SIZE) * 100}%`,
                   width: `${(CELL / GRID_SIZE) * 100}%`,
                   height: `${(CELL / GRID_SIZE) * 100}%`,
-                  borderRadius: 12,
+                  borderRadius: 14,
                   background: "rgba(255,248,225,0.14)",
                   border: "2px solid rgba(255,248,225,0.35)",
                   animation: shaking ? "l596-shake .45s ease both" : undefined,
@@ -350,7 +368,7 @@ export default function Level596({ lang, solved, onSolved, onMistake, onProgress
                     disabled={frozen}
                     aria-label={fa ? `برداشتن ${SIGN_FA[val]}` : `remove ${SIGN_EN[val]}`}
                     className="flex h-full w-full items-center justify-center border-0 bg-transparent p-0"
-                    style={{ cursor: frozen ? "default" : "pointer", borderRadius: 12 }}
+                    style={{ cursor: frozen ? "default" : "pointer", borderRadius: 14 }}
                   >
                     <SignIcon s={val} size="58%" />
                   </button>

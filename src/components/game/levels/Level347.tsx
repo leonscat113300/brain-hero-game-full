@@ -140,25 +140,39 @@ export default function Level347({ lang, solved, onSolved, onMistake, onProgress
           <path d="M 42 372 Q 40 312 100 304 Q 158 310 166 372 Z" fill="#78909C" stroke="#546E7A" strokeWidth="6" />
           <circle cx="86" cy="334" r="7" fill="#6B7C8C" />
           <circle cx="126" cy="348" r="5" fill="#6B7C8C" />
-          {/* sun */}
-          <g transform="translate(95 78)" style={{ animation: "breathe 1.8s ease-in-out infinite" }}>
-            {Array.from({ length: 8 }).map((_, i) => {
-              const a = (i * Math.PI) / 4;
+          {/* sun — fully visible and complete: glow halo, 12 rays, cute face */}
+          <g transform="translate(112 86)" style={{ animation: "breathe 1.8s ease-in-out infinite" }}>
+            <circle r="62" fill="#FFE082" opacity="0.25" />
+            {Array.from({ length: 12 }).map((_, i) => {
+              const a = (i * Math.PI) / 6;
               return (
-                <line key={i} x1={Math.cos(a) * 44} y1={Math.sin(a) * 44} x2={Math.cos(a) * 54} y2={Math.sin(a) * 54} stroke="#FFD154" strokeWidth="5" strokeLinecap="round" />
+                <line
+                  key={i}
+                  x1={Math.cos(a) * 48}
+                  y1={Math.sin(a) * 48}
+                  x2={Math.cos(a) * (i % 2 === 0 ? 62 : 55)}
+                  y2={Math.sin(a) * (i % 2 === 0 ? 62 : 55)}
+                  stroke="#FFD154"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
               );
             })}
-            <circle r="40" fill="#FFE28A" stroke="#E6B84C" strokeWidth="5" />
-            <circle cx="-12" cy="-6" r="5.5" fill="#B9861E" />
-            <circle cx="12" cy="-6" r="5.5" fill="#B9861E" />
-            <path d="M -10 12 q 10 10 20 0" fill="none" stroke="#B9861E" strokeWidth="4" strokeLinecap="round" />
+            <circle r="44" fill="#FFE28A" stroke="#E6B84C" strokeWidth="5" />
+            <circle cx="-13" cy="-7" r="5.5" fill="#B9861E" />
+            <circle cx="13" cy="-7" r="5.5" fill="#B9861E" />
+            <circle cx="-11.5" cy="-9" r="1.8" fill="#FFF3C4" />
+            <circle cx="14.5" cy="-9" r="1.8" fill="#FFF3C4" />
+            <path d="M -11 14 q 11 11 22 0" fill="none" stroke="#B9861E" strokeWidth="4.5" strokeLinecap="round" />
+            <circle cx="-24" cy="8" r="5" fill="#F8BBD0" opacity="0.7" />
+            <circle cx="24" cy="8" r="5" fill="#F8BBD0" opacity="0.7" />
           </g>
-          {/* translucent sunbeam shaft down to the ground */}
+          {/* translucent sunbeam shaft down to the ground (aligned under the sun) */}
           <g style={{ filter: hlBeam ? "drop-shadow(0 0 14px rgba(255,209,84,.7))" : undefined }}>
-            <polygon points="70,112 128,112 432,372 192,372" fill="#FFD154" opacity={beamOpacity} style={{ transition: "opacity .4s ease" }} />
-            <polygon points="88,112 112,112 320,372 268,372" fill="#FFF3C4" opacity={beamOpacity * 0.55} style={{ transition: "opacity .4s ease" }} />
-            <line x1="70" y1="112" x2="192" y2="372" stroke="#FFE08A" strokeWidth="3" strokeDasharray="10 12" opacity="0.55" />
-            <line x1="128" y1="112" x2="432" y2="372" stroke="#FFE08A" strokeWidth="3" strokeDasharray="10 12" opacity="0.55" />
+            <polygon points="84,118 140,118 432,372 192,372" fill="#FFD154" opacity={beamOpacity} style={{ transition: "opacity .4s ease" }} />
+            <polygon points="100,118 124,118 320,372 268,372" fill="#FFF3C4" opacity={beamOpacity * 0.55} style={{ transition: "opacity .4s ease" }} />
+            <line x1="84" y1="118" x2="192" y2="372" stroke="#FFE08A" strokeWidth="3" strokeDasharray="10 12" opacity="0.55" />
+            <line x1="140" y1="118" x2="432" y2="372" stroke="#FFE08A" strokeWidth="3" strokeDasharray="10 12" opacity="0.55" />
           </g>
         </svg>
       </div>
@@ -329,7 +343,7 @@ export default function Level347({ lang, solved, onSolved, onMistake, onProgress
       {done && (
         <>
           <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: "50%", top: "2.5%", transform: "translateX(-50%)", background: "#7FCB8F", color: "#1B2630", border: "3px solid #3E8E44", borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
-            <span className="text-sm font-black">{fa ? "بیدار شد! 🤖" : "He's awake! 🤖"}</span>
+            <span className="text-sm font-black">{fa ? "بیدار شد!" : "He's awake!"}</span>
           </div>
           {[0, 1, 2, 3].map((i) => (
             <svg key={i} viewBox="0 0 16 16" className="pointer-events-none absolute z-40 w-[3.2%]" style={{ left: `${16 + i * 20}%`, top: "9%", animation: `confetti-fall 1.5s ${i * 0.15}s ease-in forwards` }} aria-hidden>

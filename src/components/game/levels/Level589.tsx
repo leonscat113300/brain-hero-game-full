@@ -3,24 +3,23 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { LevelProps } from "@/lib/game/types";
 import { Scene, sfx } from "./shared";
-import { num } from "@/lib/game/utils";
-
 /* ------------------------------------------------------------------ */
 /* Level 589 — Spiral-Maze Junction Routing. DOCX (589):               */
 /* «یک مسیر مارپیچ وجود دارد؛ بدون عبور از خطوط به مرکز برس.»          */
 /* solution: «مسیر را از ورودی دنبال کن و در هر تقاطع، راهی را انتخاب   */
 /* کن که به بن‌بست نمی‌رسد.» Mechanic: Spiral-Maze Junction Routing    */
 /* (hard).                                                             */
-/* SCENE: a round spiral garden maze drawn with golden path ribbons    */
-/* and green hedge rings. A glowing snail-ball enters at the bottom    */
-/* gate. At each of the three junctions the ribbon splits: the CORRECT */
-/* branch spirals inward, the WRONG branch is a short dead-end stub    */
-/* ending in a striped blocker. The player taps the branch arrows:     */
-/* correct → the ball glides inward along the spiral (tick sound);     */
-/* wrong → the ball slides into the blocker, bonks (shake) + toast     */
-/* «این راه بن‌بست است! برگرد.» and slides back to the junction.       */
-/* Three good choices later the ball reaches the glowing center star   */
-/* → win. hintPulse: the correct branch arrow (l589-hint).             */
+/* SCENE (rebuilt): a round spiral GARDEN maze — parchment sky, tulip  */
+/* beds in the corners, a wooden gate arch at the bottom entrance,     */
+/* layered green hedge rings with golden path ribbons and dotted       */
+/* center-lines. A glowing snail-ball enters at the bottom gate. At    */
+/* each of the three junctions the ribbon splits: the CORRECT branch   */
+/* spirals inward, the WRONG branch is a short dead-end stub ending in */
+/* a striped blocker. The player taps the branch arrows: correct → the */
+/* ball glides inward along the spiral (tick sound); wrong → the ball  */
+/* slides into the blocker, bonks (shake) + toast and slides back to   */
+/* the junction. Three good choices later the ball reaches the glowing */
+/* center star → win. hintPulse: the correct branch arrow (l589-hint). */
 /* DIFFERS from L522/L575 cell traces and L541 dead-end pick: a round  */
 /* spiral with animated ball travel and tap-branch junctions.          */
 /* ------------------------------------------------------------------ */
@@ -93,6 +92,7 @@ export default function Level589({ lang, solved, onSolved, onMistake, onProgress
   const [animating, setAnimating] = useState(false);
   const [bonk, setBonk] = useState(false);
   const [starPop, setStarPop] = useState(false);
+  void starPop;
   const [toast, setToast] = useState<{ fa: string; en: string } | null>(null);
   const startedRef = useRef(false);
   const lastWrongRef = useRef(0);
@@ -249,10 +249,27 @@ export default function Level589({ lang, solved, onSolved, onMistake, onProgress
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <rect x="6" y="6" width="888" height="448" rx="30" fill="#F7ECD4" stroke="#8E3B46" strokeWidth="7" />
+          {/* tulip beds in the safe corners */}
+          {[
+            { x: 84, y: 78, c: "#E57373" },
+            { x: 816, y: 78, c: "#F48FB1" },
+            { x: 84, y: 396, c: "#F48FB1" },
+            { x: 816, y: 396, c: "#E57373" },
+          ].map((t, k) => (
+            <g key={`tb${k}`}>
+              <line x1={t.x} y1={t.y} x2={t.x} y2={t.y + 16} stroke="#4E7D64" strokeWidth="3.5" strokeLinecap="round" />
+              <path d={`M ${t.x - 9} ${t.y} q 9 -14 18 0 q -9 10 -18 0 Z`} fill={t.c} stroke="#8E3B46" strokeWidth="2.5" strokeLinejoin="round" />
+            </g>
+          ))}
+          {/* gate arch posts at the bottom entrance */}
+          <rect x="416" y="386" width="10" height="58" rx="4" fill="#8C5A2B" stroke="#5E3A1C" strokeWidth="2.5" />
+          <rect x="484" y="386" width="10" height="58" rx="4" fill="#8C5A2B" stroke="#5E3A1C" strokeWidth="2.5" />
+          <path d="M 410 388 q 45 -26 90 0" fill="none" stroke="#8C5A2B" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="455" cy="366" r="6" fill="#E5493D" stroke="#5E3A1C" strokeWidth="2" />
           {/* outer bush ring with gate gap */}
           <path d={arcPath(178, 114, 426)} fill="none" stroke="#4A6B3A" strokeWidth="16" strokeLinecap="round" />
           <path d={arcPath(178, 114, 426)} fill="none" stroke="#6B8F5A" strokeWidth="6" strokeLinecap="round" opacity="0.6" />
-          {/* hedge rings */}
+          {/* hedge rings (two-tone layered) */}
           {HEDGES.map((h, i) => (
             <g key={`hg${i}`}>
               <path d={arcPath(h.r, h.a1, h.a2)} fill="none" stroke="#4A6B3A" strokeWidth="10" strokeLinecap="round" />
@@ -358,7 +375,7 @@ export default function Level589({ lang, solved, onSolved, onMistake, onProgress
         </svg>
       </div>
 
-      {/* the ball */}
+      {/* the ball (cute snail-ball) */}
       <div className="absolute inset-0 h-full w-full" style={{ zIndex: 22, pointerEvents: "none" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <g transform={`translate(${bp.x},${bp.y})`}>
@@ -366,11 +383,17 @@ export default function Level589({ lang, solved, onSolved, onMistake, onProgress
               <circle r="24" fill="none" stroke="#E57373" strokeWidth="5" />
             </g>}
             <circle r="17" fill="#FFD154" stroke="#C9A227" strokeWidth="4" style={{ filter: "drop-shadow(0 2px 3px rgba(0,0,0,.3))" }} />
+            {/* spiral shell marking */}
+            <path d="M 8 -6 a 6 6 0 1 1 -6 10 a 3.4 3.4 0 1 0 3 -7" fill="none" stroke="#E0A62B" strokeWidth="2.6" strokeLinecap="round" />
             <circle cx="-5" cy="-3" r="2.6" fill="#3E2A1E" />
             <circle cx="5" cy="-3" r="2.6" fill="#3E2A1E" />
+            <circle cx="-4.2" cy="-3.8" r="0.9" fill="#FFFDF5" />
+            <circle cx="5.8" cy="-3.8" r="0.9" fill="#FFFDF5" />
             <path d="M-5,6 Q0,10 5,6" fill="none" stroke="#3E2A1E" strokeWidth="2.5" strokeLinecap="round" />
             <path d="M-12,-14 Q-16,-22 -8,-22" fill="none" stroke="#C9A227" strokeWidth="3" strokeLinecap="round" />
             <path d="M12,-14 Q16,-22 8,-22" fill="none" stroke="#C9A227" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="-8" cy="-22" r="1.8" fill="#E57373" />
+            <circle cx="8" cy="-22" r="1.8" fill="#E57373" />
           </g>
         </svg>
       </div>

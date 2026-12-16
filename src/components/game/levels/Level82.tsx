@@ -213,8 +213,10 @@ export default function Level82({ lang, solved, onSolved, onMistake, onProgress,
         </div>
       </div>
 
-      {/* child: standing ON the chair once placed (feet rest on the seat surface) */}
-      <div className={`pointer-events-none absolute ${chairPlaced ? "bottom-[17%] left-[60%] w-[19%]" : "bottom-[8%] left-[12%] w-[20%]"}`} style={{ transition: "bottom 0.9s cubic-bezier(0.5,0,0.3,1), left 0.9s cubic-bezier(0.5,0,0.3,1)", animation: chairPlaced ? "pop-in 0.5s ease both" : undefined }}>
+      {/* child: standing ON the chair once placed — bottom tuned so the shoe
+          ellipses (svg y≈143/150) rest exactly on the seat surface (svg y=72/130
+          of the chair parked at bottom-[8%]) with zero float or sink */}
+      <div className={`pointer-events-none absolute ${chairPlaced ? "bottom-[16%] left-[60%] w-[19%]" : "bottom-[8%] left-[12%] w-[20%]"}`} style={{ transition: "bottom 0.9s cubic-bezier(0.5,0,0.3,1), left 0.9s cubic-bezier(0.5,0,0.3,1)", animation: chairPlaced ? "pop-in 0.5s ease both" : undefined }}>
         <div style={{ animation: chairPlaced && !gotToy ? "breathe 1.4s ease-in-out infinite" : undefined }}>
           <ChildSvg armsUp={chairPlaced && !gotToy} happy={gotToy || chairPlaced} />
         </div>

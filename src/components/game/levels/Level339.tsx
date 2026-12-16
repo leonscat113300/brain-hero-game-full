@@ -164,6 +164,34 @@ export default function Level339({ lang, solved, onSolved, onMistake, onProgress
         onPointerCancel={onUp}
       >
         <svg viewBox="0 0 900 560" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+          {/* friendly sun — fully visible, complete with rays and face, kept well inside bounds */}
+          <g transform="translate(112 88)" style={{ filter: "drop-shadow(0 0 18px rgba(255,224,130,.55))" }}>
+            <circle r="52" fill="#FFE082" opacity="0.28" style={{ animation: "breathe 2s ease-in-out infinite" }} />
+            {Array.from({ length: 12 }).map((_, i) => {
+              const a = (i * Math.PI) / 6;
+              return (
+                <line
+                  key={i}
+                  x1={Math.cos(a) * 38}
+                  y1={Math.sin(a) * 38}
+                  x2={Math.cos(a) * (i % 2 === 0 ? 52 : 46)}
+                  y2={Math.sin(a) * (i % 2 === 0 ? 52 : 46)}
+                  stroke="#FFD154"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
+              );
+            })}
+            <circle r="34" fill="#FFE28A" stroke="#E6B84C" strokeWidth="5" />
+            <circle cx="-11" cy="-6" r="4.5" fill="#B9861E" />
+            <circle cx="11" cy="-6" r="4.5" fill="#B9861E" />
+            <circle cx="-9.5" cy="-7.5" r="1.5" fill="#FFF3C4" />
+            <circle cx="12.5" cy="-7.5" r="1.5" fill="#FFF3C4" />
+            <path d="M -9 10 q 9 9 18 0" fill="none" stroke="#B9861E" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="-19" cy="6" r="4" fill="#F8BBD0" opacity="0.7" />
+            <circle cx="19" cy="6" r="4" fill="#F8BBD0" opacity="0.7" />
+          </g>
+
           {/* dotted route */}
           <path
             d="M70 430 C180 330 260 470 340 380 C430 290 480 430 560 330 C640 230 700 260 780 160 C810 120 825 110 832 104"
@@ -216,7 +244,7 @@ export default function Level339({ lang, solved, onSolved, onMistake, onProgress
       {done && (
         <>
           <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: "#4A3660", border: "3px solid #C9A227", borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
-            <span className="text-sm font-black">{fa ? "رسیدیم! ☄️" : "Arrived! ☄️"}</span>
+            <span className="text-sm font-black">{fa ? "رسیدیم!" : "Arrived!"}</span>
           </div>
           {[0, 1, 2, 3].map((i) => (
             <svg key={i} viewBox="0 0 16 16" className="pointer-events-none absolute z-40 w-[3.2%]" style={{ left: `${16 + i * 20}%`, top: "9%", animation: `confetti-fall 1.5s ${i * 0.15}s ease-in forwards` }} aria-hidden>

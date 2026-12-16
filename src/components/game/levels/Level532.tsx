@@ -11,7 +11,7 @@ import { num } from "@/lib/game/utils";
 /* whose conclusion does not follow its premise.                      */
 /* Mechanic: Ball-Trace Premise Check (special). Mind Lab.            */
 /* SCENE: four if-then machine cards in a 2×2 grid at (250,140),       */
-/* (450,140), (250,310), (450,310) — each card (w 21%) holds the      */
+/* (450,140), (250,310), (450,310) — each card (w 24%) holds the      */
 /* statement text and a «بررسی» button. Running Check sends a ball    */
 /* through a pipe into a basket: valid machines land the ball in the  */
 /* green basket; machine 3 (index 2) is the broken one — «حامد خندید  */
@@ -29,6 +29,7 @@ import { num } from "@/lib/game/utils";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#FFD154", "#F48FB1", "#8D6E63", "#7CB56B"];
+const INK = "#3B2E5A";
 
 const MACHINES = [
   { x: 250, y: 140, text: "باران بارید ⇒ زمین خیس است", valid: true },
@@ -108,16 +109,40 @@ export default function Level532({ lang, solved, onSolved, onMistake, onProgress
   return (
     <Scene bg="#F5EDF3">
       <style>{`
-        @keyframes l532-hint { 0%,100% { filter: drop-shadow(0 0 3px rgba(255,209,84,.4)); } 50% { filter: drop-shadow(0 0 13px #FFD154); } }
+        @keyframes l532-hint { 0%,100% { filter: drop-shadow(0 0 3px rgba(59,46,90,.4)); } 50% { filter: drop-shadow(0 0 13px #FFD154); } }
         @keyframes l532-ball-ok { 0% { offset-distance: 0%; opacity: 1; } 100% { offset-distance: 100%; opacity: 1; } }
         @keyframes l532-glow { 0%,100% { filter: drop-shadow(0 0 5px #E57373); } 50% { filter: drop-shadow(0 0 14px #E57373); } }
         @keyframes l532-shake { 0%,100% { transform: translate(-50%, -50%); } 30% { transform: translate(calc(-50% - 6px), -50%); } 70% { transform: translate(calc(-50% + 6px), -50%); } }
+        @keyframes l532-gear { to { transform: rotate(180deg); } }
       `}</style>
 
-      {/* backdrop */}
+      {/* mind-lab backdrop: plum wall, hex floor tiles, slow gears, hanging bulb */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="6" y="6" width="888" height="448" rx="30" fill="#F5EDF3" stroke="#B9A3B4" strokeWidth="7" />
+          <rect x="6" y="6" width="888" height="448" rx="30" fill="#F5EDF3" stroke={INK} strokeWidth="7" />
+          {/* hex floor tiles */}
+          {Array.from({ length: 7 }, (_, r) =>
+            Array.from({ length: 9 }, (_, c) => {
+              const hx = 60 + c * 96 + (r % 2) * 48;
+              const hy = 396 + r * 16;
+              return <path key={`hx${r}-${c}`} d={`M ${hx - 22} ${hy} L ${hx - 11} ${hy - 8} L ${hx + 11} ${hy - 8} L ${hx + 22} ${hy} L ${hx + 11} ${hy + 8} L ${hx - 11} ${hy + 8} Z`} fill="none" stroke="#D9C4D6" strokeWidth="2" />;
+            })
+          )}
+          {/* wall panel lines */}
+          <line x1="14" y1="380" x2="886" y2="380" stroke="#D9C4D6" strokeWidth="4" />
+          {/* big slow gear, top-left */}
+          <g transform="translate(96 66)" style={{ transformBox: "fill-box", transformOrigin: "center", animation: "l532-gear 14s linear infinite" }}>
+            <circle r="26" fill="none" stroke="#C9A9C6" strokeWidth="7" strokeDasharray="10 7" />
+            <circle r="12" fill="#E8D3E6" stroke="#B48FB1" strokeWidth="3.5" />
+          </g>
+          {/* small gear, top-right */}
+          <g transform="translate(806 96)" style={{ transformBox: "fill-box", transformOrigin: "center", animation: "l532-gear 9s linear infinite reverse" }}>
+            <circle r="18" fill="none" stroke="#C9A9C6" strokeWidth="6" strokeDasharray="9 6" />
+            <circle r="8" fill="#E8D3E6" stroke="#B48FB1" strokeWidth="3" />
+          </g>
+          {/* hanging logic bulb */}
+          <line x1="450" y1="12" x2="450" y2="34" stroke={INK} strokeWidth="3.5" />
+          <circle cx="450" cy="44" r="12" fill="#FFD154" stroke={INK} strokeWidth="3.5" />
         </svg>
       </div>
 
@@ -144,13 +169,13 @@ export default function Level532({ lang, solved, onSolved, onMistake, onProgress
                 cursor: frozen || accused !== null ? "default" : "pointer",
                 pointerEvents: "auto",
                 background: "#FFFDF5",
-                border: exposed ? "4px solid #E57373" : "4px solid #9C6B8E",
-                borderRadius: 16,
-                boxShadow: "0 4px 9px rgba(0,0,0,.14)",
+                border: exposed ? "4px solid #E57373" : `4px solid ${INK}`,
+                borderRadius: 18,
+                boxShadow: "0 4px 9px rgba(59,46,90,.16)",
                 animation: exposed ? (hlBroken ? `l532-glow 1.2s ease-in-out ${hintPulse}` : undefined) : undefined,
               }}
             >
-              <p className="px-2 pt-1.5 text-center text-[10px] font-black leading-snug text-[#5D4037]" dir={fa ? "rtl" : "ltr"}>
+              <p className="px-2 pt-1.5 text-center text-[10px] font-black leading-snug text-[#3B2E5A]" dir={fa ? "rtl" : "ltr"}>
                 {m.text}
               </p>
               {/* verdict strip */}
@@ -203,7 +228,7 @@ export default function Level532({ lang, solved, onSolved, onMistake, onProgress
 
       {/* question chip */}
       <div className="pointer-events-none absolute" style={{ left: 0, right: 0, top: "5.5%", margin: "0 auto", width: "fit-content", zIndex: 16, whiteSpace: "nowrap" }} role="status">
-        <span className="block rounded-full px-4 py-1.5 text-xs font-black" style={{ background: "#FFF8E1", border: "3px solid #9C6B8E", color: "#5D4037" }} dir={fa ? "rtl" : "ltr"}>
+        <span className="block rounded-full px-4 py-1.5 text-xs font-black" style={{ background: "#FFF8E1", border: `3px solid ${INK}`, color: INK }} dir={fa ? "rtl" : "ltr"}>
           {fa ? "کدام ماشین نتیجه‌اش با مقدمه‌اش سازگار نیست؟" : "Which machine's conclusion breaks its premise?"}
         </span>
       </div>

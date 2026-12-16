@@ -10,7 +10,9 @@ import { num } from "@/lib/game/utils";
 /* «یک مربع را با دو خط به چهار قسمت مساوی تقسیم کن.»                  */
 /* Solution: two perpendicular lines through the center.               */
 /* Mechanic: Freehand Line Drawing (special). Trap Hall.               */
-/* SCENE: big paper square (330..570 x, 130..370 y), center dot marked. */
+/* SCENE (rebuilt): trap hall with wainscot + checkered floor; a big   */
+/* paper square sits on a wooden easel (330..570 x, 130..370 y) with a */
+/* gold center dot; a friendly pencil buddy stands to the left.        */
 /* INTERACTION: press inside the square and drag → live line preview;  */
 /* on release the chord is clipped to the square and validated: it     */
 /* must pass within 24px of the center. First valid line commits;      */
@@ -24,12 +26,19 @@ import { num } from "@/lib/game/utils";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#1B5E20", "#FFD154", "#F48FB1", "#7CB56B"];
+const INK = "#3B2E5A";
 
 const SQ = { x1: 330, y1: 130, x2: 570, y2: 370 };
 const CX = (SQ.x1 + SQ.x2) / 2;
 const CY = (SQ.y1 + SQ.y2) / 2;
 const CENTER_TOL = 24;
 const ANGLE_TOL = 15;
+/* overlay padding around the square (scene units) */
+const PAD = 40;
+const U1 = SQ.x1 - PAD;
+const U2 = SQ.x2 + PAD;
+const V1 = SQ.y1 - PAD;
+const V2 = SQ.y2 + PAD;
 
 interface Chord {
   x1: number;
@@ -117,10 +126,14 @@ export default function Level533({ lang, solved, onSolved, onMistake, onProgress
     timers.current.push(window.setTimeout(() => onSolved(), 2000));
   }
 
+  /* exact scene-unit mapping from the overlay's live rect (both axes linear) */
   function toSvg(clientX: number, clientY: number) {
     const r = overlayRef.current?.getBoundingClientRect();
     if (!r) return { x: 0, y: 0 };
-    return { x: ((clientX - r.left) / r.width) * 900, y: ((clientY - r.top) / r.height) * 460 };
+    return {
+      x: U1 + ((clientX - r.left) / r.width) * (U2 - U1),
+      y: V1 + ((clientY - r.top) / r.height) * (V2 - V1),
+    };
   }
 
   function onDown(e: React.PointerEvent) {
@@ -188,20 +201,37 @@ export default function Level533({ lang, solved, onSolved, onMistake, onProgress
         @keyframes l533-hint { 0%,100% { filter: drop-shadow(0 0 3px rgba(255,209,84,.4)); } 50% { filter: drop-shadow(0 0 13px #FFD154); } }
         @keyframes l533-glow { 0%,100% { filter: drop-shadow(0 0 5px #7CB56B); } 50% { filter: drop-shadow(0 0 15px #7CB56B); } }
         @keyframes l533-sweep { 0% { stroke-dashoffset: 620; } 100% { stroke-dashoffset: 0; } }
+        @keyframes l533-blink { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
       `}</style>
 
-      {/* backdrop */}
+      {/* trap hall: wainscot wall, checkered floor, framed posters */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="6" y="6" width="888" height="448" rx="30" fill="#E6F2E6" stroke="#7BAF80" strokeWidth="7" />
-          <rect x="60" y="52" width="150" height="34" rx="10" fill="#CFE6D2" stroke="#1B5E20" strokeWidth="3" />
-          <path d="M 760 60 l 12 22 -12 22 -12 -22 Z" fill="#FFD154" stroke="#C9A227" strokeWidth="3" />
-          <rect x="620" y="330" width="150" height="34" rx="10" fill="#CFE6D2" stroke="#1B5E20" strokeWidth="3" opacity="0.6" />
+          <rect x="6" y="6" width="888" height="448" rx="30" fill="#E6F2E6" stroke={INK} strokeWidth="7" />
+          {/* wall/wainscot split */}
+          <rect x="10" y="330" width="880" height="10" rx="5" fill="#CFE6D2" stroke={INK} strokeWidth="2.5" />
+          {/* checkered floor */}
+          {Array.from({ length: 4 }, (_, r) =>
+            Array.from({ length: 11 }, (_, c) => (
+              <rect key={`chf${r}-${c}`} x={14 + c * 80} y={344 + r * 26} width="80" height="26" fill={(r + c) % 2 ? "#DCEBD9" : "#C4DCC0"} />
+            ))
+          )}
+          <line x1="10" y1="342" x2="890" y2="342" stroke="#9CC4A0" strokeWidth="4" />
+          {/* side posters */}
+          <rect x="64" y="60" width="118" height="82" rx="10" fill="#FFFDF5" stroke={INK} strokeWidth="4" />
+          <path d="M 84 122 L 122 78 L 158 122 Z" fill="#C4DCC0" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="140" cy="90" r="10" fill="#FFD154" stroke={INK} strokeWidth="2.5" />
+          <rect x="716" y="60" width="118" height="82" rx="10" fill="#FFFDF5" stroke={INK} strokeWidth="4" />
+          <path d="M 736 118 q 40 -50 78 0" fill="none" stroke="#B48FB1" strokeWidth="4" strokeLinecap="round" />
+          <path d="M 752 132 q 22 -28 46 0" fill="none" stroke="#8FBF9A" strokeWidth="4" strokeLinecap="round" />
         </svg>
       </div>
 
-      {/* the square + lines */}
+      {/* easel + paper square + lines */}
       <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" style={{ zIndex: 14 }} aria-hidden>
+        {/* easel legs behind the paper */}
+        <path d="M 310 352 L 400 244 M 590 352 L 500 244" stroke="#8C5A2B" strokeWidth="9" strokeLinecap="round" />
+        <path d="M 450 250 L 450 356" stroke="#8C5A2B" strokeWidth="9" strokeLinecap="round" />
         <rect
           x={SQ.x1}
           y={SQ.y1}
@@ -238,15 +268,41 @@ export default function Level533({ lang, solved, onSolved, onMistake, onProgress
         {/* live draft */}
         {draft && <line x1={draft.x1} y1={draft.y1} x2={draft.x2} y2={draft.y2} stroke="#C9A227" strokeWidth="7" strokeLinecap="round" opacity="0.8" />}
         {/* center dot */}
-        <circle cx={CX} cy={CY} r={hlDot ? 12 : 7} fill="#C9A227" stroke="#8a6d1a" strokeWidth="2.5" style={hlDot ? { animation: "l533-hint 1.1s ease-in-out infinite" } : undefined} />
+        <circle cx={CX} cy={CY} r={hlDot ? 12 : 7} fill="#C9A227" stroke="#8a6d1a" strokeWidth="2.5" style={hlDot ? { animation: "l533-blink 1.1s ease-in-out infinite" } : undefined} />
       </svg>
 
-      {/* drag overlay */}
+      {/* pencil buddy (cheering on the left) */}
+      <div className="pointer-events-none absolute" style={{ left: `${pctX(170)}%`, top: `${pctY(265)}%`, width: "11%", minWidth: 84, aspectRatio: "92 / 150", transform: "translate(-50%, -50%)", zIndex: 12 }} aria-hidden>
+        <svg viewBox="0 0 92 150" className="block h-full w-full">
+          {/* arms */}
+          <path d="M 30 84 Q 12 92 10 106" stroke={INK} strokeWidth="6" fill="none" strokeLinecap="round" />
+          <path d="M 62 84 Q 80 92 82 106" stroke={INK} strokeWidth="6" fill="none" strokeLinecap="round" />
+          {/* body */}
+          <rect x="28" y="42" width="36" height="86" rx="10" fill="#F5B04C" stroke={INK} strokeWidth="4" />
+          <line x1="28" y1="60" x2="64" y2="60" stroke="#D89A3E" strokeWidth="4" />
+          {/* wooden tip */}
+          <path d="M 34 42 L 58 42 L 46 18 Z" fill="#EBD9BC" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+          <path d="M 42 26 L 50 26 L 46 14 Z" fill={INK} />
+          {/* eraser cap */}
+          <rect x="30" y="126" width="32" height="16" rx="8" fill="#F48FB1" stroke={INK} strokeWidth="4" />
+          {/* face */}
+          <circle cx="40" cy="76" r="3" fill={INK} />
+          <circle cx="54" cy="76" r="3" fill={INK} />
+          <path d="M 41 88 Q 47 93 53 88" stroke={INK} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          <circle cx="34" cy="84" r="3.4" fill="#F48FB1" opacity="0.7" />
+          <circle cx="60" cy="84" r="3.4" fill="#F48FB1" opacity="0.7" />
+          {/* feet */}
+          <ellipse cx="38" cy="143" rx="9" ry="4.5" fill="#F5B04C" stroke={INK} strokeWidth="3" />
+          <ellipse cx="56" cy="143" rx="9" ry="4.5" fill="#F5B04C" stroke={INK} strokeWidth="3" />
+        </svg>
+      </div>
+
+      {/* drag overlay (exact pad around the square; mapping is linear on both axes) */}
       {!frozen && (
         <div
           ref={overlayRef}
           className="absolute"
-          style={{ left: `${pctX(SQ.x1 - 40)}%`, top: `${pctY(SQ.y1 - 40)}%`, width: `${pctX(SQ.x2 + 40) - pctX(SQ.x1 - 40)}%`, height: `${pctY(SQ.y2 + 40) - pctY(SQ.y1 - 40)}%`, zIndex: 20, cursor: lines.length >= 2 ? "default" : "crosshair", touchAction: "none" }}
+          style={{ left: `${pctX(U1)}%`, top: `${pctY(V1)}%`, width: `${pctX(U2) - pctX(U1)}%`, height: `${pctY(V2) - pctY(V1)}%`, zIndex: 20, cursor: lines.length >= 2 ? "default" : "crosshair", touchAction: "none" }}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}

@@ -287,8 +287,10 @@ export default function Level101({ lang, solved, onSolved, onMistake, onProgress
         </div>
       )}
 
-      {/* far-side drop zone */}
-      <div ref={farZoneRef} className="absolute bottom-[6%] right-[0%] h-[36%] w-[16%] rounded-l-3xl border-[3px] border-dashed border-[#e0e9c0] bg-[#FFF6E0]/40" aria-hidden />
+      {/* far-side drop zone — functional hit area only: the faint cream frame
+          that used to outline it is gone (was an unwanted visual box next to
+          the fox); the zone still catches the carrot drop exactly as before */}
+      <div ref={farZoneRef} className="absolute bottom-[6%] right-[0%] h-[36%] w-[16%]" aria-hidden />
 
       {/* carrot flying off with the fox */}
       {foxChasing && (

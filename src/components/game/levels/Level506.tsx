@@ -19,9 +19,11 @@ import { Scene, sfx, useDragMove, overElement } from "./shared";
 /* → green glow, dancing fruits, sfx.cheer → winSequence 700ms later;   */
 /* wrong → crates shake + mistake.                                      */
 /* Mechanic: One-Peek Label Deduction (special).                        */
-/* SCENE: bg #EFE6D8; crates (250/450/650, 245) w20%; label plates      */
-/* (250/450/650, 352) w18%; chip tray (320/450/580, 394) w13%; counter  */
-/* chip «اجازهٔ باز کردن: ۱ بار» top-left.                               */
+/* SCENE (rebuilt): cozy pantry — plank wall, shelves with jars, wooden */
+/* floor; three rounded crates on a long bench (250/450/650, 245) w20%; */
+/* cream label plates under each crate; kraft tag chips in a routed     */
+/* wooden tray (320/450/580, 394); peek clipboard chip top-left. Ink:   */
+/* #3B2E5A thick round outlines, flat pastel fills, fruity faces.       */
 /* hintPulse: 1→glow the three handles; 2→strong glow box2's handle     */
 /* (the «ترکیبی» one); 3→glow the chips + the plates.                   */
 /* ------------------------------------------------------------------ */
@@ -29,6 +31,7 @@ import { Scene, sfx, useDragMove, overElement } from "./shared";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#FFD154", "#F48FB1", "#CE93D8", "#7CB56B", "#90CAF9"];
+const INK = "#3B2E5A";
 
 const CRATES: { x: number; y: number }[] = [
   { x: 250, y: 245 },
@@ -57,17 +60,23 @@ function FruitArt({ kind }: { kind: string }) {
     <svg viewBox="0 0 60 60" className="block h-full w-full" aria-hidden>
       {kind === "o" ? (
         <>
-          <circle cx="30" cy="34" r="20" fill="#F4B942" stroke="#C98F1E" strokeWidth="4" />
+          <circle cx="30" cy="34" r="20" fill="#FFB84D" stroke={INK} strokeWidth="4" />
           <path d="M 30 14 Q 32 8 38 6" stroke="#4E7D64" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <ellipse cx="40" cy="12" rx="7" ry="4" fill="#7CB56B" transform="rotate(-28 40 12)" />
-          <circle cx="24" cy="28" r="4" fill="rgba(255,255,255,.5)" />
+          <ellipse cx="40" cy="12" rx="7" ry="4" fill="#7CB56B" stroke={INK} strokeWidth="2.5" transform="rotate(-28 40 12)" />
+          <circle cx="24" cy="27" r="4.5" fill="rgba(255,255,255,.55)" />
+          <circle cx="25" cy="36" r="1.8" fill={INK} />
+          <circle cx="35" cy="36" r="1.8" fill={INK} />
+          <path d="M 27 41 Q 30 44 33 41" stroke={INK} strokeWidth="2" fill="none" strokeLinecap="round" />
         </>
       ) : (
         <>
-          <circle cx="30" cy="34" r="20" fill="#E57373" stroke="#B84A5C" strokeWidth="4" />
+          <circle cx="30" cy="34" r="20" fill="#F48B8B" stroke={INK} strokeWidth="4" />
           <path d="M 30 14 Q 30 8 30 4" stroke="#5C4636" strokeWidth="4" strokeLinecap="round" />
-          <ellipse cx="39" cy="11" rx="7" ry="4" fill="#7CB56B" transform="rotate(-28 39 11)" />
-          <circle cx="24" cy="28" r="4" fill="rgba(255,255,255,.5)" />
+          <ellipse cx="39" cy="11" rx="7" ry="4" fill="#7CB56B" stroke={INK} strokeWidth="2.5" transform="rotate(-28 39 11)" />
+          <circle cx="24" cy="27" r="4.5" fill="rgba(255,255,255,.55)" />
+          <circle cx="25" cy="36" r="1.8" fill={INK} />
+          <circle cx="35" cy="36" r="1.8" fill={INK} />
+          <path d="M 27 41 Q 30 44 33 41" stroke={INK} strokeWidth="2" fill="none" strokeLinecap="round" />
         </>
       )}
     </svg>
@@ -211,41 +220,65 @@ export default function Level506({ lang, solved, onSolved, onMistake, onProgress
   }
 
   return (
-    <Scene bg="#EFE6D8">
+    <Scene bg="#F7EFDF">
       <style>{`
-        @keyframes l506-hint { 0%,100% { filter: drop-shadow(0 0 3px rgba(109,26,54,.4)); } 50% { filter: drop-shadow(0 0 12px #FFD154); } }
-        @keyframes l506-hintstrong { 0%,100% { filter: drop-shadow(0 0 5px rgba(109,26,54,.6)); } 50% { filter: drop-shadow(0 0 20px #FFD154); } }
+        @keyframes l506-hint { 0%,100% { filter: drop-shadow(0 0 3px rgba(59,46,90,.4)); } 50% { filter: drop-shadow(0 0 12px #FFD154); } }
+        @keyframes l506-hintstrong { 0%,100% { filter: drop-shadow(0 0 5px rgba(59,46,90,.6)); } 50% { filter: drop-shadow(0 0 20px #FFD154); } }
         @keyframes l506-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px) rotate(-2deg); } 75% { transform: translateX(7px) rotate(2deg); } }
         @keyframes l506-pop { 0% { transform: translate(-50%, 60px) scale(.3); opacity: 0; } 70% { transform: translate(-50%, -6px) scale(1.1); opacity: 1; } 100% { transform: translate(-50%, 0) scale(1); opacity: 1; } }
         @keyframes l506-dance { 0%,100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(-16px) rotate(7deg); } }
       `}</style>
 
-      {/* storage room scenery: wall shelves, floor */}
+      {/* pantry scenery: plank wall, wainscot, shelf with jars, wooden floor, bench */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="6" y="6" width="888" height="448" rx="30" fill="#EFE6D8" stroke="#B49B72" strokeWidth="7" />
-          {/* floor */}
-          <path d="M 10 322 L 890 322 L 890 424 Q 890 450 864 450 L 36 450 Q 10 450 10 424 Z" fill="#E5DAC4" />
-          {/* wall shelf with jars */}
-          <rect x="90" y="120" width="250" height="10" rx="5" fill="#C9B48E" />
-          <rect x="120" y="92" width="26" height="28" rx="6" fill="#90CAF9" stroke="#5C86B8" strokeWidth="3" />
-          <rect x="160" y="98" width="24" height="22" rx="6" fill="#CE93D8" stroke="#8E5BA6" strokeWidth="3" />
-          <rect x="200" y="92" width="28" height="28" rx="6" fill="#F4B942" stroke="#C98F1E" strokeWidth="3" />
-          <rect x="560" y="120" width="250" height="10" rx="5" fill="#C9B48E" />
-          <rect x="600" y="96" width="24" height="24" rx="6" fill="#E57373" stroke="#B84A5C" strokeWidth="3" />
-          <rect x="640" y="100" width="26" height="20" rx="6" fill="#7CB56B" stroke="#4E7D64" strokeWidth="3" />
-          <rect x="686" y="94" width="24" height="26" rx="6" fill="#FFD154" stroke="#C98F1E" strokeWidth="3" />
-          {/* chip tray board */}
-          <rect x="170" y="368" width="560" height="72" rx="20" fill="#E7D9C4" stroke="#B49B72" strokeWidth="5" />
-          <text x="450" y="386" textAnchor="middle" fontSize="13" fontWeight={900} fill="#8A7550">
+          <rect x="6" y="6" width="888" height="448" rx="30" fill="#F7EFDF" stroke={INK} strokeWidth="7" />
+          {/* vertical wall planks */}
+          {[70, 160, 250, 340, 560, 650, 740, 830].map((px) => (
+            <line key={`pl${px}`} x1={px} y1="14" x2={px} y2="330" stroke="#EADCC4" strokeWidth="3" opacity="0.55" />
+          ))}
+          {/* wainscot rail */}
+          <rect x="10" y="322" width="880" height="12" rx="6" fill="#D9C6A4" stroke={INK} strokeWidth="3" />
+          {/* wooden floor */}
+          <path d="M 10 334 L 890 334 L 890 424 Q 890 450 864 450 L 36 450 Q 10 450 10 424 Z" fill="#E3D3B4" />
+          {[120, 300, 480, 660, 820].map((px) => (
+            <line key={`fl${px}`} x1={px} y1="340" x2={px - 26} y2="446" stroke="#D3BF9C" strokeWidth="4" />
+          ))}
+          {/* wall shelves with cute jars */}
+          <rect x="66" y="128" width="232" height="12" rx="6" fill="#C9A96E" stroke={INK} strokeWidth="3.5" />
+          <rect x="76" y="146" width="9" height="180" fill="#A8834F" stroke={INK} strokeWidth="2.5" />
+          <rect x="279" y="146" width="9" height="180" fill="#A8834F" stroke={INK} strokeWidth="2.5" />
+          <rect x="90" y="94" width="30" height="34" rx="9" fill="#AED6F2" stroke={INK} strokeWidth="3.5" />
+          <rect x="97" y="88" width="16" height="9" rx="4" fill="#8C5A2B" stroke={INK} strokeWidth="2.5" />
+          <rect x="146" y="100" width="28" height="28" rx="8" fill="#D9B3F0" stroke={INK} strokeWidth="3.5" />
+          <rect x="153" y="94" width="14" height="9" rx="4" fill="#8C5A2B" stroke={INK} strokeWidth="2.5" />
+          <rect x="200" y="94" width="32" height="34" rx="9" fill="#FFDF8E" stroke={INK} strokeWidth="3.5" />
+          <rect x="208" y="88" width="16" height="9" rx="4" fill="#8C5A2B" stroke={INK} strokeWidth="2.5" />
+          <rect x="602" y="128" width="232" height="12" rx="6" fill="#C9A96E" stroke={INK} strokeWidth="3.5" />
+          <rect x="612" y="146" width="9" height="180" fill="#A8834F" stroke={INK} strokeWidth="2.5" />
+          <rect x="815" y="146" width="9" height="180" fill="#A8834F" stroke={INK} strokeWidth="2.5" />
+          <rect x="628" y="98" width="28" height="30" rx="8" fill="#F7B2B2" stroke={INK} strokeWidth="3.5" />
+          <rect x="635" y="92" width="14" height="9" rx="4" fill="#8C5A2B" stroke={INK} strokeWidth="2.5" />
+          <circle cx="700" cy="112" r="16" fill="#B5E3B0" stroke={INK} strokeWidth="3.5" />
+          <rect x="694" y="98" width="12" height="9" rx="4" fill="#8C5A2B" stroke={INK} strokeWidth="2.5" />
+          <rect x="744" y="96" width="30" height="32" rx="8" fill="#FFD154" stroke={INK} strokeWidth="3.5" />
+          <rect x="752" y="90" width="14" height="9" rx="4" fill="#8C5A2B" stroke={INK} strokeWidth="2.5" />
+          {/* long bench the crates sit on */}
+          <rect x="96" y="318" width="708" height="16" rx="8" fill="#B98A55" stroke={INK} strokeWidth="4" />
+          <rect x="130" y="334" width="16" height="34" rx="6" fill="#8C5A2B" stroke={INK} strokeWidth="3" />
+          <rect x="754" y="334" width="16" height="34" rx="6" fill="#8C5A2B" stroke={INK} strokeWidth="3" />
+          {/* routed wooden chip tray */}
+          <rect x="176" y="366" width="548" height="76" rx="22" fill="#E2CFA9" stroke={INK} strokeWidth="5" />
+          <rect x="192" y="380" width="516" height="48" rx="14" fill="#EFE0C2" stroke="#C9B287" strokeWidth="3" />
+          <text x="450" y="374" textAnchor="middle" fontSize="13" fontWeight={900} fill="#8A7550">
             {fa ? "سینی برچسب‌ها" : "label tray"}
           </text>
         </svg>
       </div>
 
-      {/* peek counter chip */}
-      <div className="absolute" style={{ left: "4%", top: "5%", zIndex: 22, background: "#FFFDF4", border: "3px solid #6D1A36", borderRadius: 999, padding: "4px 14px", boxShadow: "0 2px 6px rgba(109,26,54,.25)" }} role="status">
-        <span className="text-xs font-black text-[#6D1A36]" dir={fa ? "rtl" : "ltr"}>
+      {/* peek counter clipboard chip */}
+      <div className="absolute" style={{ left: "4%", top: "5%", zIndex: 22, background: "#FFFDF4", border: `3px solid ${INK}`, borderRadius: 999, padding: "4px 14px", boxShadow: "0 2px 6px rgba(59,46,90,.25)" }} role="status">
+        <span className="text-xs font-black text-[#3B2E5A]" dir={fa ? "rtl" : "ltr"}>
           {fa ? `اجازهٔ باز کردن: ${num(peekUsed ? 0 : 1)} بار` : `Peeks left: ${peekUsed ? 0 : 1}`}
         </span>
       </div>
@@ -265,19 +298,28 @@ export default function Level506({ lang, solved, onSolved, onMistake, onProgress
               aspectRatio: "180 / 170",
               transform: "translate(-50%, -50%)",
               zIndex: 16,
-              filter: greenGlow ? "drop-shadow(0 0 14px rgba(102,187,106,.8))" : "drop-shadow(0 4px 6px rgba(0,0,0,.15))",
+              filter: greenGlow ? "drop-shadow(0 0 14px rgba(102,187,106,.8))" : "drop-shadow(0 4px 6px rgba(59,46,90,.18))",
               transition: "filter .4s ease",
             }}
           >
             {/* crate body (shakes as one on a wrong evaluation) */}
             <div className="absolute inset-0" key={`cb${shakeT}`} style={{ animation: shakeT > 0 ? "l506-shake .5s ease" : undefined }}>
               <svg viewBox="0 0 180 170" className="block h-full w-full" aria-hidden>
-                <rect x="16" y="56" width="148" height="106" rx="14" fill="#C99A5B" stroke="#8A6A3C" strokeWidth="6" />
-                <path d="M 22 92 L 158 92 M 22 126 L 158 126" stroke="#B4854C" strokeWidth="4" strokeLinecap="round" />
-                <rect x="24" y="56" width="132" height="14" rx="7" fill="#7A5A34" />
+                {/* crate box */}
+                <path d="M 20 58 Q 20 52 26 52 L 154 52 Q 160 52 160 58 L 160 150 Q 160 158 152 158 L 28 158 Q 20 158 20 150 Z" fill="#D9A55E" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+                {/* corner brackets */}
+                <path d="M 20 58 L 36 72 M 160 58 L 144 72 M 20 150 L 34 140 M 160 150 L 146 140" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+                {/* horizontal planks */}
+                <path d="M 24 90 L 156 90 M 24 122 L 156 122" stroke="#B9873F" strokeWidth="4" strokeLinecap="round" />
+                {/* nail dots */}
+                <circle cx="34" cy="64" r="2.4" fill={INK} />
+                <circle cx="146" cy="64" r="2.4" fill={INK} />
+                <circle cx="34" cy="146" r="2.4" fill={INK} />
+                <circle cx="146" cy="146" r="2.4" fill={INK} />
+                {/* open lid shadows fruits peeking inside */}
                 {open &&
                   INSIDE[b].map((kind, fi) => (
-                    <circle key={`if${fi}`} cx={48 + fi * 32} cy="60" r="11" fill={kind === "o" ? "#F4B942" : "#E57373"} stroke="#5C4636" strokeWidth="3" />
+                    <circle key={`if${fi}`} cx={48 + fi * 32} cy="56" r="11" fill={kind === "o" ? "#FFB84D" : "#F48B8B"} stroke={INK} strokeWidth="3" />
                   ))}
               </svg>
             </div>
@@ -297,7 +339,9 @@ export default function Level506({ lang, solved, onSolved, onMistake, onProgress
               }}
             >
               <svg viewBox="0 0 160 32" className="block h-full w-full">
-                <rect x="2" y="4" width="156" height="24" rx="10" fill="#B98A50" stroke="#8A6A3C" strokeWidth="5" />
+                <rect x="2" y="4" width="156" height="24" rx="11" fill="#C98F4B" stroke={INK} strokeWidth="4.5" />
+                <line x1="16" y1="16" x2="60" y2="16" stroke="#A9713B" strokeWidth="3" strokeLinecap="round" />
+                <line x1="72" y1="16" x2="116" y2="16" stroke="#A9713B" strokeWidth="3" strokeLinecap="round" />
               </svg>
             </div>
             {/* tappable handle knob */}
@@ -313,8 +357,8 @@ export default function Level506({ lang, solved, onSolved, onMistake, onProgress
                 aspectRatio: "1 / 1",
                 transform: "translate(-50%, -50%)",
                 borderRadius: 999,
-                background: "#8A6A3C",
-                border: "3px solid #5C4636",
+                background: "#8C5A2B",
+                border: `3.5px solid ${INK}`,
                 zIndex: 3,
                 cursor: busy || peekUsed ? "default" : "pointer",
                 opacity: peekUsed ? 0.45 : 1,
@@ -352,24 +396,24 @@ export default function Level506({ lang, solved, onSolved, onMistake, onProgress
               transform: "translate(-50%, -50%)",
               zIndex: 17,
               background: "#FFFDF4",
-              border: "3px solid #6D1A36",
+              border: `3px solid ${INK}`,
               borderRadius: 12,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              boxShadow: "0 2px 5px rgba(109,26,54,.2)",
+              boxShadow: "0 2px 5px rgba(59,46,90,.2)",
               filter: greenGlow ? "drop-shadow(0 0 10px rgba(102,187,106,.8))" : undefined,
               animation: trayHintAnim(),
             }}
           >
-            <span className="text-xs font-black text-[#6D1A36]" dir={fa ? "rtl" : "ltr"}>
+            <span className="text-xs font-black text-[#3B2E5A]" dir={fa ? "rtl" : "ltr"}>
               {fa ? CHIP_FA[labelIdx] : CHIP_EN[labelIdx]}
             </span>
           </div>
         );
       })}
 
-      {/* the three copy-label chips in the tray */}
+      {/* the three copy-label kraft tags in the tray */}
       {CHIPS.map((p, ci) => {
         const dg = drags[ci];
         const isDrag = dg.dragging && !busy;
@@ -393,12 +437,15 @@ export default function Level506({ lang, solved, onSolved, onMistake, onProgress
               zIndex: isDrag ? 30 : 20,
               cursor: busy ? "default" : isDrag ? "grabbing" : "grab",
               transition: isDrag ? "none" : "transform .4s ease",
-              filter: "drop-shadow(0 3px 5px rgba(109,26,54,.25))",
+              filter: "drop-shadow(0 3px 5px rgba(59,46,90,.25))",
               animation: trayHintAnim(),
             }}
           >
-            <div style={{ width: "100%", height: "100%", background: "#FFFDF4", border: "3px solid #6D1A36", borderRadius: 999, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <span className="text-xs font-black text-[#6D1A36]" dir={fa ? "rtl" : "ltr"}>
+            <div style={{ width: "100%", height: "100%", background: "#FFF3CD", border: `3px solid ${INK}`, borderRadius: 999, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
+              <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 shrink-0" aria-hidden>
+                <circle cx="6" cy="6" r="3.4" fill="#F7EFDF" stroke={INK} strokeWidth="2" />
+              </svg>
+              <span className="text-xs font-black text-[#3B2E5A]" dir={fa ? "rtl" : "ltr"}>
                 {fa ? CHIP_FA[ci] : CHIP_EN[ci]}
               </span>
             </div>
@@ -428,14 +475,14 @@ export default function Level506({ lang, solved, onSolved, onMistake, onProgress
       {/* celebration */}
       {celebrate && (
         <>
-          <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: "#5C4636", border: "3px solid #8A7550", borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
+          <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: "#3B2E5A", border: `3px solid ${INK}`, borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
             <span className="text-sm font-black" dir={fa ? "rtl" : "ltr"}>
               {fa ? "برچسب‌ها درست شدند!" : "All labels are correct!"}
             </span>
           </div>
           {Array.from({ length: 12 }).map((_, i) => (
             <svg key={`cf${i}`} viewBox="0 0 16 16" className="pointer-events-none absolute z-40 w-[3.2%]" style={{ left: `${8 + i * 7}%`, top: "9%", animation: `confetti-fall 1.5s ${i * 0.12}s ease-in forwards` }} aria-hidden>
-              <path d="M 8 1 L 10 6 L 15 6.4 L 11.2 9.8 L 12.6 14.6 L 8 12 L 3.4 14.6 L 4.8 9.8 L 1 6.4 L 6 6 Z" fill={CONFETTI_COLORS[i % CONFETTI_COLORS.length]} stroke="#8A7550" strokeWidth="1.2" />
+              <path d="M 8 1 L 10 6 L 15 6.4 L 11.2 9.8 L 12.6 14.6 L 8 12 L 3.4 14.6 L 4.8 9.8 L 1 6.4 L 6 6 Z" fill={CONFETTI_COLORS[i % CONFETTI_COLORS.length]} stroke={INK} strokeWidth="1.2" />
             </svg>
           ))}
         </>

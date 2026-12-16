@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, RotateCcw, Lightbulb, Settings2, FastForward, Clapperboard, X, Heart } from "lucide-react";
+import { ChevronLeft, ChevronRight, RotateCcw, Lightbulb, Settings2, FastForward, Clapperboard, X } from "lucide-react";
 import { useGameStore, HINT_COSTS, SKIP_COST } from "@/lib/game/store";
 import { getLevel, getWorld } from "@/lib/game/levels";
 import { sfx } from "@/lib/game/audio";
@@ -11,48 +11,17 @@ import { num, bi, clamp, vibrate } from "@/lib/game/utils";
 import type { LevelProps } from "@/lib/game/types";
 import { LEVEL_COMPONENTS } from "../levels";
 import { IconBtn, CoinChip, FloatText } from "../ui";
-import DefeatOverlay from "../DefeatOverlay";
 import GameErrorBoundary from "../ErrorBoundary";
 import { installMobileDragGuard } from "../mobile-drag-guard";
 
 type HintTier = 1 | 2 | 3;
 
-const START_LIVES = 3;
-
 export default function Gameplay() {
   const levelId = useGameStore((s) => s.currentLevel);
   const sessionNonce = useGameStore((s) => s.sessionNonce);
   /* keyed by levelId + sessionNonce: every start/replay gets a fully fresh session
-     (fresh hints, mistakes, lives and solved state) — fixes "replay after victory" */
+     (fresh hints, mistakes and solved state) — fixes "replay after victory" */
   return <GameplaySession key={`${levelId}-${sessionNonce}`} levelId={levelId} />;
-}
-
-/** three chunky hearts, one goes gray per mistake */
-function LivesHearts({ lives, livesTotal }: { lives: number; livesTotal: number }) {
-  const lang = useGameStore((s) => s.lang);
-  return (
-    <div className="flex items-center gap-1 shrink-0" aria-label={`${tr(lang, "lives")}: ${lives}/${livesTotal}`} role="status">
-      {Array.from({ length: livesTotal }, (_, i) => {
-        const alive = i < lives;
-        return (
-          <motion.span
-            key={i}
-            initial={false}
-            animate={alive ? { scale: 1 } : { scale: 0.85, opacity: 0.55 }}
-            transition={{ type: "spring", damping: 12 }}
-          >
-            <Heart
-              size={19}
-              strokeWidth={2.4}
-              className={alive ? "text-[#FF6B81]" : "text-[#C7C3D4]"}
-              fill={alive ? "#FF6B81" : "#E4E1EE"}
-              stroke="#3B2E5A"
-            />
-          </motion.span>
-        );
-      })}
-    </div>
-  );
 }
 
 function GameplaySession({ levelId }: { levelId: number }) {
@@ -71,8 +40,6 @@ function GameplaySession({ levelId }: { levelId: number }) {
   const [progressP, setProgressP] = useState(0);
   const [hints, setHints] = useState<HintTier[]>([]);
   const [mistakes, setMistakes] = useState(0);
-  const [lives, setLives] = useState(START_LIVES);
-  const [defeat, setDefeat] = useState(false);
   const [hintPulse, setHintPulse] = useState(0);
   const [hintSheet, setHintSheet] = useState(false);
   const [showSkip, setShowSkip] = useState(false);
@@ -81,9 +48,6 @@ function GameplaySession({ levelId }: { levelId: number }) {
 
   const lastMistakeRef = useRef(0);
   const solvedRef = useRef(false);
-  const deadRef = useRef(false);
-  const livesRef = useRef(START_LIVES);
-  const afterDefeatRef = useRef(false);
   const startTsRef = useRef(Date.now());
   /* attempt counter mirrored from state but updated synchronously: stray
      timers left by a PREVIOUS attempt (untracked level-side setTimeouts that
@@ -107,7 +71,7 @@ function GameplaySession({ levelId }: { levelId: number }) {
 
   const onSolved = useCallback(() => {
     if (attemptRef.current !== attempt) return; /* stale attempt's timer */
-    if (!aliveRef.current || solvedRef.current || deadRef.current) return;
+    if (!aliveRef.current || solvedRef.current) return;
     /* skip during a level's own win-animation window already completed the
        level (skipLevel -> victory) — the level's pending onSolved must not
        complete it a second time (double coins / double chime) */
@@ -122,8 +86,6 @@ function GameplaySession({ levelId }: { levelId: number }) {
       mistakes,
       hintsUsed: hints.length,
       durationMs: Date.now() - startTsRef.current,
-      livesLeft: livesRef.current,
-      afterDefeat: afterDefeatRef.current,
     });
     setTimeout(() => {
       /* restarting inside the 750ms window must never pop the victory card
@@ -133,11 +95,12 @@ function GameplaySession({ levelId }: { levelId: number }) {
   }, [attempt, hints.length, mistakes, levelId, completeLevel, setVictory]);
 
   const onMistake = useCallback(() => {
-      /* no penalty after the level is solved or the player is out of lives,
-         and one single wrong answer can never cost more than one life.
-         NOTE: no red helper toast is shown on mistakes anymore (removed by design). */
+      /* no penalty after the level is solved, and one single wrong answer can
+         never cost more than one mistake. Mistakes only shape the star rating
+         (the 3-lives system was removed by design). NOTE: no red helper toast
+         is shown on mistakes anymore (removed by design). */
       if (attemptRef.current !== attempt) return; /* stale attempt's timer */
-      if (!aliveRef.current || solvedRef.current || deadRef.current) return;
+      if (!aliveRef.current || solvedRef.current) return;
       const now = Date.now();
       const fresh = now - lastMistakeRef.current > 1500;
       lastMistakeRef.current = now;
@@ -146,19 +109,6 @@ function GameplaySession({ levelId }: { levelId: number }) {
       madeMistakeStat();
       if (fresh) {
         setMistakes((m) => Math.min(m + 1, 2));
-        /* lose exactly one life per distinct wrong answer */
-        const nextLives = Math.max(0, livesRef.current - 1);
-        livesRef.current = nextLives;
-        setLives(nextLives);
-        if (nextLives === 0) {
-          deadRef.current = true;
-          afterDefeatRef.current = true;
-          setTimeout(() => {
-            /* retrying inside the 650ms window must never pop the defeat
-               screen over the fresh attempt */
-            if (aliveRef.current && attemptRef.current === attempt) setDefeat(true);
-          }, 650);
-        }
       }
     },
     [attempt, madeMistakeStat]
@@ -186,31 +136,21 @@ function GameplaySession({ levelId }: { levelId: number }) {
     showToast(label, "#1EC8CF");
   };
 
-  /* full reset used by the restart button AND the defeat screen's "تلاش دوباره":
-     fresh lives, zero mistakes, cleared answers, reset timers */
+  /* full reset used by the restart button: zero mistakes, cleared answers,
+     reset timers */
   const doRestart = () => {
     sfx.whoosh();
     setProgressP(0);
     setHints([]);
     setMistakes(0);
-    setLives(START_LIVES);
-    setDefeat(false);
     setHintPulse(0);
     setSolved(false);
-    deadRef.current = false;
     solvedRef.current = false;
-    livesRef.current = START_LIVES;
     startTsRef.current = Date.now();
     /* bump synchronously so any stray timer of the previous attempt is
        invalidated from this exact moment (state updates are async) */
     attemptRef.current += 1;
     setAttempt((a) => a + 1);
-  };
-
-  const doBackToMenu = () => {
-    sfx.click();
-    setDefeat(false);
-    setScreen("menu");
   };
 
   const doSkip = () => {
@@ -236,9 +176,8 @@ function GameplaySession({ levelId }: { levelId: number }) {
   };
 
   useEffect(() => {
-    /* leaving the level (back button) while dead should not leave a stuck state */
+    /* leaving the level (back button) should not leave a stuck state */
     return () => {
-      deadRef.current = false;
       aliveRef.current = false;
     };
   }, []);
@@ -270,7 +209,6 @@ function GameplaySession({ levelId }: { levelId: number }) {
               <span className="text-[11px] font-bold text-[#6B6584] truncate">{bi(level.name, lang)}</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <LivesHearts lives={lives} livesTotal={START_LIVES} />
               <IconBtn label={tr(lang, "restart")} bg="#FF6B81" size={36} onClick={doRestart}>
                 <RotateCcw size={17} strokeWidth={3} />
               </IconBtn>
@@ -371,9 +309,6 @@ function GameplaySession({ levelId }: { levelId: number }) {
 
       {/* floating feedback */}
       <AnimatePresence>{floatMsg && <FloatText key={floatMsg.key} text={floatMsg.text} color={floatMsg.color} onDone={() => setFloatMsg(null)} />}</AnimatePresence>
-
-      {/* defeat screen (out of lives) */}
-      <AnimatePresence>{defeat && <DefeatOverlay onRetry={doRestart} onMenu={doBackToMenu} />}</AnimatePresence>
 
       {/* hint sheet */}
       <AnimatePresence>

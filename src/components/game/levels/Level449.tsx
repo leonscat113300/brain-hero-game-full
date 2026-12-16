@@ -25,7 +25,7 @@ import { num } from "@/lib/game/utils";
 /* onProgress: 1/3 per chip on the correct suspect (2), 1 on solve.    */
 /* hintPulse: unplaced chips; once all placed → accuse button (or the  */
 /* correct suspect when the chips are grouped on the wrong one).       */
-/* KEY LAYOUT: cards (590, 130/230/330) w 34%; chips y 405 x           */
+/* KEY LAYOUT: cards (500, 130/230/330) w 34%; chips y 405 x           */
 /* 180/450/720; note panel top-left (3%, 6%) w 36%.                    */
 /* DIFFERS from L432 (single drop target): three chip × three card     */
 /* grouping with a commit (accuse) step.                               */
@@ -38,7 +38,7 @@ const CONFETTI_COLORS = ["#FFD154", "#F48FB1", "#8D6E63", "#7CB56B"];
 const ROWS_Y = [130, 230, 330];
 const CHIP_X = [180, 450, 720];
 const CHIP_Y = 405;
-const CARD_X = 590;
+const CARD_X = 500; // moved left so every suspect card stays fully visible
 const ORD_FA = ["مظنون اول", "مظنون دوم", "مظنون سوم"];
 
 type Attr = { fa: string; en: string; bad?: boolean };
@@ -211,8 +211,8 @@ export default function Level449({ lang, solved, onSolved, onMistake, onProgress
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <rect x="6" y="6" width="888" height="448" rx="30" fill="#F6EEDC" stroke="#C9B187" strokeWidth="7" />
-          {/* cork panel behind the suspect cards */}
-          <rect x="412" y="70" width="356" height="322" rx="20" fill="#EAD9B8" stroke="#C9B187" strokeWidth="5" />
+          {/* cork panel behind the suspect cards (shifted left with the cards) */}
+          <rect x="330" y="70" width="356" height="322" rx="20" fill="#EAD9B8" stroke="#C9B187" strokeWidth="5" />
           {/* desk band under the chip tray */}
           <rect x="14" y="380" width="872" height="66" rx="14" fill="#D9BC93" stroke="#C9A876" strokeWidth="4" />
         </svg>
@@ -249,7 +249,7 @@ export default function Level449({ lang, solved, onSolved, onMistake, onProgress
             suspectRefs.current[k] = el;
           }}
           className="absolute"
-          style={{ left: `${pctX(CARD_X)}%`, top: `${pctY(ROWS_Y[k])}%`, width: "34%", minWidth: 300, aspectRatio: "306 / 84", transform: "translate(-50%, -50%)", zIndex: 12, animation: hlSuspect(k) ? `l449-hint 1.1s ease-in-out ${hintPulse}` : undefined }}
+          style={{ left: `${pctX(CARD_X)}%`, top: `${pctY(ROWS_Y[k])}%`, width: "34%", minWidth: 270, aspectRatio: "306 / 84", transform: "translate(-50%, -50%)", zIndex: 12, animation: hlSuspect(k) ? `l449-hint 1.1s ease-in-out ${hintPulse}` : undefined }}
         >
           <div
             className="flex h-full w-full flex-col justify-center gap-1 rounded-2xl px-3 py-1.5"
@@ -313,7 +313,7 @@ export default function Level449({ lang, solved, onSolved, onMistake, onProgress
       ].map((C, i) => {
         const placedK = placed[i];
         const stackIdx = placedK === null ? 0 : placed.slice(0, i).filter((p) => p === placedK).length;
-        const home = placedK === null ? { x: CHIP_X[i], y: CHIP_Y } : { x: 424, y: ROWS_Y[placedK] - 26 + stackIdx * 26 };
+        const home = placedK === null ? { x: CHIP_X[i], y: CHIP_Y } : { x: CARD_X - 166, y: ROWS_Y[placedK] - 26 + stackIdx * 26 };
         const dragging = activeIdx === i;
         return (
           <div
@@ -382,7 +382,7 @@ export default function Level449({ lang, solved, onSolved, onMistake, onProgress
         <>
           <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: "#4E342E", border: "3px solid #C9A227", borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
             <span className="text-sm font-black" dir={fa ? "rtl" : "ltr"}>
-              {fa ? "مجرم پیدا شد! هر سه شاهد او را لو دادند. 🔍✨" : "Culprit found! All three clues gave him away. 🔍✨"}
+              {fa ? "مجرم پیدا شد! هر سه شاهد او را لو دادند." : "Culprit found! All three clues gave him away."}
             </span>
           </div>
           {CONFETTI_COLORS.map((c, i) => (

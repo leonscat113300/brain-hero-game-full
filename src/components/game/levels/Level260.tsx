@@ -165,14 +165,56 @@ export default function Level260({ lang, solved, onSolved, onMistake, onProgress
       {/* postman figure */}
       <div className="pointer-events-none absolute" style={{ left: "24%", top: "72%", width: "10%" }} aria-hidden>
         <svg viewBox="0 0 70 100" className="block w-full" style={{ animation: delivered || done ? "bob .6s ease-in-out infinite" : "breathe 2s ease-in-out infinite" }}>
-          <circle cx="35" cy="16" r="12" fill="#FFCC80" stroke="#3B2E5A" strokeWidth="3.5" />
-          <path d="M23 12 a12 12 0 0 1 24 0 l-24 0" fill="#00695C" opacity="0.9" />
-          <circle cx="30" cy="18" r="1.8" fill="#3B2E5A" />
-          <circle cx="40" cy="18" r="1.8" fill="#3B2E5A" />
-          <path d={delivered || done ? "M29 25 q6 6 13 0" : "M30 26 q5 3 10 0"} stroke="#3B2E5A" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-          <rect x="20" y="30" width="30" height="40" rx="10" fill="#00695C" stroke="#3B2E5A" strokeWidth="3.5" />
-          <rect x="14" y="40" width="10" height="18" rx="4" fill="#EF6C00" stroke="#3B2E5A" strokeWidth="3" />
-          <path d="M26 70 l-5 22 M44 70 l5 22" stroke="#3B2E5A" strokeWidth="5" strokeLinecap="round" />
+          {/* ground shadow */}
+          <ellipse cx="35" cy="95" rx="20" ry="3.8" fill="#3B2E5A" opacity="0.14" />
+          {/* legs + shoes */}
+          <path d="M29 66 L29 86 M41 66 L41 86" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M29 66 L29 84 M41 66 L41 84" stroke="#33205E" strokeWidth="3.8" strokeLinecap="round" />
+          <ellipse cx="27.5" cy="89.5" rx="7" ry="4" fill="#6D4C41" stroke="#3B2E5A" strokeWidth="2.6" />
+          <ellipse cx="42.5" cy="89.5" rx="7" ry="4" fill="#6D4C41" stroke="#3B2E5A" strokeWidth="2.6" />
+          {/* teal uniform */}
+          <rect x="20" y="30" width="30" height="38" rx="11" fill="#00695C" stroke="#3B2E5A" strokeWidth="3.5" />
+          <path d="M35 36 L35 66" stroke="#3B2E5A" strokeWidth="2" opacity="0.45" />
+          {/* satchel strap + mail bag */}
+          <path d="M22 34 L48 56" stroke="#8D6E63" strokeWidth="5" strokeLinecap="round" />
+          <rect x="44" y="54" width="18" height="16" rx="5" fill="#A97142" stroke="#3B2E5A" strokeWidth="3" />
+          <path d="M44 60 L62 60" stroke="#3B2E5A" strokeWidth="2.2" />
+          <circle cx="53" cy="63" r="2.2" fill="#FFD154" stroke="#3B2E5A" strokeWidth="1.8" />
+          {/* arms: wave when the letter lands */}
+          {delivered || done ? (
+            <>
+              <path d="M22 38 Q12 30 12 20" fill="none" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+              <path d="M22 38 Q12 30 12 20" fill="none" stroke="#00695C" strokeWidth="3.8" strokeLinecap="round" />
+              <circle cx="12" cy="16.5" r="4" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.4" />
+            </>
+          ) : (
+            <>
+              <path d="M22 38 Q14 44 14 52" fill="none" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+              <path d="M22 38 Q14 44 14 52" fill="none" stroke="#00695C" strokeWidth="3.8" strokeLinecap="round" />
+              <circle cx="14" cy="55" r="4" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.4" />
+            </>
+          )}
+          <path d="M48 40 Q55 46 54 54" fill="none" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M48 40 Q55 46 54 54" fill="none" stroke="#00695C" strokeWidth="3.8" strokeLinecap="round" />
+          <circle cx="54" cy="57" r="4" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.4" />
+          {/* head */}
+          <circle cx="35" cy="16" r="13" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="3.5" />
+          {/* postman cap */}
+          <path d="M22 13 Q22 2 35 2 Q48 2 48 13 Q35 9 22 13 Z" fill="#00695C" stroke="#3B2E5A" strokeWidth="2.8" strokeLinejoin="round" />
+          <path d="M21 13 Q35 9 49 13 L49 15.5 Q35 11.5 21 15.5 Z" fill="#00897B" stroke="#3B2E5A" strokeWidth="2.4" strokeLinejoin="round" />
+          <circle cx="35" cy="7.5" r="2.6" fill="#FFD154" stroke="#3B2E5A" strokeWidth="1.8" />
+          {/* face */}
+          <circle cx="30" cy="18" r="2.3" fill="#3B2E5A" />
+          <circle cx="40" cy="18" r="2.3" fill="#3B2E5A" />
+          <circle cx="30.8" cy="17.2" r="0.9" fill="#FAFAFA" />
+          <circle cx="40.8" cy="17.2" r="0.9" fill="#FAFAFA" />
+          {delivered || done ? (
+            <path d="M29 24 Q35 30 41 24" fill="none" stroke="#3B2E5A" strokeWidth="2.5" strokeLinecap="round" />
+          ) : (
+            <path d="M30 25 Q35 27.5 40 25" fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
+          )}
+          <circle cx="25.5" cy="21" r="2.4" fill="#FFB3BE" opacity="0.85" />
+          <circle cx="44.5" cy="21" r="2.4" fill="#FFB3BE" opacity="0.85" />
         </svg>
       </div>
 

@@ -125,22 +125,59 @@ export default function Level323({ lang, solved, onSolved, onMistake, onProgress
         onPointerCancel={onUp}
       >
         <svg viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          {/* Earth at the bottom */}
+          {/* Earth at the bottom — richly detailed: gradient ocean, atmosphere,
+              continents with coasts, clouds, ice cap, craters-free cute face */}
           <g style={{ filter: done ? "drop-shadow(0 0 14px #A5D6A7)" : undefined }}>
-            <clipPath id="earth-clip">
-              <rect x="250" y="430" width="400" height="200" />
-            </clipPath>
-            <circle cx="450" cy="560" r="150" fill="#4CAF50" clipPath="url(#earth-clip)" />
-            <circle cx="450" cy="560" r="150" fill="none" stroke="#2E7D32" strokeWidth="8" clipPath="url(#earth-clip)" />
-            <g clipPath="url(#earth-clip)" opacity="0.9">
-              <path d="M330 470 q30 -18 60 0 q20 14 -8 24 q-40 10 -52 -6 Z" fill="#81C784" />
-              <path d="M500 500 q34 -14 58 6 q14 16 -14 22 q-36 6 -44 -12 Z" fill="#81C784" />
+            <defs>
+              <radialGradient id="l323-sea" cx="50%" cy="30%" r="80%">
+                <stop offset="0%" stopColor="#66C08A" />
+                <stop offset="55%" stopColor="#43A86B" />
+                <stop offset="100%" stopColor="#2E7D50" />
+              </radialGradient>
+              <clipPath id="earth-clip">
+                <rect x="250" y="430" width="400" height="200" />
+              </clipPath>
+            </defs>
+            {/* soft atmosphere halo */}
+            <g clipPath="url(#earth-clip)">
+              <circle cx="450" cy="560" r="170" fill="none" stroke="#B7E4C7" strokeWidth="14" opacity="0.28" />
+              <circle cx="450" cy="560" r="159" fill="none" stroke="#DFF7E7" strokeWidth="5" opacity="0.35" />
             </g>
+            {/* ocean sphere */}
+            <circle cx="450" cy="560" r="150" fill="url(#l323-sea)" clipPath="url(#earth-clip)" />
+            {/* continents with coastline strokes */}
+            <g clipPath="url(#earth-clip)">
+              <path d="M 300 448 Q 322 424 352 434 Q 380 428 392 448 Q 398 466 378 474 Q 352 486 330 476 Q 302 470 300 448 Z" fill="#7FCB8F" stroke="#3E7E50" strokeWidth="4" strokeLinejoin="round" />
+              <path d="M 486 452 Q 512 434 544 446 Q 570 444 580 464 Q 584 484 560 490 Q 530 500 508 490 Q 484 478 486 452 Z" fill="#8FD69F" stroke="#3E7E50" strokeWidth="4" strokeLinejoin="round" />
+              <path d="M 398 516 Q 424 500 452 512 Q 476 512 486 532 Q 490 552 466 558 Q 436 568 414 556 Q 394 540 398 516 Z" fill="#7FCB8F" stroke="#3E7E50" strokeWidth="4" strokeLinejoin="round" />
+              <path d="M 545 545 Q 566 536 584 548 Q 596 560 584 570 Q 566 580 550 572 Q 538 558 545 545 Z" fill="#8FD69F" stroke="#3E7E50" strokeWidth="3.5" strokeLinejoin="round" />
+              {/* little inland lakes */}
+              <ellipse cx="345" cy="458" rx="9" ry="5" fill="#4CAF7D" opacity="0.85" />
+              <ellipse cx="535" cy="470" rx="8" ry="4.5" fill="#4CAF7D" opacity="0.85" />
+              {/* polar ice cap on the upper limb */}
+              <path d="M 372 424 Q 450 400 528 424 Q 500 440 450 438 Q 400 440 372 424 Z" fill="#F4FBF7" opacity="0.9" />
+              {/* drifting clouds */}
+              <g fill="#FFFFFF" opacity="0.8">
+                <ellipse cx="330" cy="500" rx="34" ry="10" />
+                <ellipse cx="356" cy="492" rx="20" ry="8" />
+                <ellipse cx="540" cy="520" rx="30" ry="9" />
+                <ellipse cx="566" cy="512" rx="17" ry="7" />
+                <ellipse cx="430" cy="470" rx="24" ry="8" opacity="0.65" />
+              </g>
+              {/* specular highlight on the upper-left limb */}
+              <path d="M 330 460 Q 356 430 402 422" fill="none" stroke="#FFFFFF" strokeWidth="10" strokeLinecap="round" opacity="0.22" />
+            </g>
+            {/* planet rim */}
+            <circle cx="450" cy="560" r="150" fill="none" stroke="#2E7D32" strokeWidth="8" clipPath="url(#earth-clip)" />
             {/* cute face on Earth */}
             <g clipPath="url(#earth-clip)">
               <circle cx="415" cy="500" r="7" fill="#1B3A1E" />
               <circle cx="485" cy="500" r="7" fill="#1B3A1E" />
-              <path d="M428 520 q22 16 44 0" fill="none" stroke="#1B3A1E" strokeWidth="6" strokeLinecap="round" />
+              <circle cx="417.5" cy="497.5" r="2.2" fill="#FFFFFF" />
+              <circle cx="487.5" cy="497.5" r="2.2" fill="#FFFFFF" />
+              <path d="M 428 520 q 22 16 44 0" fill="none" stroke="#1B3A1E" strokeWidth="6" strokeLinecap="round" />
+              <circle cx="398" cy="514" r="5" fill="#F8BBD0" opacity="0.55" />
+              <circle cx="502" cy="514" r="5" fill="#F8BBD0" opacity="0.55" />
             </g>
           </g>
 
@@ -219,7 +256,7 @@ export default function Level323({ lang, solved, onSolved, onMistake, onProgress
           style={{ background: locked && !done ? "#7FCB8F" : "#EF5350", color: "#26343B", border: "3px solid #26343B", borderRadius: 16, padding: "8px 26px", boxShadow: "0 4px 0 #1B2630", cursor: "pointer", opacity: solved ? 0.6 : 1 }}
           aria-label={fa ? "ارسال سیگنال" : "Transmit signal"}
         >
-          <span className="text-sm font-black">{fa ? "📡 ارسال" : "📡 Transmit"}</span>
+          <span className="text-sm font-black">{fa ? "ارسال" : "Transmit"}</span>
         </button>
       </div>
 

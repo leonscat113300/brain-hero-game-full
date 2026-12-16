@@ -51,7 +51,6 @@ export default function Level362({ lang, solved, onSolved, onMistake, onProgress
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const hlBook = hintPulse > 0 && step < 3 && !done && !solved;
   const hlIng = (id: IngId) => hintPulse > 0 && REQUIRED[step] === id && !done && !solved;
 
   function winSeq() {
@@ -116,12 +115,6 @@ export default function Level362({ lang, solved, onSolved, onMistake, onProgress
   const dragCrystal = useDragMove((_d, api) => dropIng("crystal", crystalRef, api));
   const dragHerb = useDragMove((_d, api) => dropIng("herb", herbRef, api));
 
-  const ROWS: { id: IngId; y: number; art: React.ReactNode }[] = [
-    { id: "mushroom", y: 108, art: <MushroomArt /> },
-    { id: "crystal", y: 166, art: <CrystalArt /> },
-    { id: "herb", y: 224, art: <HerbArt /> },
-  ];
-
   return (
     <Scene bg="linear-gradient(180deg,#3B2A55 0%,#5A3E7E 60%,#6B4E9B 100%)">
       {/* floating sparkles */}
@@ -160,6 +153,26 @@ export default function Level362({ lang, solved, onSolved, onMistake, onProgress
             <line x1="0" y1="-42" x2="0" y2="42" stroke="#8A6D3B" strokeWidth="6" />
             <path d="M -12 -10 L -8 -3 L 0 -2 L -5 3 L -3 11 L -12 6 L -21 11 L -19 3 L -24 -2 L -16 -3 Z" fill="#FFE9A8" opacity="0.9" />
             <circle cx="16" cy="-14" r="6" fill="#B39DDB" opacity="0.85" />
+          </g>
+          {/* neutral workshop decor on the left: potion shelf + hanging charm
+              (no ingredient symbols — the recipe guide panel was removed) */}
+          <g transform="translate(150 236)">
+            <line x1="-84" y1="-44" x2="84" y2="-44" stroke="#5D4037" strokeWidth="9" strokeLinecap="round" />
+            <line x1="-84" y1="30" x2="84" y2="30" stroke="#5D4037" strokeWidth="9" strokeLinecap="round" />
+            <line x1="-70" y1="-35" x2="-70" y2="22" stroke="#4E342E" strokeWidth="6" />
+            <line x1="70" y1="-35" x2="70" y2="22" stroke="#4E342E" strokeWidth="6" />
+            {/* top shelf: three glass flasks (plain decor) */}
+            <path d="M -58 -46 q -5 8 -5 14 q 0 10 12 10 q 12 0 12 -10 q 0 -6 -5 -14 Z" fill="#7EA8D8" stroke="#4A6E96" strokeWidth="3" />
+            <rect x="-63" y="-56" width="16" height="8" rx="3" fill="#8A6D3B" />
+            <path d="M -8 -50 l 0 10 q -8 4 -8 12 q 0 10 14 10 q 14 0 14 -10 q 0 -8 -8 -12 l 0 -10 Z" fill="#F48FB1" stroke="#C25B7C" strokeWidth="3" />
+            <rect x="-4" y="-60" width="20" height="8" rx="3" fill="#8A6D3B" />
+            <path d="M 46 -48 q -4 7 -4 12 q 0 9 11 9 q 11 0 11 -9 q 0 -5 -4 -12 Z" fill="#B39DDB" stroke="#7457A8" strokeWidth="3" />
+            <rect x="43" y="-57" width="14" height="7" rx="3" fill="#8A6D3B" />
+            {/* bottom shelf: stacked old books */}
+            <rect x="-64" y="14" width="52" height="14" rx="4" fill="#8E24AA" stroke="#5E35B1" strokeWidth="3" />
+            <rect x="-58" y="0" width="46" height="14" rx="4" fill="#EF6C00" stroke="#B5530A" strokeWidth="3" />
+            <rect x="6" y="8" width="58" height="16" rx="4" fill="#2E7D32" stroke="#1B5E20" strokeWidth="3" />
+            <circle cx="66" cy="-2" r="6" fill="#FFD154" stroke="#C9A227" strokeWidth="2.4" style={{ animation: "breathe 1.4s ease-in-out infinite" }} />
           </g>
           {/* floor */}
           <rect x="0" y="372" width="900" height="88" fill="#4A3368" />
@@ -226,37 +239,8 @@ export default function Level362({ lang, solved, onSolved, onMistake, onProgress
       {/* invisible cauldron drop zone */}
       <div ref={cauldronRef} className="pointer-events-none absolute" style={{ left: `${pctX(640)}%`, top: `${pctY(318)}%`, width: "22%", aspectRatio: "1 / 1", transform: "translate(-50%, -50%)" }} aria-hidden />
 
-      {/* the spellbook on its stand (picture recipe) */}
-      <div className="absolute" style={{ left: "4%", top: "13%", width: "23%", minWidth: 130, zIndex: 15 }}>
-        <div style={{ filter: hlBook ? "drop-shadow(0 0 12px #FFD154)" : undefined }}>
-          <svg viewBox="0 0 230 310" className="block w-full" style={{ filter: "drop-shadow(0 3px 4px rgba(0,0,0,.35))" }} aria-hidden>
-            {/* stand */}
-            <line x1="115" y1="256" x2="72" y2="304" stroke="#5D4037" strokeWidth="10" strokeLinecap="round" />
-            <line x1="115" y1="256" x2="158" y2="304" stroke="#5D4037" strokeWidth="10" strokeLinecap="round" />
-            <line x1="86" y1="284" x2="144" y2="284" stroke="#5D4037" strokeWidth="7" strokeLinecap="round" />
-            {/* cover + pages */}
-            <path d="M 22 64 Q 115 44 208 64 L 208 252 Q 115 270 22 252 Z" fill="#8E24AA" stroke="#5E35B1" strokeWidth="6" />
-            <path d="M 32 74 Q 73 64 113 74 L 113 246 Q 73 254 32 246 Z" fill="#FFF8E1" stroke="#D9C08A" strokeWidth="3" />
-            <path d="M 113 74 Q 157 64 198 74 L 198 246 Q 157 254 113 246 Z" fill="#FFF8E1" stroke="#D9C08A" strokeWidth="3" />
-            <path d="M 115 52 L 118.4 61 L 128 61.8 L 120.8 68 L 123.4 77 L 115 71.6 L 106.6 77 L 109.2 68 L 102 61.8 L 111.6 61 Z" fill="#FFD154" stroke="#C9A227" strokeWidth="2.6" />
-            {/* three picture steps with number badges */}
-            {ROWS.map((r, i) => (
-              <g key={r.id}>
-                <g transform={`translate(74 ${r.y}) scale(0.52)`}>{r.art}</g>
-                <g transform={`translate(162 ${r.y})`}>
-                  <circle r="14" fill={step > i ? "#7FCB8F" : "#B0BEC5"} stroke={step > i ? "#1B5E20" : "#78909C"} strokeWidth="4" style={{ transition: "fill .3s ease" }} />
-                  {step > i ? (
-                    <path d="M -6 0 L -1.5 5 L 7 -5.5" fill="none" stroke="#1B5E20" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-                  ) : (
-                    <text y="6" textAnchor="middle" fontSize="16" fontWeight="900" fill="#37474F">{i + 1}</text>
-                  )}
-                </g>
-                {i < 2 && <line x1="46" y1={r.y + 29} x2="186" y2={r.y + 29} stroke="#D9C08A" strokeWidth="3" strokeDasharray="6 8" />}
-              </g>
-            ))}
-          </svg>
-        </div>
-      </div>
+      {/* (left-side recipe signboard removed per design review — the ordered
+          drop mechanic stays and the mistake feedback teaches the order) */}
 
       {/* shelf */}
       <div className="absolute" style={{ left: "17%", right: "30%", bottom: "17.5%", height: "3.2%", background: "#8A6D3B", border: "4px solid #5D4037", borderRadius: 10, zIndex: 10 }} aria-hidden />
@@ -296,7 +280,7 @@ export default function Level362({ lang, solved, onSolved, onMistake, onProgress
       {done && (
         <>
           <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: "#4A3660", border: "3px solid #C9A227", borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
-            <span className="text-sm font-black">{fa ? "معجون جدید آماده شد! 🧪✨" : "New potion brewed! 🧪✨"}</span>
+            <span className="text-sm font-black">{fa ? "معجون جدید آماده شد!" : "New potion brewed!"}</span>
           </div>
           {[0, 1, 2, 3].map((i) => (
             <svg key={i} viewBox="0 0 16 16" className="pointer-events-none absolute z-40 w-[3.2%]" style={{ left: `${16 + i * 20}%`, top: "9%", animation: `confetti-fall 1.5s ${i * 0.15}s ease-in forwards` }} aria-hidden>

@@ -121,13 +121,42 @@ export default function Level198({ lang, solved, onSolved, onProgress, hintPulse
     <Scene bg="linear-gradient(180deg,#DFF3F1 0%,#CBE6E1 100%)">
       {/* Sayna holding her breath next to the mess */}
       <div className="absolute" style={{ left: "5%", top: "8%", width: "16%" }} aria-hidden>
-        <svg viewBox="0 0 60 90" className="block w-full">
-          <rect x="26" y="70" width="8" height="18" rx="4" fill="#3B2E5A" opacity="0.2" />
-          <rect x="15" y="44" width="30" height="32" rx="12" fill="#E15A74" stroke="#3B2E5A" strokeWidth="3" />
-          <circle cx="30" cy="22" r="14" fill="#F6C79A" stroke="#3B2E5A" strokeWidth="3" />
-          <path d="M16 18 Q18 5 30 5 Q42 5 44 18 L44 30 Q40 22 30 22 Q24 22 16 30 Z" fill="#4A2E88" />
-          <path d="M22 21 Q25 17 28 21 M32 21 Q35 17 38 21" fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
-          <circle cx="30" cy="29" r="3" fill="none" stroke="#3B2E5A" strokeWidth="2.2" />
+        <svg viewBox="0 0 90 135" className="block w-full">
+          {/* ground shadow */}
+          <ellipse cx="45" cy="129" rx="24" ry="4.5" fill="#3B2E5A" opacity="0.14" />
+          {/* legs + shoes */}
+          <path d="M36 102 L36 120 M54 102 L54 120" stroke="#3B2E5A" strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M36 102 L36 118 M54 102 L54 118" stroke="#FFD9B3" strokeWidth="4.4" strokeLinecap="round" />
+          <ellipse cx="34.5" cy="123" rx="8" ry="4.6" fill="#FF6B81" stroke="#3B2E5A" strokeWidth="3" />
+          <ellipse cx="55.5" cy="123" rx="8" ry="4.6" fill="#FF6B81" stroke="#3B2E5A" strokeWidth="3" />
+          {/* neck */}
+          <rect x="41" y="44" width="8" height="14" fill="#FFD9B3" />
+          {/* dress */}
+          <path d="M31 60 Q30 56 35 56 L55 56 Q60 56 59 60 L64 98 Q64 104 58 103 Q45 99 32 103 Q26 104 26 98 Z" fill="#E15A74" stroke="#3B2E5A" strokeWidth="4" strokeLinejoin="round" />
+          <path d="M37 56 L45 64 L53 56 Z" fill="#FAFAFA" stroke="#3B2E5A" strokeWidth="2.6" strokeLinejoin="round" />
+          {/* head */}
+          <circle cx="45" cy="30" r="19" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="4.5" />
+          {/* hair: purple cap + side strands + swirl */}
+          <path d="M26 32 Q25 9 45 9 Q65 9 64 32 Q60 19 45 19 Q30 19 26 32 Z" fill="#4A2E88" stroke="#3B2E5A" strokeWidth="3" />
+          <path d="M26 30 Q22 44 27 53 Q33 48 31 33 Z" fill="#4A2E88" stroke="#3B2E5A" strokeWidth="2.6" strokeLinejoin="round" />
+          <path d="M64 30 Q68 44 63 53 Q57 48 59 33 Z" fill="#4A2E88" stroke="#3B2E5A" strokeWidth="2.6" strokeLinejoin="round" />
+          <path d="M45 9 Q47 3 54 5" fill="none" stroke="#4A2E88" strokeWidth="3.2" strokeLinecap="round" />
+          {/* face: worried brows, held-breath O mouth, blush */}
+          <path d="M33 24 Q37 22 40 24 M50 24 Q53 22 57 24" fill="none" stroke="#3B2E5A" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="38" cy="31" r="3.4" fill="#3B2E5A" />
+          <circle cx="52" cy="31" r="3.4" fill="#3B2E5A" />
+          <circle cx="39.1" cy="29.9" r="1.2" fill="#FAFAFA" />
+          <circle cx="53.1" cy="29.9" r="1.2" fill="#FAFAFA" />
+          <ellipse cx="45" cy="41" rx="3.4" ry="4.4" fill="none" stroke="#3B2E5A" strokeWidth="2.6" />
+          <circle cx="31" cy="38" r="3.4" fill="#FFB3BE" opacity="0.85" />
+          <circle cx="59" cy="38" r="3.4" fill="#FFB3BE" opacity="0.85" />
+          {/* arms: hand to cheek, other at her side */}
+          <path d="M33 62 Q24 52 27 41" fill="none" stroke="#3B2E5A" strokeWidth="8" strokeLinecap="round" />
+          <path d="M33 62 Q24 52 27 41" fill="none" stroke="#FFD9B3" strokeWidth="4.8" strokeLinecap="round" />
+          <circle cx="27.5" cy="39" r="5" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="3" />
+          <path d="M57 62 Q64 72 61 82" fill="none" stroke="#3B2E5A" strokeWidth="8" strokeLinecap="round" />
+          <path d="M57 62 Q64 72 61 82" fill="none" stroke="#FFD9B3" strokeWidth="4.8" strokeLinecap="round" />
+          <circle cx="61" cy="84" r="5" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="3" />
         </svg>
       </div>
 

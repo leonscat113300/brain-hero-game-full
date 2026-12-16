@@ -12,8 +12,9 @@ import { num } from "@/lib/game/utils";
 /* 30/32 color balance breaks and every domino (1 light + 1 dark)      */
 /* can never cover the last two squares.                               */
 /* Mechanic: Drag-Domino Tiling Attempt (medium). Final Trial.         */
-/* SCENE: 8×8 board with two opposite corners cut out; a domino stack  */
-/* on the right; two verdict chips at the bottom.                      */
+/* SCENE (rebuilt): a tea-table with a striped cloth; the 8×8 board in */
+/* a wooden frame with two opposite corners cut out; an ivory domino   */
+/* stack in an open box on the right; two verdict chips at the bottom. */
 /* INTERACTION: drag dominoes from the stack onto adjacent empty cell  */
 /* pairs (nearest-pair snap). Then answer with the «نمی‌شود!» chip.    */
 /* WIN: leftover squares flash red + banner + confetti. hintPulse:     */
@@ -25,6 +26,7 @@ import { num } from "@/lib/game/utils";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#827717", "#FFD154", "#C9A227", "#AFA02C"];
+const INK = "#3B2E5A";
 
 const CELL = 26;
 const BX = 110;
@@ -100,10 +102,11 @@ export default function Level546({ lang, solved, onSolved, onMistake, onProgress
     timers.current.push(window.setTimeout(() => onSolved(), 2000));
   }
 
+  /* the art field is the 96%-wide / 82%-tall inset rect: correct both axes */
   function toSvg(clientX: number, clientY: number) {
     const r = sceneRef.current?.getBoundingClientRect();
     if (!r) return { x: 0, y: 0 };
-    return { x: ((clientX - r.left) / r.width) * 900, y: ((clientY - r.top) / r.height) * 460 };
+    return { x: ((clientX - r.left) / r.width) * 900, y: ((clientY - r.top) / r.height) * 460 * (96 / 82) };
   }
 
   function candidates(): Array<{ a: number; b: number; cx: number; cy: number }> {
@@ -187,20 +190,28 @@ export default function Level546({ lang, solved, onSolved, onMistake, onProgress
     }
   });
   const leftovers = occ.map((v, i) => (v === -1 ? i : -1)).filter((i) => i >= 0);
+  void leftovers;
 
   return (
-    <Scene bg="#F4F1DC">
+    <Scene bg="#FBF8EA">
       <style>{`
-        @keyframes l546-hint { 0%,100% { box-shadow: 0 0 3px rgba(255,209,84,.4); } 50% { box-shadow: 0 0 16px #FFD154; } }
+        @keyframes l546-hint { 0%,100% { box-shadow: 0 0 3px rgba(59,46,90,.4); } 50% { box-shadow: 0 0 16px #FFD154; } }
         @keyframes l546-alarm { 0%,100% { filter: drop-shadow(0 0 2px rgba(216,84,74,.3)); } 50% { filter: drop-shadow(0 0 10px #D8544A); } }
       `}</style>
 
-      {/* board + tray backdrop */}
+      {/* tea-table backdrop + board */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }} ref={sceneRef}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="6" y="6" width="888" height="448" rx="30" fill="#FBF8EA" stroke="#827717" strokeWidth="7" />
+          <rect x="6" y="6" width="888" height="448" rx="30" fill="#FBF8EA" stroke={INK} strokeWidth="7" />
+          {/* tablecloth stripes */}
+          <rect x="6" y="330" width="888" height="124" fill="#F3E2C8" />
+          {Array.from({ length: 12 }, (_, k) => (
+            <line key={`tb${k}`} x1={20 + k * 76} y1="330" x2={20 + k * 76 - 30} y2="452" stroke="#E8D0A4" strokeWidth="12" />
+          ))}
+          <line x1="10" y1="330" x2="890" y2="330" stroke="#D8B98A" strokeWidth="5" />
           {/* board frame */}
-          <rect x={BX - 10} y={BY - 10} width={8 * CELL + 20} height={8 * CELL + 20} rx="14" fill="#E7E2C8" stroke="#827717" strokeWidth="5" />
+          <rect x={BX - 12} y={BY - 12} width={8 * CELL + 24} height={8 * CELL + 24} rx="16" fill="#A9713B" stroke={INK} strokeWidth="5" />
+          <rect x={BX - 10} y={BY - 10} width={8 * CELL + 20} height={8 * CELL + 20} rx="13" fill="#E7E2C8" stroke="#827717" strokeWidth="3" />
           {/* cells */}
           {Array.from({ length: 64 }, (_, i) => {
             const p = cellXY(i);
@@ -218,7 +229,6 @@ export default function Level546({ lang, solved, onSolved, onMistake, onProgress
                 stroke={removed ? "#8B7B45" : isLeftover ? "#D8544A" : "#B8B39B"}
                 strokeWidth={removed ? 2 : isLeftover ? 3 : 1}
                 strokeDasharray={removed ? "5 4" : undefined}
-                className={isLeftover ? "l546-cell-alarm" : undefined}
                 style={isLeftover ? { animation: "l546-alarm 1s ease-in-out infinite" } : undefined}
               />
             );
@@ -233,7 +243,7 @@ export default function Level546({ lang, solved, onSolved, onMistake, onProgress
               </g>
             );
           })}
-          {/* placed dominoes */}
+          {/* placed dominoes (ivory with ink pips) */}
           {placed.map((d) => {
             const pa = cellXY(d.a);
             const pb = cellXY(d.b);
@@ -246,28 +256,37 @@ export default function Level546({ lang, solved, onSolved, onMistake, onProgress
             const midY = y + h / 2;
             return (
               <g key={`d${d.id}`}>
-                <rect x={x + 2} y={y + 2} width={w - 4} height={h - 4} rx="7" fill="#C9A227" stroke="#827717" strokeWidth="3.5" />
-                <line x1={vertical ? x + 2 : midX} y1={vertical ? midY : y + 2} x2={vertical ? x + w - 2 : midX} y2={vertical ? midY : y + h - 2} stroke="#827717" strokeWidth="2.5" />
-                <circle cx={x + (vertical ? w / 2 : w / 4)} cy={y + (vertical ? h / 4 : h / 2)} r="3" fill="#5d4700" />
-                <circle cx={x + (vertical ? w / 2 : (3 * w) / 4)} cy={y + (vertical ? (3 * h) / 4 : h / 2)} r="3" fill="#FFF7DE" />
+                <rect x={x + 2} y={y + 2} width={w - 4} height={h - 4} rx="7" fill="#FFFDF5" stroke={INK} strokeWidth="3.5" />
+                <line x1={vertical ? x + 2 : midX} y1={vertical ? midY : y + 2} x2={vertical ? x + w - 2 : midX} y2={vertical ? midY : y + h - 2} stroke={INK} strokeWidth="2.5" />
+                <circle cx={x + (vertical ? w / 2 : w / 4)} cy={y + (vertical ? h / 4 : h / 2)} r="3" fill={INK} />
+                <circle cx={x + (vertical ? w / 2 : (3 * w) / 4)} cy={y + (vertical ? (3 * h) / 4 : h / 2)} r="3" fill="#C9A227" />
               </g>
             );
           })}
           {/* dragging ghost */}
           {dragging && ghost && (
-            <rect x={ghost.x - 27} y={ghost.y - 14} width={54} height={28} rx="8" fill="#C9A227" stroke="#827717" strokeWidth="3.5" opacity="0.85" />
+            <rect x={ghost.x - 27} y={ghost.y - 14} width={54} height={28} rx="8" fill="#FFFDF5" stroke={INK} strokeWidth="3.5" opacity="0.85" />
           )}
-          {/* legend */}
+          {/* legend card */}
           <g>
-            <rect x="630" y="56" width="244" height="72" rx="14" fill="#FFFDF5" stroke="#C9C39B" strokeWidth="3" />
-            <rect x="646" y="74" width="46" height="22" rx="6" fill="#C9A227" stroke="#827717" strokeWidth="2.5" />
-            <rect x="668" y="74" width="2" height="22" fill="#827717" />
-            <text x="766" y="92" fontSize="13" fontWeight="900" fill="#5a5233" textAnchor="middle">
+            <rect x="630" y="52" width="246" height="80" rx="16" fill="#FFFDF5" stroke="#C9C39B" strokeWidth="3" />
+            <rect x="646" y="72" width="48" height="24" rx="7" fill="#FFFDF5" stroke={INK} strokeWidth="3" />
+            <line x1="670" y1="72" x2="670" y2="96" stroke={INK} strokeWidth="2.5" />
+            <circle cx="658" cy="84" r="3" fill={INK} />
+            <circle cx="682" cy="84" r="3" fill="#C9A227" />
+            <text x="768" y="88" fontSize="13" fontWeight="900" fill="#5a5233" textAnchor="middle">
               {fa ? "۱ روشن + ۱ تیره" : "1 light + 1 dark"}
             </text>
-            <text x="766" y="114" fontSize="12" fontWeight="900" fill="#6B5E33" textAnchor="middle">
+            <text x="768" y="114" fontSize="12" fontWeight="900" fill="#6B5E33" textAnchor="middle">
               {fa ? "دومینوها جفتِ رنگ می‌خواهند!" : "dominoes need color pairs!"}
             </text>
+          </g>
+          {/* teacup for coziness */}
+          <g>
+            <path d="M 52 292 h 56 q -4 26 -28 26 q -24 0 -28 -26 Z" fill="#FFFDF5" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+            <path d="M 108 298 q 16 2 12 14 q -4 10 -16 6" fill="none" stroke={INK} strokeWidth="4" />
+            <ellipse cx="80" cy="294" rx="26" ry="5" fill="#F3E2C8" />
+            <line x1="44" y1="324" x2="116" y2="324" stroke={INK} strokeWidth="4" strokeLinecap="round" />
           </g>
         </svg>
 
@@ -275,7 +294,7 @@ export default function Level546({ lang, solved, onSolved, onMistake, onProgress
         {dragging && <div className="absolute inset-0 z-30" style={{ touchAction: "none" }} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />}
       </div>
 
-      {/* domino stack (drag source) */}
+      {/* domino stack (drag source) — an open ivory box of dominoes */}
       <button
         type="button"
         onPointerDown={startDrag}
@@ -294,18 +313,18 @@ export default function Level546({ lang, solved, onSolved, onMistake, onProgress
         }}
       >
         <span className="relative block h-full w-full">
-          <span className="absolute rounded-md" style={{ left: 4, top: 8, width: 46, height: 22, background: "#D9B44A", border: "2px solid #827717", transform: "rotate(-6deg)" }} aria-hidden />
-          <span className="absolute rounded-md" style={{ left: 2, top: 3, width: 46, height: 22, background: "#D9B44A", border: "2px solid #827717", transform: "rotate(3deg)" }} aria-hidden />
-          <span className="absolute rounded-md" style={{ left: 5, top: 5, width: 46, height: 22, background: "#C9A227", border: "2px solid #827717" }} aria-hidden>
-            <span className="absolute" style={{ left: "50%", top: "50%", width: 2, height: 14, transform: "translate(-50%, -50%)", background: "#827717" }} />
+          <span className="absolute rounded-md" style={{ left: 4, top: 8, width: 46, height: 22, background: "#EFE3C0", border: `2px solid ${INK}`, transform: "rotate(-6deg)" }} aria-hidden />
+          <span className="absolute rounded-md" style={{ left: 2, top: 3, width: 46, height: 22, background: "#EFE3C0", border: `2px solid ${INK}`, transform: "rotate(3deg)" }} aria-hidden />
+          <span className="absolute rounded-md" style={{ left: 5, top: 5, width: 46, height: 22, background: "#FFFDF5", border: `2.5px solid ${INK}` }} aria-hidden>
+            <span className="absolute" style={{ left: "50%", top: "50%", width: 2, height: 14, transform: "translate(-50%, -50%)", background: INK }} />
+            <span className="absolute" style={{ left: 6, top: 5, width: 4, height: 4, borderRadius: 999, background: INK }} />
+            <span className="absolute" style={{ right: 6, bottom: 5, width: 4, height: 4, borderRadius: 999, background: "#C9A227" }} />
           </span>
-          <span className="absolute rounded-full px-1 py-0 text-[9px] font-black" style={{ right: -6, top: -8, background: "#827717", color: "#FFF7DE" }} dir="ltr">
+          <span className="absolute rounded-full px-1 py-0 text-[9px] font-black" style={{ right: -6, top: -8, background: INK, color: "#FFF7DE" }} dir="ltr">
             ×{num(remaining, lang)}
           </span>
         </span>
       </button>
-
-      {/* stack label */}
 
       {/* verdict chips */}
       {[
@@ -322,17 +341,17 @@ export default function Level546({ lang, solved, onSolved, onMistake, onProgress
           style={{
             left: `${pctX(chip.x)}%`,
             top: `${pctY(398)}%`,
-            width: 80,
-            height: 30,
+            width: 92,
+            height: 40,
             transform: "translate(-50%, -50%)",
             background: chip.gold ? "radial-gradient(circle at 34% 30%, #FFE792, #E0A62B 78%)" : "#FFFDF5",
-            border: "2.5px solid #C9A227",
-            boxShadow: "0 2px 0 #a97f1c",
+            border: `3px solid ${chip.gold ? "#C9A227" : INK}`,
+            boxShadow: "0 3px 0 rgba(59,46,90,.25)",
             zIndex: 22,
             cursor: frozen ? "default" : "pointer",
           }}
         >
-          <span className="block text-center text-[10px] font-black leading-[23px]" style={{ color: "#5d4700" }} dir={fa ? "rtl" : "ltr"}>
+          <span className="block text-center text-[13px] font-black leading-[32px]" style={{ color: "#5d4700" }} dir={fa ? "rtl" : "ltr"}>
             {fa ? chip.fa : chip.en}
           </span>
         </button>

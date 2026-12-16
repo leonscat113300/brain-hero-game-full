@@ -102,36 +102,38 @@ function MouseArt({ jump }: { jump: boolean }) {
 
 function ElephantArt({ jump }: { jump: boolean }) {
   return (
-    <svg viewBox="0 0 120 140" width="100%" height="100%" style={{ display: "block", animation: jump ? "l590-jump .8s ease" : "l590-bob 2.8s ease-in-out infinite" }} aria-hidden>
+    <svg viewBox="0 0 150 130" width="100%" height="100%" style={{ display: "block", animation: jump ? "l590-jump .8s ease" : "l590-bob 2.8s ease-in-out infinite" }} aria-hidden>
       {/* tail with tuft */}
-      <path d="M108,74 Q120,84 112,98" fill="none" stroke="#4A2C6D" strokeWidth="4" strokeLinecap="round" />
-      <path d="M112,98 l-3,6 M112,98 l3,5" stroke="#4A2C6D" strokeWidth="3" strokeLinecap="round" />
+      <path d="M128,58 Q142,66 138,84" fill="none" stroke="#4A2C6D" strokeWidth="4" strokeLinecap="round" />
+      <path d="M138,84 l-5,8 M138,84 l6,6" stroke="#4A2C6D" strokeWidth="3" strokeLinecap="round" />
       {/* far legs (darker, behind) */}
-      <rect x="52" y="108" width="15" height="26" rx="7" fill="#7E57C2" stroke="#4A2C6D" strokeWidth="3.5" />
-      <rect x="84" y="108" width="15" height="26" rx="7" fill="#7E57C2" stroke="#4A2C6D" strokeWidth="3.5" />
+      <rect x="84" y="94" width="16" height="26" rx="8" fill="#7E57C2" stroke="#4A2C6D" strokeWidth="3.5" />
+      <rect x="110" y="94" width="16" height="26" rx="8" fill="#7E57C2" stroke="#4A2C6D" strokeWidth="3.5" />
       {/* near legs with toes */}
-      <rect x="44" y="106" width="17" height="28" rx="7" fill="#9575CD" stroke="#4A2C6D" strokeWidth="3.5" />
-      <rect x="78" y="106" width="17" height="28" rx="7" fill="#9575CD" stroke="#4A2C6D" strokeWidth="3.5" />
-      <path d="M47 132 h6 M81 132 h6" stroke="#4A2C6D" strokeWidth="2" strokeLinecap="round" />
-      {/* body */}
-      <ellipse cx="66" cy="86" rx="44" ry="33" fill="#9575CD" stroke="#4A2C6D" strokeWidth="4" />
-      <ellipse cx="78" cy="94" rx="20" ry="14" fill="#B39DDB" opacity="0.55" />
+      <rect x="56" y="94" width="19" height="28" rx="8" fill="#9575CD" stroke="#4A2C6D" strokeWidth="3.5" />
+      <rect x="102" y="94" width="19" height="28" rx="8" fill="#9575CD" stroke="#4A2C6D" strokeWidth="3.5" />
+      <path d="M61,121 a3,3 0 0 0 6,0 M67,121 a3,3 0 0 0 6,0" fill="none" stroke="#4A2C6D" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M107,121 a3,3 0 0 0 6,0 M113,121 a3,3 0 0 0 6,0" fill="none" stroke="#4A2C6D" strokeWidth="1.8" strokeLinecap="round" />
+      {/* body with soft belly patch */}
+      <ellipse cx="80" cy="74" rx="46" ry="38" fill="#9575CD" stroke="#4A2C6D" strokeWidth="4" />
+      <ellipse cx="82" cy="88" rx="24" ry="14" fill="#B39DDB" opacity="0.75" />
       {/* head */}
-      <circle cx="34" cy="48" r="27" fill="#9575CD" stroke="#4A2C6D" strokeWidth="4" />
+      <circle cx="36" cy="52" r="30" fill="#9575CD" stroke="#4A2C6D" strokeWidth="4" />
       {/* big floppy ear with inner detail */}
-      <ellipse cx="19" cy="50" rx="14" ry="18" fill="#B39DDB" stroke="#4A2C6D" strokeWidth="3.5" />
-      <ellipse cx="20" cy="51" rx="8" ry="11" fill="#7E57C2" opacity="0.75" />
+      <ellipse cx="52" cy="55" rx="15" ry="21" fill="#8B67D0" stroke="#4A2C6D" strokeWidth="3.5" transform="rotate(-10 52 55)" />
+      <ellipse cx="53" cy="56" rx="8" ry="12" fill="#7E57C2" opacity="0.85" transform="rotate(-10 53 56)" />
       {/* tusk */}
-      <path d="M30 68 Q34 78 42 78" fill="none" stroke="#F7E8D0" strokeWidth="5" strokeLinecap="round" />
-      <path d="M30 68 Q34 78 42 78" fill="none" stroke="#4A2C6D" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      <path d="M42,80 Q50,92 62,90" fill="none" stroke="#F7E8D0" strokeWidth="5" strokeLinecap="round" />
+      <path d="M42,80 Q50,92 62,90" fill="none" stroke="#4A2C6D" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
       {/* face */}
-      <circle cx="42" cy="42" r="5.5" fill="#2E1A47" />
-      <circle cx="44" cy="40" r="1.8" fill="#FFF" />
-      <circle cx="48" cy="54" r="4" fill="#B39DDB" opacity="0.9" />
-      {/* trunk — purple tube with dark outline and curled tip */}
-      <path d="M56,64 Q64,70 61,82 Q58,95 42,96" fill="none" stroke="#4A2C6D" strokeWidth="13" strokeLinecap="round" />
-      <path d="M56,64 Q64,70 61,82 Q58,95 42,96" fill="none" stroke="#9575CD" strokeWidth="7" strokeLinecap="round" />
-      <path d="M45 96 q-4 2 -2 6" fill="none" stroke="#4A2C6D" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="30" cy="48" r="5" fill="#2E1A47" />
+      <circle cx="31.5" cy="46.5" r="1.7" fill="#FFF" />
+      <path d="M22,38 Q28,34 34,37" fill="none" stroke="#4A2C6D" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="47" cy="66" r="4" fill="#C9A0DC" opacity="0.85" />
+      {/* trunk — hangs down with a friendly curled tip */}
+      <path d="M34,72 Q24,92 32,106 Q38,116 50,112" fill="none" stroke="#4A2C6D" strokeWidth="12.5" strokeLinecap="round" />
+      <path d="M34,72 Q24,92 32,106 Q38,116 50,112" fill="none" stroke="#9575CD" strokeWidth="7" strokeLinecap="round" />
+      <path d="M50,112 q6,-1 7,-6" fill="none" stroke="#4A2C6D" strokeWidth="4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -212,16 +214,19 @@ export default function Level590({ lang, solved, onSolved, onMistake, onProgress
   const frozen = solved || celebrate;
   const hl = hintPulse > 0 && !frozen;
 
+  /* three columns locked to the pedestal centers (20.1% / 50% / 79.9%):
+     all animals side by side, evenly spaced, fully visible */
+  const COL = { w: "27%", l1: "6.6%", l2: "36.5%", l3: "66.4%" };
   const CHAR_POS = fa
     ? [
-        { badge: "۱", x: 730, badgeLeft: "12%", art: (jump: boolean) => <CatArt jump={jump} />, vi: 0, hint: false, lbl: { fa: "شخصیت اول", en: "first" } },
-        { badge: "۲", x: 450, badgeLeft: "12%", art: (jump: boolean) => <MouseArt jump={jump} />, vi: 1, hint: true, lbl: { fa: "شخصیت دوم", en: "second" } },
-        { badge: "۳", x: 170, badgeLeft: "88%", art: (jump: boolean) => <ElephantArt jump={jump} />, vi: 2, hint: false, lbl: { fa: "شخصیت سوم", en: "third" } },
+        { badge: "۱", left: COL.l3, art: (jump: boolean) => <CatArt jump={jump} />, vi: 0, hint: false, lbl: { fa: "شخصیت اول", en: "first" } },
+        { badge: "۲", left: COL.l2, art: (jump: boolean) => <MouseArt jump={jump} />, vi: 1, hint: true, lbl: { fa: "شخصیت دوم", en: "second" } },
+        { badge: "۳", left: COL.l1, art: (jump: boolean) => <ElephantArt jump={jump} />, vi: 2, hint: false, lbl: { fa: "شخصیت سوم", en: "third" } },
       ]
     : [
-        { badge: "1", x: 170, badgeLeft: "88%", art: (jump: boolean) => <CatArt jump={jump} />, vi: 0, hint: false, lbl: { fa: "شخصیت اول", en: "first" } },
-        { badge: "2", x: 450, badgeLeft: "88%", art: (jump: boolean) => <MouseArt jump={jump} />, vi: 1, hint: true, lbl: { fa: "شخصیت دوم", en: "second" } },
-        { badge: "3", x: 730, badgeLeft: "88%", art: (jump: boolean) => <ElephantArt jump={jump} />, vi: 2, hint: false, lbl: { fa: "شخصیت سوم", en: "third" } },
+        { badge: "1", left: COL.l1, art: (jump: boolean) => <CatArt jump={jump} />, vi: 0, hint: false, lbl: { fa: "شخصیت اول", en: "first" } },
+        { badge: "2", left: COL.l2, art: (jump: boolean) => <MouseArt jump={jump} />, vi: 1, hint: true, lbl: { fa: "شخصیت دوم", en: "second" } },
+        { badge: "3", left: COL.l3, art: (jump: boolean) => <ElephantArt jump={jump} />, vi: 2, hint: false, lbl: { fa: "شخصیت سوم", en: "third" } },
       ];
 
   const chip = (ok: boolean, text: string): React.CSSProperties => ({
@@ -300,19 +305,19 @@ export default function Level590({ lang, solved, onSolved, onMistake, onProgress
         </div>
       </div>
 
-      {/* characters + horizontal steppers (flex row fits short scene boxes) */}
-      <div className="absolute flex items-end justify-center gap-1" style={{ left: "4%", right: "4%", top: "30%", bottom: "3%", zIndex: 20 }} dir={fa ? "rtl" : "ltr"}>
+      {/* characters + horizontal steppers — three evenly spaced columns on the pedestals */}
+      <div className="absolute" style={{ left: 0, right: 0, top: "30%", bottom: "3%", zIndex: 20 }}>
         {CHAR_POS.map((c) => {
           const v = vals[c.vi];
           return (
-            <div key={`ch${c.badge}`} className="relative flex h-full flex-1 flex-col items-center justify-end">
-              {/* badge */}
+            <div key={`ch${c.badge}`} className="absolute flex h-full flex-col items-center justify-end" style={{ left: c.left, width: COL.w }}>
+              {/* numbered badge */}
               <div
                 className="pointer-events-none absolute flex items-center justify-center rounded-full"
                 style={{
                   top: 0,
-                  left: c.badgeLeft,
-                  transform: "translate(-50%, -50%)",
+                  left: "50%",
+                  transform: "translate(-50%, 0)",
                   width: 34,
                   height: 34,
                   zIndex: 26,
@@ -326,8 +331,8 @@ export default function Level590({ lang, solved, onSolved, onMistake, onProgress
               >
                 {c.badge}
               </div>
-              {/* character art */}
-              <div className="flex w-full items-end justify-center" style={{ height: "62%" }}>
+              {/* character art (complete body, never cropped) */}
+              <div className="flex w-full items-end justify-center" style={{ height: "58%" }}>
                 {c.art(frozen)}
               </div>
               {/* horizontal stepper */}

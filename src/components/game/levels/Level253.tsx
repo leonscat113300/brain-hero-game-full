@@ -176,13 +176,35 @@ export default function Level253({ lang, solved, onSolved, onMistake, onProgress
             animation: walking ? "bob .4s ease-in-out infinite" : undefined,
           }}
         >
-          <circle cx="30" cy="12" r="10" fill="#FFCC80" stroke="#3B2E5A" strokeWidth="3.5" />
-          <path d="M22 10 a10 10 0 0 1 16 -2" fill="#8D6E63" stroke="#3B2E5A" strokeWidth="3" />
-          <rect x="21" y="24" width="18" height="28" rx="8" fill="#EF6C00" stroke="#3B2E5A" strokeWidth="3.5" />
-          <path d="M25 52 l-5 22 M35 52 l5 22" stroke="#3B2E5A" strokeWidth="5" strokeLinecap="round" />
-          <path d="M39 30 l10 -6" stroke="#3B2E5A" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="26" cy="10" r="1.6" fill="#3B2E5A" />
-          <circle cx="34" cy="10" r="1.6" fill="#3B2E5A" />
+          {/* ground shadow */}
+          <ellipse cx="30" cy="82" rx="15" ry="3.4" fill="#3B2E5A" opacity="0.16" />
+          {/* legs (jeans) + shoes */}
+          <path d="M25 50 L25 70 M35 50 L35 70" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M25 50 L25 68 M35 50 L35 68" stroke="#4A5A8C" strokeWidth="3.8" strokeLinecap="round" />
+          <ellipse cx="23.5" cy="73.5" rx="7" ry="4" fill="#6D4C41" stroke="#3B2E5A" strokeWidth="2.8" />
+          <ellipse cx="36.5" cy="73.5" rx="7" ry="4" fill="#6D4C41" stroke="#3B2E5A" strokeWidth="2.8" />
+          {/* orange jacket */}
+          <rect x="19" y="26" width="22" height="27" rx="9" fill="#EF6C00" stroke="#3B2E5A" strokeWidth="3.5" />
+          <path d="M30 32 L30 52" stroke="#3B2E5A" strokeWidth="2" opacity="0.45" />
+          {/* arms: one raised waving for the light */}
+          <path d="M21 32 Q13 36 12 45" fill="none" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M21 32 Q13 36 12 45" fill="none" stroke="#EF6C00" strokeWidth="3.8" strokeLinecap="round" />
+          <circle cx="11.5" cy="47.5" r="3.8" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.4" />
+          <path d="M39 32 Q48 27 51 19" fill="none" stroke="#3B2E5A" strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M39 32 Q48 27 51 19" fill="none" stroke="#EF6C00" strokeWidth="3.8" strokeLinecap="round" />
+          <circle cx="52" cy="16.5" r="3.8" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="2.4" />
+          {/* head */}
+          <circle cx="30" cy="13" r="11.5" fill="#FFD9B3" stroke="#3B2E5A" strokeWidth="3.5" />
+          {/* hair */}
+          <path d="M18.5 12 Q18.5 1.5 30 1.5 Q41.5 1.5 41.5 12 Q37 6.5 30 6.5 Q23 6.5 18.5 12 Z" fill="#5D4037" stroke="#3B2E5A" strokeWidth="2.4" />
+          {/* face */}
+          <circle cx="25.5" cy="13" r="2.4" fill="#3B2E5A" />
+          <circle cx="34.5" cy="13" r="2.4" fill="#3B2E5A" />
+          <circle cx="26.3" cy="12.2" r="0.9" fill="#FAFAFA" />
+          <circle cx="35.3" cy="12.2" r="0.9" fill="#FAFAFA" />
+          <path d="M26 19 Q30 22 34 19" fill="none" stroke="#3B2E5A" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="21.5" cy="17" r="2.2" fill="#FFB3BE" opacity="0.85" />
+          <circle cx="38.5" cy="17" r="2.2" fill="#FFB3BE" opacity="0.85" />
         </svg>
       </div>
 

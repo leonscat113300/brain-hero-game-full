@@ -352,3 +352,37 @@ export function stopMusic() {
     loopTimer = null;
   }
 }
+
+/* ------------------- app lifecycle: no sound in background ------------------- */
+/* pressing the phone's Home button (or switching apps) used to keep the music
+   playing — Android's web.onPause() alone does not kill WebAudio. Both the
+   music loop AND the shared AudioContext are destroyed here, so nothing can
+   sound off-screen. The context is recreated lazily on return. */
+
+/** App went to background: kill every sound hard (music loop + AudioContext). */
+export function pauseForBackground() {
+  stopMusic();
+  const c = ctx;
+  ctx = null;
+  if (c) {
+    /* close() discards all scheduled oscillators — guaranteed silence */
+    c.close().catch(() => {
+      /* ignore — context is being abandoned anyway */
+    });
+  }
+}
+
+/** App returned to foreground: audio comes back lazily and only per the
+    player's current sound settings (GameApp restarts the music loop). */
+export function resumeFromBackground() {
+  ac();
+}
+
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseForBackground();
+    else resumeFromBackground();
+  });
+  window.addEventListener("pagehide", pauseForBackground);
+  window.addEventListener("freeze", pauseForBackground);
+}

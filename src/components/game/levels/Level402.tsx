@@ -20,6 +20,9 @@ import { Scene, sfx } from "./shared";
 /* sparkle → chime → fanfare → onSolved. DIFFERS from L394 (gate       */
 /* reflection pick) and L364 (key silhouette): shoe-to-print shape     */
 /* comparison with a trace-aid, tap the character.                     */
+/* FULL VISUAL REBUILD: warmer hallway (ceiling lamp, wall art, coat   */
+/* rack, plant, runner rug), a welcoming open door with light spilling */
+/* in, and fuller-bodied characters with ground shadows.               */
 /* ------------------------------------------------------------------ */
 
 const pctX = (x: number) => (x / 900) * 96 + 2;
@@ -43,9 +46,16 @@ const SUSPECTS = [
 function GrandmaArt() {
   return (
     <svg viewBox="0 0 120 160" className="block w-full" aria-hidden>
-      <circle cx="60" cy="34" r="20" fill="#F5DCC0" stroke="#B98E5A" strokeWidth="3" />
+      <ellipse cx="60" cy="152" rx="34" ry="5" fill="#8A6B45" opacity="0.25" />
       {/* gray hair: bun + hairline */}
       <circle cx="60" cy="12" r="8" fill="#C7B8D9" stroke="#9E8EC0" strokeWidth="2.5" />
+      {/* arms */}
+      <path d="M 36 70 Q 24 82 26 96" stroke="#AB47BC" strokeWidth="7" fill="none" strokeLinecap="round" />
+      <path d="M 84 70 Q 96 82 94 96" stroke="#AB47BC" strokeWidth="7" fill="none" strokeLinecap="round" />
+      <circle cx="26" cy="99" r="4.5" fill="#F5DCC0" stroke="#B98E5A" strokeWidth="2" />
+      <circle cx="94" cy="99" r="4.5" fill="#F5DCC0" stroke="#B98E5A" strokeWidth="2" />
+      {/* head */}
+      <circle cx="60" cy="34" r="20" fill="#F5DCC0" stroke="#B98E5A" strokeWidth="3" />
       <path d="M 40 34 Q 40 16 60 15 Q 80 16 80 34 Q 72 25 60 25 Q 48 25 40 34 Z" fill="#C7B8D9" stroke="#9E8EC0" strokeWidth="2.5" strokeLinejoin="round" />
       {/* round glasses + eyes */}
       <circle cx="52" cy="33" r="6.5" fill="none" stroke="#6D4C41" strokeWidth="2.4" />
@@ -64,11 +74,14 @@ function GrandmaArt() {
       <circle cx="60" cy="72" r="2.4" fill="#E1BEE7" />
       <circle cx="60" cy="86" r="2.4" fill="#E1BEE7" />
       <circle cx="60" cy="100" r="2.4" fill="#E1BEE7" />
-      {/* pointy curly slippers */}
+      {/* pointy curly slippers (her signature) */}
       <path d="M 38 122 L 34 132 L 52 132 L 48 122 Z" fill="#4E342E" />
       <path d="M 72 122 L 68 132 L 86 132 L 82 122 Z" fill="#4E342E" />
       <path d="M 34 132 Q 28 132 26 126 Q 24 132 30 136 Q 36 136 34 132 Z" fill="#8D6E63" stroke="#5D4037" strokeWidth="2" />
       <path d="M 86 132 Q 92 132 94 126 Q 96 132 90 136 Q 84 136 86 132 Z" fill="#8D6E63" stroke="#5D4037" strokeWidth="2" />
+      {/* cane */}
+      <line x1="100" y1="80" x2="100" y2="136" stroke="#8D6E63" strokeWidth="4" strokeLinecap="round" />
+      <path d="M 100 80 q 0 -8 -8 -8" fill="none" stroke="#8D6E63" strokeWidth="4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -76,6 +89,13 @@ function GrandmaArt() {
 function KidArt() {
   return (
     <svg viewBox="0 0 120 160" className="block w-full" aria-hidden>
+      <ellipse cx="60" cy="152" rx="34" ry="5" fill="#8A6B45" opacity="0.25" />
+      {/* arms */}
+      <path d="M 40 68 Q 26 78 24 92" stroke="#FFD54F" strokeWidth="7" fill="none" strokeLinecap="round" />
+      <path d="M 80 68 Q 94 78 96 92" stroke="#FFD54F" strokeWidth="7" fill="none" strokeLinecap="round" />
+      <circle cx="24" cy="95" r="4.5" fill="#FFE0B2" stroke="#B07B4F" strokeWidth="2" />
+      <circle cx="96" cy="95" r="4.5" fill="#FFE0B2" stroke="#B07B4F" strokeWidth="2" />
+      {/* head */}
       <circle cx="60" cy="42" r="20" fill="#FFE0B2" stroke="#B07B4F" strokeWidth="3" />
       {/* messy green hair with fringe */}
       <path d="M 38 24 Q 60 4 82 24 L 82 32 Q 60 24 38 32 Z" fill="#7CB56B" stroke="#5E9150" strokeWidth="3" strokeLinejoin="round" />
@@ -93,7 +113,7 @@ function KidArt() {
       <path d="M 42 62 Q 30 96 40 118 L 80 118 Q 90 96 78 62 Q 60 56 42 62 Z" fill="#FFD54F" stroke="#E0B23F" strokeWidth="3" />
       <path d="M 50 61 Q 60 67 70 61" stroke="#E0B23F" strokeWidth="2.6" fill="none" strokeLinecap="round" />
       <rect x="52" y="72" width="16" height="20" rx="6" fill="#7CB56B" />
-      {/* round glossy yellow rain boots */}
+      {/* round glossy yellow rain boots (the match!) */}
       <path d="M 46 118 L 44 132 L 62 132 L 60 118 Z" fill="#FFC107" stroke="#E0B23F" strokeWidth="2.6" />
       <path d="M 74 118 L 72 132 L 90 132 L 88 118 Z" fill="#FFC107" stroke="#E0B23F" strokeWidth="2.6" />
       <rect x="43" y="116" width="20" height="5" rx="2.5" fill="#E0B23F" />
@@ -102,6 +122,8 @@ function KidArt() {
       <path d="M 70 132 Q 66 136 72 138 L 92 138 Q 94 134 90 132 Z" fill="#FFD54F" stroke="#E0B23F" strokeWidth="2.6" />
       <circle cx="50" cy="127" r="2.6" fill="#FFFDF5" />
       <circle cx="78" cy="127" r="2.6" fill="#FFFDF5" />
+      <ellipse cx="53" cy="127" rx="2" ry="3.4" fill="#FFFDF5" opacity="0.6" />
+      <ellipse cx="81" cy="127" rx="2" ry="3.4" fill="#FFFDF5" opacity="0.6" />
     </svg>
   );
 }
@@ -109,10 +131,17 @@ function KidArt() {
 function GuardArt() {
   return (
     <svg viewBox="0 0 120 160" className="block w-full" aria-hidden>
+      <ellipse cx="60" cy="154" rx="36" ry="5" fill="#8A6B45" opacity="0.25" />
+      {/* arms */}
+      <path d="M 38 76 Q 24 88 26 102" stroke="#6D4C41" strokeWidth="8" fill="none" strokeLinecap="round" />
+      <path d="M 82 76 Q 96 88 94 102" stroke="#6D4C41" strokeWidth="8" fill="none" strokeLinecap="round" />
+      <circle cx="26" cy="105" r="4.5" fill="#FFE0B2" stroke="#B07B4F" strokeWidth="2" />
+      <circle cx="94" cy="105" r="4.5" fill="#FFE0B2" stroke="#B07B4F" strokeWidth="2" />
       {/* service cap with visor + badge */}
       <path d="M 36 30 Q 60 8 84 30 L 84 38 L 36 38 Z" fill="#8D6E63" stroke="#5D4037" strokeWidth="3" />
       <rect x="32" y="36" width="56" height="7" rx="3.5" fill="#5D4037" />
       <circle cx="60" cy="22" r="3.5" fill="#FFD54F" stroke="#C9A227" strokeWidth="1.6" />
+      {/* head */}
       <circle cx="60" cy="52" r="18" fill="#FFE0B2" stroke="#B07B4F" strokeWidth="3" />
       {/* eyes with glints */}
       <circle cx="53" cy="48" r="2.8" fill="#4E342E" />
@@ -128,11 +157,13 @@ function GuardArt() {
       <circle cx="68" cy="82" r="2.4" fill="#FFD54F" />
       <rect x="39" y="104" width="42" height="6" rx="3" fill="#3E2723" />
       <rect x="56" y="103" width="8" height="8" rx="2" fill="#FFD54F" stroke="#C9A227" strokeWidth="1.4" />
-      {/* big rectangular boots */}
+      {/* big rectangular boots (his signature) */}
       <path d="M 42 120 L 38 140 L 60 140 L 58 120 Z" fill="#4E342E" stroke="#3E2723" strokeWidth="2.6" />
       <path d="M 78 120 L 74 140 L 96 140 L 92 120 Z" fill="#4E342E" stroke="#3E2723" strokeWidth="2.6" />
       <rect x="34" y="138" width="28" height="8" rx="3" fill="#3E2723" />
       <rect x="70" y="138" width="28" height="8" rx="3" fill="#3E2723" />
+      <line x1="42" y1="132" x2="56" y2="132" stroke="#5D4037" strokeWidth="2" />
+      <line x1="78" y1="132" x2="92" y2="132" stroke="#5D4037" strokeWidth="2" />
     </svg>
   );
 }
@@ -208,31 +239,68 @@ export default function Level402({ lang, solved, onSolved, onMistake, onProgress
   const showMag = magIdx > 0 && !done && !solved;
 
   return (
-    <Scene bg="#FDEEDC">
+    <Scene bg="#F8EEDC">
       <style>{`
         @keyframes l402-mag { 0% { transform: scale(.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-        @keyframes l402-no { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 60% { transform: rotate(7deg); } }
-        @keyframes l402-wave { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
+        @keyframes l402-no { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 60% { transform: rotate(7deg); } }
+        @keyframes l402-wave { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
         @keyframes l402-trace { to { stroke-dashoffset: 0; } }
-        @keyframes l402-boot { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255,209,84,0)); } 50% { filter: drop-shadow(0 0 12px rgba(255,209,84,.95)); } }
+        @keyframes l402-boot { 0%,100% { filter: drop-shadow(0 0 0 rgba(255,209,84,0)); } 50% { filter: drop-shadow(0 0 12px rgba(255,209,84,.95)); } }
+        @keyframes l402-lamp { 0%,100% { opacity: .5; } 50% { opacity: .8; } }
       `}</style>
 
       {/* hallway scenery */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "16%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="25" y="25" width="850" height="410" rx="28" fill="#E9D3AC" stroke="#B98E5A" strokeWidth="5" />
-          {/* floor planks */}
-          <rect x="25" y="216" width="850" height="219" rx="28" fill="#DFC08C" />
+          {/* room shell */}
+          <rect x="25" y="25" width="850" height="410" rx="28" fill="#F6E7CE" stroke="#B98E5A" strokeWidth="5" />
+          {/* ceiling + hanging lamp */}
+          <rect x="25" y="25" width="850" height="34" rx="16" fill="#EFDCC0" />
+          <line x1="330" y1="59" x2="330" y2="86" stroke="#7A5C48" strokeWidth="4" />
+          <path d="M 306 86 Q 330 70 354 86 L 348 100 L 312 100 Z" fill="#E8A26B" stroke="#B05A3C" strokeWidth="3" />
+          <circle cx="330" cy="97" r="6" fill="#FFE082" stroke="#C9A227" strokeWidth="2" style={{ animation: "l402-lamp 1.8s ease-in-out infinite" }} />
+          {/* wall art (decor) */}
+          <g>
+            <rect x="392" y="88" width="64" height="50" rx="8" fill="#FFF7EA" stroke="#B98E5A" strokeWidth="4" />
+            <path d="M 404 126 L 420 104 L 436 126 Z" fill="#7CB56B" />
+            <circle cx="442" cy="102" r="6" fill="#FFD54F" />
+          </g>
+          <g>
+            <rect x="486" y="96" width="54" height="42" rx="8" fill="#FFF7EA" stroke="#B98E5A" strokeWidth="4" />
+            <path d="M 496 128 Q 512 108 530 128" fill="none" stroke="#7EA8D8" strokeWidth="4" strokeLinecap="round" />
+          </g>
+          {/* coat rack by the door */}
+          <line x1="238" y1="112" x2="238" y2="228" stroke="#8D6E63" strokeWidth="7" strokeLinecap="round" />
+          <path d="M 226 116 q 12 -12 24 0" fill="none" stroke="#8D6E63" strokeWidth="6" strokeLinecap="round" />
+          <path d="M 214 132 q 16 -14 26 -2 q -6 12 -14 12 q -10 0 -12 -10 Z" fill="#B05A3C" stroke="#8A4530" strokeWidth="3" />
+          <ellipse cx="238" cy="230" rx="26" ry="6" fill="#8A6B45" opacity="0.2" />
+          {/* wainscot + baseboard */}
+          <rect x="25" y="216" width="850" height="10" fill="#E3CDA6" />
+          <line x1="25" y1="226" x2="875" y2="226" stroke="#C9A96E" strokeWidth="3" />
+          {/* honey wooden floor */}
+          <rect x="25" y="226" width="850" height="209" rx="20" fill="#DFC08C" />
           {[92, 190, 288, 386, 484, 582, 680, 778].map((x) => (
-            <line key={x} x1={x} y1="224" x2={x} y2="428" stroke="#C9A96E" strokeWidth="3" />
+            <line key={x} x1={x} y1="232" x2={x} y2="428" stroke="#C9A96E" strokeWidth="3" />
           ))}
           <line x1="25" y1="300" x2="875" y2="300" stroke="#CBA96E" strokeWidth="3" opacity="0.7" />
           <line x1="25" y1="368" x2="875" y2="368" stroke="#CBA96E" strokeWidth="3" opacity="0.7" />
-          {/* open door on the left */}
-          <rect x="34" y="70" width="88" height="150" rx="10" fill="#8D6E63" stroke="#5D4037" strokeWidth="5" />
-          <rect x="46" y="82" width="64" height="126" rx="6" fill="#A98274" />
+          {/* runner rug under the suspects */}
+          <rect x="540" y="352" width="322" height="40" rx="14" fill="#E8B98B" stroke="#C98D5A" strokeWidth="3" opacity="0.85" />
+          <line x1="556" y1="372" x2="846" y2="372" stroke="#C98D5A" strokeWidth="3" strokeDasharray="10 8" opacity="0.6" />
+          {/* potted plant (top-right corner decor) */}
+          <g transform="translate(846 120)">
+            <path d="M -16 24 L 16 24 L 10 52 L -10 52 Z" fill="#C96F4A" stroke="#9E5436" strokeWidth="3" />
+            <path d="M 0 24 Q -18 6 -26 -8 M 0 24 Q 0 0 2 -14 M 0 24 Q 16 8 24 -4" fill="none" stroke="#4E9B5F" strokeWidth="4" strokeLinecap="round" />
+            <ellipse cx="-26" cy="-10" rx="8" ry="5" fill="#7CB56B" transform="rotate(-38 -26 -10)" />
+            <ellipse cx="3" cy="-16" rx="8" ry="5" fill="#7CB56B" />
+            <ellipse cx="24" cy="-6" rx="8" ry="5" fill="#7CB56B" transform="rotate(30 24 -6)" />
+          </g>
+          {/* open door on the left with warm light */}
+          <rect x="34" y="70" width="88" height="156" rx="10" fill="#8D6E63" stroke="#5D4037" strokeWidth="5" />
+          <rect x="46" y="82" width="64" height="132" rx="6" fill="#A98274" />
           <circle cx="100" cy="150" r="5" fill="#FFD54F" stroke="#C9A227" strokeWidth="2" />
-          <path d="M 122 216 L 122 344 L 156 332 L 156 216 Z" fill="#6D4C41" stroke="#5D4037" strokeWidth="4" />
+          <rect x="118" y="66" width="10" height="160" rx="4" fill="#6D4C41" stroke="#5D4037" strokeWidth="3" />
+          <path d="M 128 226 L 156 344 L 214 344 L 156 226 Z" fill="#FFF3D6" opacity="0.5" />
           {/* fresh footprints */}
           {TRAIL.map((p, i) => (
             <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${i % 2 ? -14 : 12})`} opacity={done ? 1 : 0.92}>
@@ -353,7 +421,7 @@ export default function Level402({ lang, solved, onSolved, onMistake, onProgress
             role="status"
           >
             <span className="text-sm font-black" dir={fa ? "rtl" : "ltr"}>
-              {fa ? "رد پاها او را لو داد! 👣✨" : "The footprints gave him away! 👣✨"}
+              {fa ? "رد پاها او را لو داد!" : "The footprints gave him away!"}
             </span>
           </div>
           {["#FFD54F", "#7CB56B", "#F48FB1", "#E8A26B"].map((c, i) => (

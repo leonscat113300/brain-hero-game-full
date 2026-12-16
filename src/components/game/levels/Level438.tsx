@@ -166,9 +166,9 @@ export default function Level438({ lang, solved, onSolved, onMistake, onProgress
             {/* faint rug */}
             <ellipse cx="300" cy="416" rx="130" ry="24" />
           </g>
-          {/* warm light beam when flash is on */}
-          <polygon points="640,320 330,120 380,230" fill="#FFE78D" style={{ opacity: flashOn ? 0.22 : 0, transition: "opacity .4s", animation: flashOn ? "l438-beam 1.6s ease-in-out infinite" : undefined }} />
-          <polygon points="640,320 420,140 470,230" fill="#FFF6C9" style={{ opacity: flashOn ? 0.14 : 0, transition: "opacity .4s" }} />
+          {/* warm light beam when flash is on (origin follows the lens) */}
+          <polygon points="618,352 320,120 375,225" fill="#FFE78D" style={{ opacity: flashOn ? 0.22 : 0, transition: "opacity .4s", animation: flashOn ? "l438-beam 1.6s ease-in-out infinite" : undefined }} />
+          <polygon points="618,352 410,140 465,230" fill="#FFF6C9" style={{ opacity: flashOn ? 0.14 : 0, transition: "opacity .4s" }} />
         </svg>
       </div>
 
@@ -186,8 +186,9 @@ export default function Level438({ lang, solved, onSolved, onMistake, onProgress
         </div>
       </div>
 
-      {/* the camera (bottom right) */}
-      <div className="absolute" style={{ left: `${pctX(715)}%`, top: `${pctY(345)}%`, width: "27%", minWidth: 190, aspectRatio: "220 / 160", transform: "translate(-50%, -50%)", zIndex: 14 }}>
+      {/* the camera (moved LEFT of center-right so the whole image stays visible,
+          never cut off on the right even on narrow screens) */}
+      <div className="absolute" style={{ left: `${pctX(630)}%`, top: `${pctY(345)}%`, width: "27%", minWidth: 190, aspectRatio: "220 / 160", transform: "translate(-50%, -50%)", zIndex: 14 }}>
         <svg viewBox="0 0 220 160" className="absolute inset-0 h-full w-full" aria-hidden>
           {/* flash housing hump */}
           <rect x="66" y="10" width="92" height="30" rx="10" fill="#EC7FA4" stroke="#AD4B72" strokeWidth="3" />
@@ -283,7 +284,7 @@ export default function Level438({ lang, solved, onSolved, onMistake, onProgress
         <>
           <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: "#4E342E", border: "3px solid #C9A227", borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
             <span className="text-sm font-black" dir={fa ? "rtl" : "ltr"}>
-              {fa ? "عکس واضح شد! 📸✨" : "The photo is clear! 📸✨"}
+              {fa ? "عکس واضح شد!" : "The photo is clear!"}
             </span>
           </div>
           {CONFETTI_COLORS.map((c, i) => (

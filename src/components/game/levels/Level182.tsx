@@ -148,10 +148,16 @@ export default function Level182({ lang, solved, onSolved, onMistake, onProgress
         </svg>
         {/* drop zone over the pit */}
         <div ref={pitZoneRef} className="absolute" style={{ left: "-18%", top: "-24%", width: "136%", height: "150%" }} aria-hidden />
-        {/* the bridge once placed */}
+        {/* the bridge once placed — bottom edge rests exactly on the pit rims
+            (ground line ≈14% from bottom) so the contact reads naturally,
+            with soft contact shadows under both ends */}
         {bridged && (
-          <div className="absolute z-30" style={{ left: "-16%", top: "-30%", width: "132%", animation: "pop-in .4s ease both" }} aria-hidden>
-            <PlankSvg className="w-full" />
+          <div className="absolute z-30" style={{ left: "-16%", top: "50%", width: "132%", animation: "pop-in .4s ease both" }} aria-hidden>
+            <div className="relative">
+              <div className="absolute -bottom-[14%] left-[2%] h-[10%] w-[22%] rounded-full bg-[#3B2E5A]/30 blur-[2px]" />
+              <div className="absolute -bottom-[14%] right-[2%] h-[10%] w-[22%] rounded-full bg-[#3B2E5A]/30 blur-[2px]" />
+              <PlankSvg className="w-full" />
+            </div>
           </div>
         )}
       </div>

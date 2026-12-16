@@ -1,14 +1,30 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
-import { Settings, Store, Grid3X3, Gift, Trophy, UserRound, Languages, Play } from "lucide-react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Settings, Store, Grid3X3, Gift, Trophy, UserRound, Languages, Play, Power } from "lucide-react";
 import { useGameStore, TOTAL_LEVELS, LANG_LOCK } from "@/lib/game/store";
 import { tr } from "@/lib/game/i18n";
 import { num } from "@/lib/game/utils";
-import { sfx } from "@/lib/game/audio";
+import { sfx, stopMusic } from "@/lib/game/audio";
 import { Brain } from "../Brain";
 import { IconBtn, CoinChip } from "../ui";
+
+/** Exit for real: the Android APK closes its activity through the native
+    bridge; the web build falls back to window.close(). */
+function requestAppExit() {
+  stopMusic();
+  const w = window as unknown as { __exitApp?: () => void };
+  if (typeof w.__exitApp === "function") {
+    w.__exitApp();
+    return;
+  }
+  try {
+    window.close();
+  } catch {
+    /* browser refused — nothing else a web page can do */
+  }
+}
 
 export default function MainMenu() {
   const lang = useGameStore((s) => s.lang);
@@ -21,6 +37,7 @@ export default function MainMenu() {
   const setLang = useGameStore((s) => s.setLang);
   const dailyDone = useGameStore((s) => s.daily.lastDailyDone);
   const dailyClaimedToday = useGameStore((s) => s.daily.lastClaim);
+  const [showExit, setShowExit] = useState(false);
 
   /* continue: first uncompleted unlocked level */
   const continueId = (() => {
@@ -45,6 +62,17 @@ export default function MainMenu() {
           </IconBtn>
         </div>
         <div className="flex items-center gap-2">
+          <IconBtn
+            label={tr(lang, "exitApp")}
+            bg="#FF6B81"
+            size={44}
+            onClick={() => {
+              sfx.click();
+              setShowExit(true);
+            }}
+          >
+            <Power size={22} strokeWidth={2.5} />
+          </IconBtn>
           {/* fa-only / en-only APK builds bake one language: no toggle button */}
           {LANG_LOCK === null && (
             <IconBtn
@@ -112,6 +140,51 @@ export default function MainMenu() {
           </IconBtn>
         </div>
       </div>
+
+      {/* exit confirmation dialog */}
+      <AnimatePresence>
+        {showExit && (
+          <motion.div
+            className="absolute inset-0 z-[90] grid place-items-center bg-[#33205E]/70 px-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowExit(false)}
+          >
+            <motion.div
+              className="card-chunky w-full max-w-[320px] bg-white p-5 text-center"
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.85, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              role="alertdialog"
+              aria-label={tr(lang, "exitConfirm")}
+            >
+              <span className="mx-auto mb-3 grid place-items-center w-14 h-14 rounded-full bg-[#FF6B81] border-[4px] border-[#3B2E5A]">
+                <Power size={26} strokeWidth={3} className="text-white" />
+              </span>
+              <p className="font-extrabold text-[#3B2E5A] leading-7">{tr(lang, "exitConfirm")}</p>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <button
+                  onClick={() => {
+                    sfx.click();
+                    setShowExit(false);
+                  }}
+                  className="btn-chunky py-2.5 bg-[#4CAF50] text-white border-[3px] border-[#3B2E5A]"
+                >
+                  {tr(lang, "exitNo")}
+                </button>
+                <button
+                  onClick={requestAppExit}
+                  className="btn-chunky py-2.5 bg-[#FF6B81] text-white border-[3px] border-[#3B2E5A]"
+                >
+                  {tr(lang, "exitYes")}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* bottom: profile + progress */}
       <div className="px-4 pb-4 mt-auto shrink-0">

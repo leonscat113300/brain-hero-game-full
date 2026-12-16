@@ -9,22 +9,24 @@ import { Scene, sfx } from "./shared";
 /* «کدام پنجره شکسته شده است؟» — «پنجره‌ای را انتخاب کن که تکه‌های      */
 /* شیشه آن داخل اتاق افتاده‌اند.»                                      */
 /* Mechanic: Shards Inside Observation Tap (easy). A room with three   */
-/* windows on the back wall — (150,160) (450,160) (750,160), each      */
-/* ~156×176 with wooden frame + 4 panes:                               */
-/*   window 1 INTACT (orange curtains, valance),                       */
+/* windows on the back wall — (150,160) (450,160) (750,160):           */
+/*   window 1 INTACT (orange curtains, valance, sill plant),           */
 /*   window 2 CRACKED (spiderweb cracks at (470,150)) with bright      */
 /*        glass shards lying on the floor INSIDE the room at y≈410     */
-/*        under it — (405,415) (440,407) (470,417) (498,411),          */
+/*        under it,                                                    */
 /*   window 3 cracked too, but its shards are OUTSIDE: dim, drawn      */
-/*        above/behind the sill line (712,240) (738,236) (762,242),    */
-/*        half-hidden by the sill.                                     */
-/* A cute detective dog with a magnifier stands at (290,395) (decor).  */
+/*        above/behind the sill line, half-hidden by the sill.         */
+/* A cute detective dog with a deerstalker hat and a magnifier stands  */
+/* at (290,395) (decor).                                               */
 /* INTERACTION: tap window 2 → shards sparkle + gold ring,             */
 /* sparkle→chime→fanfare → onSolved ~2s (onProgress 1). Tap window 1   */
 /* → rate-limited mistake «این پنجره سالم است!». Tap window 3 →        */
 /* «شیشه‌هایش سمت بیرون ریخته؛ دزد از داخل بوده!». Wrong taps shake    */
 /* the window overlay. hintPulse → keyed gold glow on the floor shards */
 /* under window 2.                                                     */
+/* FULL VISUAL REBUILD: cozy room — dotted wallpaper, plank floor with */
+/* round rug, deep window frames, curtains, sill plant, and a          */
+/* fuller-bodied detective dog.                                        */
 /* KEY SVG COORDS: windows (150,160) (450,160) (750,160), inside       */
 /* shards (450,412), outside shards (735,241), dog (290,395).          */
 /* DIFFERS from L402 (footprints) and L403 (statements): pure spatial  */
@@ -110,29 +112,49 @@ export default function Level406({ lang, solved, onSolved, onMistake, onProgress
       {/* room scenery */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "16%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
+          {/* room shell */}
           <rect x="25" y="25" width="850" height="410" rx="28" fill="#FBF3E7" stroke="#5D4037" strokeWidth="5" />
-          <rect x="25" y="292" width="850" height="14" fill="#E8D5B5" />
-          <rect x="25" y="306" width="850" height="129" rx="24" fill="#D9B08C" />
-          {[120, 240, 360, 480, 600, 720, 840].map((x) => (
-            <line key={x} x1={x} y1="312" x2={x} y2="430" stroke="#C9A26B" strokeWidth="3" />
+          {/* dotted wallpaper upper wall */}
+          <rect x="25" y="25" width="850" height="267" rx="24" fill="#F7ECD9" />
+          {[
+            [80, 60], [180, 50], [280, 66], [380, 46], [580, 56], [680, 44], [780, 62], [860, 50],
+            [120, 250], [330, 262], [640, 258], [850, 250],
+          ].map(([dx, dy], i) => (
+            <circle key={`wp${i}`} cx={dx} cy={dy} r="3.2" fill="#E3CBA4" opacity="0.75" />
           ))}
-          {/* window frames + panes */}
+          {/* chair rail + plank floor */}
+          <rect x="25" y="288" width="850" height="14" fill="#E8D5B5" />
+          <rect x="25" y="302" width="850" height="10" fill="#D9C6A6" />
+          <rect x="25" y="312" width="850" height="123" rx="20" fill="#D9B08C" />
+          {[120, 240, 360, 480, 600, 720, 840].map((x) => (
+            <line key={x} x1={x} y1="318" x2={x} y2="430" stroke="#C9A26B" strokeWidth="3" />
+          ))}
+          <line x1="25" y1="372" x2="875" y2="372" stroke="#C9A26B" strokeWidth="3" opacity="0.7" />
+          {/* round rug */}
+          <ellipse cx="450" cy="398" rx="150" ry="26" fill="#E8C9A0" opacity="0.65" />
+          <ellipse cx="450" cy="398" rx="110" ry="18" fill="none" stroke="#C9A26B" strokeWidth="3" opacity="0.5" />
+
+          {/* window frames + panes (deep wooden frames) */}
           {WINDOWS.map((w, i) => (
             <g key={`wd${i}`}>
-              <rect x={w.x - 78} y="72" width="156" height="176" rx="10" fill="#8D6E63" stroke="#5D4037" strokeWidth="5" />
+              <rect x={w.x - 82} y="68" width="164" height="184" rx="12" fill="#7A5C48" stroke="#5D4037" strokeWidth="5" />
+              <rect x={w.x - 72} y="78" width="144" height="164" rx="8" fill="#9C7B60" />
               <rect x={w.x - 64} y="86" width="128" height="148" rx="6" fill="#CFE6F5" />
               <ellipse cx={w.x - 34} cy="112" rx="16" ry="7" fill="#FFFFFF" opacity="0.7" />
               <ellipse cx={w.x + 26} cy="128" rx="12" ry="6" fill="#FFFFFF" opacity="0.6" />
-              <line x1={w.x} y1="86" x2={w.x} y2="234" stroke="#8D6E63" strokeWidth="6" />
-              <line x1={w.x - 64} y1="160" x2={w.x + 64} y2="160" stroke="#8D6E63" strokeWidth="6" />
+              <line x1={w.x} y1="86" x2={w.x} y2="234" stroke="#9C7B60" strokeWidth="6" />
+              <line x1={w.x - 64} y1="160" x2={w.x + 64} y2="160" stroke="#9C7B60" strokeWidth="6" />
             </g>
           ))}
-          {/* window 1: intact, with curtains */}
+          {/* window 1: intact, with valance + tied curtains + sill plant */}
           <g>
-            <rect x="72" y="64" width="156" height="18" rx="6" fill="#E8A26B" stroke="#B05A3C" strokeWidth="3" />
-            <path d="M 76 82 Q 88 150 82 244 L 100 244 Q 96 160 102 82 Z" fill="#E8A26B" stroke="#B05A3C" strokeWidth="3" />
-            <path d="M 224 82 Q 212 150 218 244 L 200 244 Q 204 160 198 82 Z" fill="#E8A26B" stroke="#B05A3C" strokeWidth="3" />
+            <rect x="68" y="60" width="164" height="18" rx="8" fill="#E8A26B" stroke="#B05A3C" strokeWidth="3" />
+            <circle cx="86" cy="80" r="5" fill="#B05A3C" />
+            <circle cx="214" cy="80" r="5" fill="#B05A3C" />
+            <path d="M 74 82 Q 88 150 82 244 L 102 244 Q 96 160 104 82 Z" fill="#E8A26B" stroke="#B05A3C" strokeWidth="3" />
+            <path d="M 226 82 Q 212 150 218 244 L 198 244 Q 204 160 196 82 Z" fill="#E8A26B" stroke="#B05A3C" strokeWidth="3" />
             <path d="M 96 82 Q 106 130 100 190" stroke="#F3C08A" strokeWidth="3" fill="none" />
+            <path d="M 118 82 Q 116 150 120 216 L 128 216 Q 126 150 128 82 Z" fill="#F3C08A" opacity="0.75" />
           </g>
           {/* window 2: spiderweb cracks (shards inside, below) */}
           <g stroke="#E8F4FB" strokeWidth="2.5" fill="none" strokeLinecap="round">
@@ -141,6 +163,7 @@ export default function Level406({ lang, solved, onSolved, onMistake, onProgress
             <path d="M 470 150 L 442 178 L 420 198" />
             <path d="M 470 150 L 496 178 L 514 196" />
             <path d="M 470 150 L 470 108" />
+            <path d="M 470 150 L 506 152" />
           </g>
           <circle cx="470" cy="150" r="3.5" fill="#E8F4FB" />
           {/* window 3: cracks + dim shards OUTSIDE, half-hidden by the sill */}
@@ -158,8 +181,19 @@ export default function Level406({ lang, solved, onSolved, onMistake, onProgress
           </g>
           {/* sills (drawn after window-3 shards so they peek from behind) */}
           {WINDOWS.map((w, i) => (
-            <rect key={`sl${i}`} x={w.x - 86} y="248" width="172" height="14" rx="5" fill="#6D4C41" stroke="#5D4037" strokeWidth="2.5" />
+            <g key={`sl${i}`}>
+              <rect x={w.x - 90} y="248" width="180" height="16" rx="6" fill="#6D4C41" stroke="#5D4037" strokeWidth="2.5" />
+              <rect x={w.x - 82} y="264" width="164" height="7" rx="3" fill="#5D4037" opacity="0.5" />
+            </g>
           ))}
+          {/* little plant on the first sill */}
+          <g transform="translate(96 232)">
+            <path d="M -12 16 L 12 16 L 8 32 L -8 32 Z" fill="#C96F4A" stroke="#9E5436" strokeWidth="2.5" />
+            <path d="M 0 16 Q -10 2 -14 -6 M 0 16 Q 0 -2 2 -10 M 0 16 Q 10 4 14 -4" fill="none" stroke="#4E9B5F" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="-14" cy="-8" r="4" fill="#7CB56B" />
+            <circle cx="2" cy="-12" r="4" fill="#7CB56B" />
+            <circle cx="14" cy="-6" r="4" fill="#7CB56B" />
+          </g>
           {/* bright glass shards INSIDE the room, under window 2 */}
           <g>
             {INSIDE_SHARDS.map((s, k) => (
@@ -170,25 +204,36 @@ export default function Level406({ lang, solved, onSolved, onMistake, onProgress
             ))}
             <path d="M 406 412 L 411 406 M 444 410 L 448 404 M 466 416 L 472 408" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity="0.85" />
           </g>
-          {/* detective dog with magnifier (decor) */}
+          {/* detective dog with deerstalker + magnifier (decor) */}
           <g>
-            <ellipse cx="290" cy="424" rx="34" ry="6" fill="rgba(93,64,55,.14)" />
-            <path d="M 258 400 Q 244 388 250 378 Q 260 384 262 396 Z" fill="#B98E5A" stroke="#8D6E63" strokeWidth="3" />
-            <ellipse cx="285" cy="402" rx="32" ry="20" fill="#C89B6E" stroke="#8D6E63" strokeWidth="3.5" />
-            <circle cx="322" cy="376" r="18" fill="#C89B6E" stroke="#8D6E63" strokeWidth="3.5" />
-            <path d="M 306 362 Q 300 374 306 382 Q 314 374 312 362 Z" fill="#8D6E63" stroke="#5D4037" strokeWidth="2.5" />
-            <path d="M 306 358 Q 322 344 338 358 L 338 362 Q 322 354 306 362 Z" fill="#5D4037" />
-            <rect x="334" y="356" width="14" height="5" rx="2.5" fill="#5D4037" />
-            <circle cx="317" cy="378" r="2.2" fill="#4E342E" />
-            <circle cx="328" cy="378" r="2.2" fill="#4E342E" />
-            <circle cx="323" cy="385" r="2.6" fill="#4E342E" />
-            <path d="M 318 390 Q 323 393 328 390" stroke="#4E342E" strokeWidth="2" fill="none" strokeLinecap="round" />
-            <circle cx="310" cy="392" r="2.6" fill="#F8BBD0" opacity="0.8" />
-            <circle cx="336" cy="392" r="2.6" fill="#F8BBD0" opacity="0.8" />
+            <ellipse cx="290" cy="428" rx="38" ry="6" fill="rgba(93,64,55,.16)" />
+            {/* tail */}
+            <path d="M 252 398 Q 238 390 240 378 Q 252 382 258 394 Z" fill="#B98E5A" stroke="#8D6E63" strokeWidth="3" />
+            {/* body */}
+            <ellipse cx="285" cy="402" rx="33" ry="20" fill="#C89B6E" stroke="#8D6E63" strokeWidth="3.5" />
+            {/* legs + paws */}
+            <rect x="262" y="414" width="9" height="12" rx="4" fill="#B98E5A" stroke="#8D6E63" strokeWidth="2.5" />
+            <rect x="300" y="414" width="9" height="12" rx="4" fill="#B98E5A" stroke="#8D6E63" strokeWidth="2.5" />
+            <ellipse cx="266" cy="427" rx="7" ry="4" fill="#A9825B" />
+            <ellipse cx="304" cy="427" rx="7" ry="4" fill="#A9825B" />
+            {/* head + ears */}
+            <circle cx="322" cy="374" r="19" fill="#C89B6E" stroke="#8D6E63" strokeWidth="3.5" />
+            <path d="M 306 358 Q 298 372 306 382 Q 314 374 312 360 Z" fill="#8D6E63" stroke="#5D4037" strokeWidth="2.5" />
+            <path d="M 338 360 Q 346 374 338 382 Q 331 374 333 361 Z" fill="#8D6E63" stroke="#5D4037" strokeWidth="2.5" />
+            {/* deerstalker hat */}
+            <path d="M 304 356 Q 322 340 340 356 L 340 362 Q 322 352 304 362 Z" fill="#5D4037" />
+            <ellipse cx="322" cy="352" rx="20" ry="7" fill="#6D4C41" stroke="#4E342E" strokeWidth="2.5" />
+            <circle cx="322" cy="346" r="3" fill="#E57373" />
+            {/* snout + face */}
+            <ellipse cx="330" cy="382" rx="9" ry="6.5" fill="#E8C9A0" stroke="#8D6E63" strokeWidth="2" />
+            <circle cx="336" cy="380" r="2.6" fill="#4E342E" />
+            <circle cx="314" cy="374" r="2.4" fill="#4E342E" />
+            <circle cx="327" cy="374" r="2.4" fill="#4E342E" />
+            <path d="M 318 386 Q 323 390 328 386" stroke="#4E342E" strokeWidth="2" fill="none" strokeLinecap="round" />
+            <circle cx="308" cy="382" r="2.6" fill="#F8BBD0" opacity="0.8" />
+            {/* magnifier in the paw */}
             <circle cx="348" cy="402" r="10" fill="rgba(207,230,245,.55)" stroke="#607D8B" strokeWidth="3" />
             <line x1="354" y1="410" x2="362" y2="420" stroke="#5D4037" strokeWidth="4" strokeLinecap="round" />
-            <rect x="272" y="418" width="10" height="10" rx="3" fill="#8D6E63" />
-            <rect x="294" y="418" width="10" height="10" rx="3" fill="#8D6E63" />
           </g>
         </svg>
       </div>
@@ -275,7 +320,7 @@ export default function Level406({ lang, solved, onSolved, onMistake, onProgress
             role="status"
           >
             <span className="text-sm font-black" dir={fa ? "rtl" : "ltr"}>
-              {fa ? "پنجرهٔ شکسته پیدا شد! 🪟✨" : "Found the broken window! 🪟✨"}
+              {fa ? "پنجرهٔ شکسته پیدا شد!" : "Found the broken window!"}
             </span>
           </div>
           {CONFETTI_COLORS.map((c, i) => (

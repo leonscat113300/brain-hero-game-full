@@ -6,14 +6,13 @@ import { Scene, sfx, useDragMove, overElement } from "./shared";
 
 /* ------------------------------------------------------------------ */
 /* Level 511 — Switches & Lamps («کلیدها و لامپ‌ها»). World 53 «تالار  */
-/* منطق» (wine #6D1A36, soft #F4E6EB). Two rooms split by a wall at    */
-/* x 450 with a door (450,268): LEFT room (#EFE7DA) «اتاق کلیدها» has  */
-/* three wall switches (130/240/350, y 250) w 10% viewBox 110x160     */
-/* (lever up = on / down = off, labels کلید ۱/۲/۳); RIGHT room        */
-/* (#E9DFD6) «اتاق لامپ‌ها» has three ceiling lamps (560/670/780,      */
-/* y 205) w 13% each with a thermometer chip, plus a tray of draggable */
-/* switch-tag chips (533/670/807, tray y ~397) and the travel pill     */
-/* (450,420).                                                          */
+/* منطق». Two rooms split by a wall at x 450 with a door (450,268):    */
+/* LEFT room (warm cream) «اتاق کلیدها» has three wall switches        */
+/* (130/240/350, y 250) w 10% (lever up = on / down = off, labels      */
+/* کلید ۱/۲/۳); RIGHT room (soft dusk lavender) «اتاق لامپ‌ها» has     */
+/* three pendant lamps (560/670/780, y 205) w 13% each with a          */
+/* thermometer chip, plus a tray of draggable switch-tag chips         */
+/* (533/670/807, tray y ~397) and the travel pill (450,420).           */
 /* DIFFERS from L442 (tap-peek pick): here the player toggles switches,*/
 /* travels through the door, and MAPS lamps to switches with drag      */
 /* chips instead of peeking at lamps one by one.                       */
@@ -46,6 +45,7 @@ import { Scene, sfx, useDragMove, overElement } from "./shared";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#FFD154", "#F48FB1", "#CE93D8", "#7CB56B", "#90CAF9"];
+const INK = "#3B2E5A";
 
 const SWITCH_X = [130, 240, 350];
 const LAMP_X = [560, 670, 780];
@@ -53,15 +53,21 @@ const CHIP_X = [533, 670, 807];
 const WARM_MS = 2500;
 
 function LampArt({ state, ring }: { state: "on" | "warm" | "cold"; ring: boolean }) {
-  const bulbFill = state === "on" ? "#FFE08A" : state === "warm" ? "#F2B27D" : "#AEB9C6";
+  const bulbFill = state === "on" ? "#FFE08A" : state === "warm" ? "#F2B27D" : "#B9C2D6";
   return (
     <svg viewBox="0 0 130 150" className="block h-full w-full" aria-hidden>
       {ring && <circle cx="65" cy="88" r="50" fill="none" stroke="#7CB56B" strokeWidth="6" />}
-      <rect x="56" y="4" width="18" height="10" rx="5" fill="#8A6E4F" stroke="#6E523A" strokeWidth="3" />
-      <line x1="65" y1="14" x2="65" y2="44" stroke="#5C4636" strokeWidth="5" />
+      {/* ceiling rose + cord */}
+      <rect x="52" y="4" width="26" height="12" rx="6" fill="#C9A96E" stroke={INK} strokeWidth="3.5" />
+      <line x1="65" y1="16" x2="65" y2="42" stroke={INK} strokeWidth="5" strokeLinecap="round" />
       {state === "on" && <circle cx="65" cy="92" r="36" fill="#FFE08A" opacity="0.3" />}
-      <path d="M 33 76 L 45 42 Q 65 33 85 42 L 97 76 Z" fill="#6D1A36" stroke="#4A1526" strokeWidth="4" strokeLinejoin="round" />
-      <circle cx="65" cy="92" r="26" fill={bulbFill} stroke="#4A3A2C" strokeWidth="4" />
+      {/* cute dome shade */}
+      <path d="M 30 76 Q 34 40 65 36 Q 96 40 100 76 Q 82 68 65 68 Q 48 68 30 76 Z" fill="#6D1A36" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M 44 52 Q 52 44 64 44" stroke="#93395B" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      {/* bulb */}
+      <circle cx="65" cy="92" r="26" fill={bulbFill} stroke={INK} strokeWidth="4" />
+      <path d="M 55 84 Q 65 76 75 84" stroke="rgba(255,255,255,.75)" strokeWidth="4" fill="none" strokeLinecap="round" />
+      <rect x="55" y="112" width="20" height="9" rx="4" fill="#C9A96E" stroke={INK} strokeWidth="3" />
       {state === "on" && (
         <>
           <g stroke="#FFD154" strokeWidth="4" strokeLinecap="round">
@@ -71,7 +77,7 @@ function LampArt({ state, ring }: { state: "on" | "warm" | "cold"; ring: boolean
             <line x1="88" y1="112" x2="96" y2="120" />
             <line x1="65" y1="124" x2="65" y2="134" />
           </g>
-          <path d="M 55 84 Q 65 77 75 84" stroke="#FFF6D0" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <circle cx="59" cy="98" r="2" fill="#FFF6D0" />
         </>
       )}
       {state === "warm" && (
@@ -311,45 +317,58 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
   const hlTravel = !frozen ? (hintPulse === 2 ? `l511-hint 1.1s ease-in-out ${hintPulse}` : hintPulse >= 3 ? "l511-hintstrong 1.1s ease-in-out infinite" : undefined) : undefined;
 
   return (
-    <Scene bg="#EFE7DA">
+    <Scene bg="#F2E8D9">
       <style>{`
-        @keyframes l511-hint { 0%,100% { filter: drop-shadow(0 0 3px rgba(109,26,54,.4)); } 50% { filter: drop-shadow(0 0 12px #FFD154); } }
-        @keyframes l511-hintstrong { 0%,100% { filter: drop-shadow(0 0 5px rgba(109,26,54,.6)); } 50% { filter: drop-shadow(0 0 20px #FFD154); } }
+        @keyframes l511-hint { 0%,100% { filter: drop-shadow(0 0 3px rgba(59,46,90,.4)); } 50% { filter: drop-shadow(0 0 12px #FFD154); } }
+        @keyframes l511-hintstrong { 0%,100% { filter: drop-shadow(0 0 5px rgba(59,46,90,.6)); } 50% { filter: drop-shadow(0 0 20px #FFD154); } }
         @keyframes l511-door { from { transform: rotateY(0deg); } to { transform: rotateY(-72deg); } }
         @keyframes l511-shake { 0%,100% { transform: translate(-50%, -50%) translateX(0); } 25% { transform: translate(-50%, -50%) translateX(-7px); } 75% { transform: translate(-50%, -50%) translateX(7px); } }
         @keyframes l511-heat { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
       `}</style>
 
-      {/* scenery: two rooms, wall with door gap, floors, tray, rug */}
+      {/* scenery: two rooms, dividing wall with arched doorway, floors, tray */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="6" y="6" width="888" height="448" rx="30" fill="#EFE7DA" stroke="#8A6E4F" strokeWidth="7" />
-          <rect x="450" y="10" width="440" height="440" rx="26" fill="#E9DFD6" />
-          {/* floors */}
-          <rect x="24" y="386" width="404" height="8" rx="4" fill="#D8C7A8" />
-          <rect x="472" y="386" width="404" height="8" rx="4" fill="#CFC0AC" />
-          {/* wall segments around the door gap */}
-          <rect x="444" y="10" width="12" height="196" rx="6" fill="#B99C6F" stroke="#8A6E4F" strokeWidth="3" />
-          <rect x="444" y="330" width="12" height="112" rx="6" fill="#B99C6F" stroke="#8A6E4F" strokeWidth="3" />
+          <rect x="6" y="6" width="888" height="448" rx="30" fill="#F2E8D9" stroke={INK} strokeWidth="7" />
+          {/* right room (lamp room, soft dusk) */}
+          <rect x="450" y="10" width="440" height="440" rx="26" fill="#E6DDF1" />
+          {/* crown skirting on both floors */}
+          <rect x="24" y="384" width="404" height="9" rx="4.5" fill="#D9C6A4" stroke={INK} strokeWidth="2.5" />
+          <rect x="472" y="384" width="404" height="9" rx="4.5" fill="#BFB0D6" stroke={INK} strokeWidth="2.5" />
+          {/* floor boards */}
+          {[90, 190, 290, 380].map((px) => (
+            <line key={`fl${px}`} x1={px} y1="393" x2={px - 18} y2="448" stroke="#CDBA96" strokeWidth="3.5" />
+          ))}
+          {[520, 620, 720, 820].map((px) => (
+            <line key={`fr${px}`} x1={px} y1="393" x2={px - 18} y2="448" stroke="#B7A6CF" strokeWidth="3.5" />
+          ))}
+          {/* wall segments around the doorway */}
+          <rect x="442" y="10" width="14" height="200" rx="7" fill="#C9A96E" stroke={INK} strokeWidth="3.5" />
+          <rect x="442" y="326" width="14" height="116" rx="7" fill="#C9A96E" stroke={INK} strokeWidth="3.5" />
+          <path d="M 449 214 Q 449 200 463 200 L 463 214 Z" fill="#C9A96E" />
           {/* chip tray in the lamp room */}
-          <rect x="460" y="372" width="420" height="50" rx="14" fill="#C9B48E" stroke="#B49B72" strokeWidth="3" />
-          {/* decorations: picture (left), rug (right) */}
-          <rect x="84" y="118" width="64" height="48" rx="9" fill="#FFFDF6" stroke="#8A6E4F" strokeWidth="4" />
-          <circle cx="116" cy="142" r="12" fill="#7CB56B" />
-          <ellipse cx="668" cy="342" rx="86" ry="14" fill="none" stroke="#D9B8B0" strokeWidth="5" strokeDasharray="10 8" />
-          <circle cx="846" cy="300" r="16" fill="#7CB56B" />
-          <rect x="838" y="312" width="16" height="14" rx="4" fill="#C96F4A" />
+          <rect x="460" y="370" width="420" height="52" rx="16" fill="#C9B48E" stroke={INK} strokeWidth="4" />
+          <rect x="474" y="380" width="392" height="32" rx="10" fill="#EFE0C2" />
+          {/* left room decor: framed tulip picture */}
+          <rect x="60" y="106" width="70" height="56" rx="10" fill="#FFFDF6" stroke={INK} strokeWidth="4" />
+          <rect x="68" y="114" width="54" height="40" rx="6" fill="#DFF0F7" />
+          <path d="M 95 146 v -12 M 95 134 q -10 -6 -8 -18 q 8 4 8 18 q 10 -6 8 -18 q -8 4 -8 18" fill="#F48FB1" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+          {/* right room decor: potted plant */}
+          <path d="M 838 352 q 2 -26 12 -40 M 846 352 q 10 -22 24 -28 M 830 352 q -8 -20 -20 -24" stroke="#4E7D64" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M 822 352 h 44 l -6 26 h -32 Z" fill="#C96F4A" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
+          {/* rug in the lamp room */}
+          <ellipse cx="665" cy="350" rx="88" ry="14" fill="none" stroke="#C7A9E0" strokeWidth="5" strokeDasharray="12 9" />
         </svg>
       </div>
 
       {/* room labels */}
       <div className="absolute" style={{ left: `${pctX(150)}%`, top: `${pctY(74)}%`, transform: "translate(-50%, -50%)", zIndex: 21 }} aria-hidden>
-        <span className="block rounded-full px-3 py-1 text-[11px] font-black" style={{ background: "#FFFDF6", border: "3px solid #6D1A36", color: "#6D1A36", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
+        <span className="block rounded-full px-3 py-1 text-[11px] font-black" style={{ background: "#FFFDF6", border: `3px solid ${INK}`, color: INK, whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
           {fa ? "اتاق کلیدها" : "Switch room"}
         </span>
       </div>
       <div className="absolute" style={{ left: `${pctX(650)}%`, top: `${pctY(74)}%`, transform: "translate(-50%, -50%)", zIndex: 21 }} aria-hidden>
-        <span className="block rounded-full px-3 py-1 text-[11px] font-black" style={{ background: "#FFFDF6", border: "3px solid #6D1A36", color: "#6D1A36", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
+        <span className="block rounded-full px-3 py-1 text-[11px] font-black" style={{ background: "#FFFDF6", border: `3px solid ${INK}`, color: INK, whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
           {fa ? "اتاق لامپ‌ها" : "Lamp room"}
         </span>
       </div>
@@ -376,7 +395,7 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
           }}
         >
           <svg viewBox="0 0 110 160" className="block h-full w-full" aria-hidden>
-            <rect x="8" y="8" width="94" height="144" rx="16" fill="#FFFDF6" stroke="#8A6E4F" strokeWidth="5" />
+            <rect x="8" y="8" width="94" height="144" rx="18" fill="#FFFDF6" stroke={INK} strokeWidth="5" />
             <rect x="47" y="30" width="16" height="100" rx="8" fill="#DCD2C4" stroke="#B9A98F" strokeWidth="3" />
             <circle cx="22" cy="22" r="4" fill="#C4B8A6" />
             <circle cx="88" cy="22" r="4" fill="#C4B8A6" />
@@ -393,14 +412,14 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
               aspectRatio: "1 / 1",
               transform: "translateX(-50%)",
               borderRadius: "50%",
-              background: switchOn[i] ? "#7CB56B" : "#C96F4A",
-              border: "4px solid #5C4636",
+              background: switchOn[i] ? "#7CB56B" : "#E57373",
+              border: `4px solid ${INK}`,
               boxShadow: switchOn[i] ? "0 0 12px rgba(124,181,107,.7)" : "none",
               transition: "top .22s ease, background .22s ease, box-shadow .22s ease",
             }}
             aria-hidden
           />
-          <span className="absolute inset-x-0 text-center text-[11px] font-black text-[#6D1A36]" style={{ bottom: -26 }} dir={fa ? "rtl" : "ltr"}>
+          <span className="absolute inset-x-0 text-center text-[11px] font-black text-[#3B2E5A]" style={{ bottom: -26 }} dir={fa ? "rtl" : "ltr"}>
             {fa ? `کلید ${num(i + 1)}` : `Switch ${i + 1}`}
           </span>
           {switchOn[i] && (
@@ -411,7 +430,7 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
         </div>
       ))}
 
-      {/* the three ceiling lamps (right room) */}
+      {/* the three pendant lamps (right room) */}
       {LAMP_X.map((lx, i) => {
         const st = lampState(i);
         return (
@@ -437,7 +456,7 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
             <LampArt state={st} ring={frozen} />
             {/* assigned switch tag */}
             {assign[i] !== null && (
-              <span className="absolute rounded-full px-2 py-0.5 text-[10px] font-black" style={{ top: -22, left: "50%", transform: "translateX(-50%)", background: "#6D1A36", color: "#F4E6EB", border: "2px solid #4A1526", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
+              <span className="absolute rounded-full px-2 py-0.5 text-[10px] font-black" style={{ top: -22, left: "50%", transform: "translateX(-50%)", background: INK, color: "#F4E6EB", border: "2px solid #241C3E", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
                 {fa ? `کلید ${num((assign[i] ?? 0) + 1)}` : `Switch ${(assign[i] ?? 0) + 1}`}
               </span>
             )}
@@ -488,13 +507,13 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
               animation: hlChip(i),
             }}
           >
-            <div className="flex h-full w-full items-center justify-center gap-1 rounded-2xl" style={{ background: "#FFFDF6", border: "3px solid #6D1A36", boxShadow: "0 3px 0 rgba(74,21,38,.3)" }}>
+            <div className="flex h-full w-full items-center justify-center gap-1 rounded-2xl" style={{ background: "#FFFDF6", border: `3px solid ${INK}`, boxShadow: "0 3px 0 rgba(36,28,62,.3)" }}>
               <svg viewBox="0 0 20 20" className="h-3 w-3 shrink-0" aria-hidden>
                 <circle cx="10" cy="12" r="6" fill="#FFD154" stroke="#B98A1F" strokeWidth="2" />
                 <line x1="7" y1="4" x2="7" y2="8" stroke="#B98A1F" strokeWidth="2.5" strokeLinecap="round" />
                 <line x1="13" y1="4" x2="13" y2="8" stroke="#B98A1F" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
-              <span className="whitespace-nowrap text-[10px] font-black text-[#6D1A36]" dir={fa ? "rtl" : "ltr"}>
+              <span className="whitespace-nowrap text-[10px] font-black text-[#3B2E5A]" dir={fa ? "rtl" : "ltr"}>
                 {fa ? `کلید ${num(i + 1)}` : `Key ${i + 1}`}
               </span>
             </div>
@@ -514,18 +533,18 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
           }}
         >
           <svg viewBox="0 0 64 112" className="block h-full w-full">
-            <rect x="2" y="2" width="60" height="108" rx="10" fill="#8A6E4F" stroke="#5C4636" strokeWidth="4" />
-            <rect x="10" y="10" width="44" height="92" rx="7" fill="#A9884F" stroke="#6E523A" strokeWidth="3" />
-            <rect x="16" y="18" width="32" height="34" rx="5" fill="none" stroke="#6E523A" strokeWidth="2.5" />
-            <rect x="16" y="58" width="32" height="38" rx="5" fill="none" stroke="#6E523A" strokeWidth="2.5" />
-            <circle cx="48" cy="58" r="4" fill="#5C4636" />
+            <rect x="2" y="2" width="60" height="108" rx="12" fill="#A9713B" stroke={INK} strokeWidth="4" />
+            <rect x="10" y="10" width="44" height="92" rx="8" fill="#C08E4C" stroke="#8A6A3C" strokeWidth="3" />
+            <rect x="16" y="18" width="32" height="34" rx="6" fill="none" stroke="#8A6A3C" strokeWidth="2.5" />
+            <rect x="16" y="58" width="32" height="38" rx="6" fill="none" stroke="#8A6A3C" strokeWidth="2.5" />
+            <circle cx="48" cy="58" r="4" fill={INK} />
           </svg>
         </div>
       </div>
 
       {/* dim overlay over the far room */}
       {room === "switch" && (
-        <div className="absolute flex flex-col items-center justify-center" style={{ left: "52%", right: "1.5%", top: "2%", bottom: "2%", background: "rgba(30,18,16,.55)", borderRadius: 24, zIndex: 25, pointerEvents: "none" }} aria-hidden>
+        <div className="absolute flex flex-col items-center justify-center" style={{ left: "52%", right: "1.5%", top: "2%", bottom: "2%", background: "rgba(43,32,70,.55)", borderRadius: 24, zIndex: 25, pointerEvents: "none" }} aria-hidden>
           <span className="text-3xl font-black text-[#F4E6EB]">…</span>
           <span className="mt-1 text-[11px] font-black text-[#F4E6EB]" dir={fa ? "rtl" : "ltr"}>
             {fa ? "اتاق لامپ‌ها" : "Lamp room"}
@@ -533,7 +552,7 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
         </div>
       )}
       {room === "lamp" && (
-        <div className="absolute flex flex-col items-center justify-center" style={{ left: "1.5%", right: "52%", top: "2%", bottom: "2%", background: "rgba(30,18,16,.55)", borderRadius: 24, zIndex: 25, pointerEvents: "none" }} aria-hidden>
+        <div className="absolute flex flex-col items-center justify-center" style={{ left: "1.5%", right: "52%", top: "2%", bottom: "2%", background: "rgba(43,32,70,.55)", borderRadius: 24, zIndex: 25, pointerEvents: "none" }} aria-hidden>
           <span className="text-3xl font-black text-[#F4E6EB]">…</span>
           <span className="mt-1 text-[11px] font-black text-[#F4E6EB]" dir={fa ? "rtl" : "ltr"}>
             {fa ? "اتاق کلیدها" : "Switch room"}
@@ -550,7 +569,7 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
         className="absolute border-0 bg-transparent p-0"
         style={{ left: `${pctX(450)}%`, top: `${pctY(420)}%`, transform: "translate(-50%, -50%)", zIndex: 30, cursor: frozen || traveling ? "default" : "pointer", animation: hlTravel }}
       >
-        <span className="block rounded-full px-4 py-1.5 text-xs font-black" style={{ background: "#FFD154", color: "#4A1526", border: "3px solid #6D1A36", boxShadow: "0 3px 0 rgba(74,21,38,.4)", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
+        <span className="block rounded-full px-4 py-1.5 text-xs font-black" style={{ background: "#FFD154", color: INK, border: `3px solid ${INK}`, boxShadow: "0 3px 0 rgba(36,28,62,.4)", whiteSpace: "nowrap" }} dir={fa ? "rtl" : "ltr"}>
           {room === "switch" ? (fa ? "برو به اتاق لامپ‌ها" : "Go to the lamp room") : fa ? "برگرد به اتاق کلیدها" : "Back to the switch room"}
         </span>
       </button>
@@ -567,14 +586,14 @@ export default function Level511({ lang, solved, onSolved, onMistake, onProgress
       {/* celebration */}
       {celebrate && (
         <>
-          <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: "#4A1526", border: "3px solid #6D1A36", borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
+          <div className="pointer-events-none absolute z-40 w-fit px-4 py-1.5" style={{ left: 0, right: 0, top: "2.5%", margin: "0 auto", width: "fit-content", background: "#FFD154", color: INK, border: `3px solid ${INK}`, borderRadius: 999, animation: "pop-in .4s ease both", whiteSpace: "nowrap" }} role="status">
             <span className="text-sm font-black" dir={fa ? "rtl" : "ltr"}>
               {fa ? "همهٔ سیم‌ها پیدا شدند!" : "Every wire is matched!"}
             </span>
           </div>
           {Array.from({ length: 12 }).map((_, i) => (
             <svg key={`cf${i}`} viewBox="0 0 16 16" className="pointer-events-none absolute z-40 w-[3.2%]" style={{ left: `${8 + i * 7}%`, top: "9%", animation: `confetti-fall 1.5s ${i * 0.12}s ease-in forwards` }} aria-hidden>
-              <path d="M 8 1 L 10 6 L 15 6.4 L 11.2 9.8 L 12.6 14.6 L 8 12 L 3.4 14.6 L 4.8 9.8 L 1 6.4 L 6 6 Z" fill={CONFETTI_COLORS[i % CONFETTI_COLORS.length]} stroke="#6D1A36" strokeWidth="1.2" />
+              <path d="M 8 1 L 10 6 L 15 6.4 L 11.2 9.8 L 12.6 14.6 L 8 12 L 3.4 14.6 L 4.8 9.8 L 1 6.4 L 6 6 Z" fill={CONFETTI_COLORS[i % CONFETTI_COLORS.length]} stroke={INK} strokeWidth="1.2" />
             </svg>
           ))}
         </>

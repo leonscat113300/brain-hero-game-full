@@ -1,43 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { LevelProps } from "@/lib/game/types";
 import { Scene, Pulse, sfx } from "./shared";
-import { Apple, Check, Key, Star } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /* Level 118 — The Hidden Key: a hidden-object search. A golden key    */
 /* hides between books on the bookshelf, a star peeks from behind the  */
 /* plant leaves, and an apple hides behind an orange in the fruit      */
 /* bowl. Find all three to win. Exploring furniture never punishes.    */
+/* The three white checklist chips (apple / key / star icons) shown in */
+/* earlier builds were removed by design request — the scene carries   */
+/* no guide shapes anymore.                                            */
 /* ------------------------------------------------------------------ */
 
 type TargetId = "key" | "star" | "apple";
 
 const ORDER: TargetId[] = ["key", "star", "apple"];
-
-const CHIP_DEFS: Array<{ id: TargetId; fa: string; en: string; Icon: typeof Key }> = [
-  { id: "key", fa: "کلید", en: "Key", Icon: Key },
-  { id: "star", fa: "ستاره", en: "Star", Icon: Star },
-  { id: "apple", fa: "سیب", en: "Apple", Icon: Apple },
-];
-
-function Chip({ ok, label, children, ...rest }: { ok: boolean; label?: string; children: ReactNode; "aria-label"?: string }) {
-  return (
-    <div
-      aria-label={rest["aria-label"]}
-      role="status"
-      className={`flex items-center gap-1 rounded-full border-2 border-[#3B2E5A] px-2.5 py-1 text-xs font-black ${
-        ok ? "bg-[#DFF3E1]" : "bg-white"
-      }`}
-    >
-      {ok ? <Check size={13} strokeWidth={3.5} className="text-[#4CAF50]" /> : children}
-      {/* keyword text removed by design request (star/apple/key): the icons
-          alone carry the checklist; aria-label below keeps a11y */}
-      {label ? <span className="text-[#3B2E5A]">{label}</span> : null}
-    </div>
-  );
-}
 
 function Sparkles() {
   return (
@@ -308,15 +287,6 @@ export default function Level118({ lang, solved, onSolved, onProgress, hintPulse
 
   return (
     <Scene bg="linear-gradient(180deg,#F3F0FA 0%,#EFE9F7 78%,#C98A4B 79%,#B97B3C 100%)">
-      {/* checklist chips */}
-      <div className="absolute start-2 top-2 z-30 flex gap-2">
-        {CHIP_DEFS.map(({ id, fa, en, Icon }) => (
-          <Chip key={id} ok={found[id]} label={undefined} aria-label={lang === "fa" ? fa : en}>
-            <Icon size={13} strokeWidth={2.8} className="text-[#3B2E5A]" />
-          </Chip>
-        ))}
-      </div>
-
       {/* bookshelf with the hidden golden key */}
       <div className="absolute left-[3%] top-[10%] z-10 h-[52%] w-[30%]">
         <BookshelfSvg />

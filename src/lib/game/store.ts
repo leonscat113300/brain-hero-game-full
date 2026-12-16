@@ -27,8 +27,6 @@ export interface Stats {
   flawlessStreak: number; // consecutive levels finished with 0 mistakes
   noHintStreak: number; // consecutive levels finished without hints
   fastSolves: number; // levels solved <= 45s with no hint & no mistake
-  clutchWins: number; // levels won with exactly one life left
-  comebacks: number; // levels won right after a defeat retry
 }
 
 export const DEFAULT_STATS: Stats = {
@@ -41,8 +39,6 @@ export const DEFAULT_STATS: Stats = {
   flawlessStreak: 0,
   noHintStreak: 0,
   fastSolves: 0,
-  clutchWins: 0,
-  comebacks: 0,
 };
 
 export type AchCategory = "progress" | "accuracy" | "speed" | "persistence" | "puzzle" | "flawless";
@@ -71,14 +67,14 @@ export const ACHIEVEMENTS: AchievementMeta[] = [
   { id: "star3", icon: "star", cat: "accuracy", name: { fa: "ستاره‌دار", en: "Star Struck" }, desc: { fa: "در یک مرحله ۳ ستاره بگیر", en: "Get 3 stars on any level" } },
   { id: "stars15", icon: "star", cat: "accuracy", name: { fa: "ستاره‌چین", en: "Star Picker" }, desc: { fa: "در مجموع ۱۵ ستاره جمع کن", en: "Collect 15 stars in total" } },
   { id: "stars45", icon: "moonstar", cat: "accuracy", name: { fa: "شکارچی ستاره", en: "Star Hunter" }, desc: { fa: "در مجموع ۴۵ ستاره جمع کن", en: "Collect 45 stars in total" } },
-  { id: "clutch", icon: "heart", cat: "accuracy", name: { fa: "آخرین جان", en: "Last Life" }, desc: { fa: "مرحله‌ای را با آخرین جان ببر", en: "Win a level with your last life" } },
+  { id: "sharp", icon: "heart", cat: "accuracy", name: { fa: "شروع پرقدرت", en: "Strong Start" }, desc: { fa: "مرحلهٔ ۱ را با ۳ ستاره تمام کن", en: "Finish level 1 with 3 stars" } },
   /* ---- speed ---- */
   { id: "speedy1", icon: "zap", cat: "speed", name: { fa: "برق‌آسا", en: "Speedy" }, desc: { fa: "یک مرحله را در کمتر از ۴۵ ثانیه و بدون راهنما حل کن", en: "Solve a level under 45s with no hints" } },
   { id: "speedy5", icon: "timer", cat: "speed", name: { fa: "تندمغز", en: "Fast Mind" }, desc: { fa: "۵ مرحله را در کمتر از ۴۵ ثانیه و بدون راهنما حل کن", en: "Solve 5 levels under 45s with no hints" } },
   /* ---- persistence ---- */
   { id: "daily3", icon: "gift", cat: "persistence", name: { fa: "مهمان وفادار", en: "Loyal Guest" }, desc: { fa: "۳ روز متوالی مأموریت روزانه را انجام بده", en: "Claim the daily mission 3 days in a row" } },
   { id: "daily7", icon: "flame", cat: "persistence", name: { fa: "هفت‌روزه", en: "Week Warrior" }, desc: { fa: "۷ روز متوالی مأموریت روزانه را انجام بده", en: "Claim the daily mission 7 days in a row" } },
-  { id: "comeback", icon: "undo", cat: "persistence", name: { fa: "سربه‌سر", en: "Comeback Kid" }, desc: { fa: "بعد از شکست، در تلاش دوباره پیروز شو", en: "Win right after a defeat retry" } },
+  { id: "steady", icon: "undo", cat: "persistence", name: { fa: "پایدار", en: "Steady Hand" }, desc: { fa: "۱۰ مرحله را بدون رد کردن حل کن", en: "Solve 10 levels without skipping" } },
   /* ---- puzzle solving ---- */
   { id: "nohint5", icon: "brainoff", cat: "puzzle", name: { fa: "ذهن روشن", en: "Clear Mind" }, desc: { fa: "۵ مرحله پشت سر هم بدون راهنما حل کن", en: "Solve 5 levels in a row with no hints" } },
   { id: "nohint10", icon: "brain", cat: "puzzle", name: { fa: "ذهن خلاق", en: "Creative Mind" }, desc: { fa: "۱۰ مرحله پشت سر هم بدون راهنما حل کن", en: "Solve 10 levels in a row with no hints" } },
@@ -94,8 +90,6 @@ export interface CompleteMeta {
   mistakes?: number;
   hintsUsed?: number;
   durationMs?: number;
-  livesLeft?: number;
-  afterDefeat?: boolean;
 }
 
 interface GameState {
@@ -190,14 +184,14 @@ function unlockCheck(get: () => GameState, set: (p: Partial<GameState>) => void)
   if (Object.values(s.progress).some((v) => v >= 3)) give("star3");
   if (totalStars >= 15) give("stars15");
   if (totalStars >= 45) give("stars45");
-  if (s.stats.clutchWins >= 1) give("clutch");
+  if ((s.progress[1] ?? 0) >= 3) give("sharp");
   /* speed */
   if (s.stats.fastSolves >= 1) give("speedy1");
   if (s.stats.fastSolves >= 5) give("speedy5");
   /* persistence */
   if (s.daily.streak >= 3) give("daily3");
   if (s.daily.streak >= 7) give("daily7");
-  if (s.stats.comebacks >= 1) give("comeback");
+  if (solvedCount >= 10 && s.stats.skips === 0) give("steady");
   /* puzzle solving */
   if (s.stats.noHintStreak >= 5) give("nohint5");
   if (s.stats.noHintStreak >= 10) give("nohint10");
@@ -282,8 +276,6 @@ export const useGameStore = create<GameState>()(
         const flawlessStreak = mistakes === 0 ? s.stats.flawlessStreak + 1 : 0;
         const noHintStreak = hintsUsed === 0 ? s.stats.noHintStreak + 1 : 0;
         const fast = (meta?.durationMs ?? Number.POSITIVE_INFINITY) <= 45000 && hintsUsed === 0 && mistakes === 0;
-        const clutch = (meta?.livesLeft ?? 3) === 1;
-        const comeback = meta?.afterDefeat === true;
 
         set({
           progress,
@@ -299,8 +291,6 @@ export const useGameStore = create<GameState>()(
             flawlessStreak,
             noHintStreak,
             fastSolves: s.stats.fastSolves + (fast ? 1 : 0),
-            clutchWins: s.stats.clutchWins + (clutch ? 1 : 0),
-            comebacks: s.stats.comebacks + (comeback ? 1 : 0),
           },
         });
         unlockCheck(get, set);
@@ -388,10 +378,12 @@ export const useGameStore = create<GameState>()(
     }),
     {
       name: "brain-challenge-save-r2",
-      /* v7: re-derive unlocked on load so growing the level catalogue
-         (new batches) extends allUnlocked saves to the new TOTAL_LEVELS.
+      /* v8: the 3-lives system was removed — old saves are normalized by
+         dropping the dead clutch/comeback counters while keeping progress.
+         unlocked is re-derived so a bigger level catalogue extends
+         allUnlocked saves to the new TOTAL_LEVELS.
          Exception: the shop purchase allUnlocked keeps every level open forever. */
-      version: 7,
+      version: 8,
       migrate: (persisted) => {
         const p = (persisted ?? {}) as Partial<GameState>;
         const prog = (p.progress ?? {}) as Record<number, number>;
@@ -404,6 +396,7 @@ export const useGameStore = create<GameState>()(
           process.env.NEXT_PUBLIC_LANG_LOCK === "fa" || process.env.NEXT_PUBLIC_LANG_LOCK === "en"
             ? (process.env.NEXT_PUBLIC_LANG_LOCK as Lang)
             : null;
+        const st = (p.stats ?? {}) as Partial<Stats>;
         return {
           ...(p as GameState),
           /* locked builds always boot in their baked language, even over an old save */
@@ -411,7 +404,19 @@ export const useGameStore = create<GameState>()(
           allUnlocked,
           unlocked: allUnlocked ? TOTAL_LEVELS : Math.max(1, Math.min(TOTAL_LEVELS, solvedMax + 1)),
           playerName: typeof p.playerName === "string" ? p.playerName : "",
-          stats: { ...DEFAULT_STATS, ...(p.stats ?? {}) },
+          /* rebuild stats from the known keys only — legacy lives-era counters
+             (clutchWins/comebacks) are dropped here for good */
+          stats: {
+            solved: st.solved ?? 0,
+            perfect: st.perfect ?? 0,
+            hintsUsed: st.hintsUsed ?? 0,
+            skips: st.skips ?? 0,
+            coinsEarned: st.coinsEarned ?? 0,
+            mistakes: st.mistakes ?? 0,
+            flawlessStreak: st.flawlessStreak ?? 0,
+            noHintStreak: st.noHintStreak ?? 0,
+            fastSolves: st.fastSolves ?? 0,
+          },
         };
       },
       partialize: (s) => ({

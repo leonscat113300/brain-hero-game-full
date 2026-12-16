@@ -161,8 +161,8 @@ export default function Level80({ lang, solved, onSolved, onMistake, onProgress,
 
   return (
     <Scene bg="linear-gradient(180deg,#EFE9FB 0%,#E6DDF6 55%,#DCD0EE 64%,#D9BE8F 66%,#C9A87B 100%)">
-      {/* door */}
-      <div className="absolute left-[3%] top-[6%] w-[17%]" aria-hidden>
+      {/* door — raised high, clear of the cream shoe rack below */}
+      <div className="absolute left-[3%] top-[1.5%] w-[17%]" aria-hidden>
         <svg viewBox="0 0 90 170">
           <rect x="8" y="8" width="74" height="154" rx="10" fill="#FFD154" stroke="#3B2E5A" strokeWidth="5" />
           <rect x="20" y="24" width="50" height="56" rx="8" fill="#BFE7F5" stroke="#3B2E5A" strokeWidth="3.5" />
@@ -181,8 +181,9 @@ export default function Level80({ lang, solved, onSolved, onMistake, onProgress,
         </svg>
       </div>
 
-      {/* shoe rack: two shelves, two slots each */}
-      <div className="absolute bottom-[8%] left-[7%] right-[7%] top-[22%]">
+      {/* shoe rack: two shelves, two slots each — sits properly in its own
+          zone, never overlapping the door above it */}
+      <div className="absolute bottom-[8%] left-[7%] right-[7%] top-[30%]">
         {/* backboard */}
         <div className="absolute inset-0 rounded-2xl border-4 border-[#3B2E5A] bg-[#E3CFA4]" aria-hidden />
         {/* shelf bars */}

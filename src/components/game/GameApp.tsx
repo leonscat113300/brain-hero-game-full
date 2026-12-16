@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useGameStore } from "@/lib/game/store";
-import { initAudio, startMusic, sfx } from "@/lib/game/audio";
+import { initAudio, startMusic, sfx, pauseForBackground } from "@/lib/game/audio";
 import { tr } from "@/lib/game/i18n";
 import { Brain } from "./Brain";
 import MainMenu from "./screens/MainMenu";
@@ -111,6 +111,33 @@ export default function GameApp() {
   useEffect(() => {
     if (!started) return;
     startMusic(screen === "game" ? "game" : "menu");
+  }, [screen, started]);
+
+  /* App lifecycle — sound must die the moment the app leaves the screen
+     (Home button, app switch). Android's wrapper additionally calls
+     window.__onAppPause/__onAppResume from Activity.onPause/onResume for
+     devices where visibilitychange is unreliable; the web build is fully
+     covered by the audio.ts visibilitychange listener below. Music restarts
+     on return exactly per the player's sound settings — never overlapping. */
+  useEffect(() => {
+    (window as unknown as { __onAppPause?: () => void; __onAppResume?: () => void }).__onAppPause = () => {
+      pauseForBackground();
+    };
+    (window as unknown as { __onAppResume?: () => void }).__onAppResume = () => {
+      if (useGameStore.getState().soundOn || useGameStore.getState().musicOn) {
+        initAudio();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const onVisible = () => {
+      if (!document.hidden && started) {
+        startMusic(screen === "game" ? "game" : "menu");
+      }
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, [screen, started]);
 
   /* html lang/dir for a11y */

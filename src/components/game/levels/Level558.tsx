@@ -10,9 +10,11 @@ import { num } from "@/lib/game/utils";
 /* «کدام کلمه را می‌توان از ترکیب حروف سه کلمه روی دیوار ساخت؟»         */
 /* solution: take the common letters and build the target word ماه.     */
 /* Mechanic: Letter-Pool Word Assembly (easy).                          */
-/* SCENE: classroom wall — blackboard with three chalk words            */
-/* («مهربان»، «شما»، «خانه») + chalk tray; big gold crescent moon with  */
-/* stars on the right and 3 dashed slots under it (target: ماه).        */
+/* SCENE (rebuilt): twilight classroom — soft lavender wall with indigo */
+/* wainscot, a dark chalkboard with three chalk words («مهربان»,        */
+/* «شما», «خانه») + chalk tray; a big gold crescent moon with a sleepy  */
+/* face and twinkling stars on the right and 3 dashed slots under it    */
+/* (target: ماه).                                                       */
 /* INTERACTION: tap a pool tile (م ه ر ب ا ن ش خ, fixed order) → it     */
 /* fills the next empty slot (slots row dir=rtl so slot 0 renders       */
 /* rightmost; logical order never reversed). Tap a filled slot to       */
@@ -27,6 +29,7 @@ import { num } from "@/lib/game/utils";
 const pctX = (x: number) => (x / 900) * 96 + 2;
 const pctY = (y: number) => (y / 460) * 82 + 2;
 const CONFETTI_COLORS = ["#4A2C6D", "#9575CD", "#FFD154", "#B39DDB"];
+const INK = "#3B2E5A";
 const TILES = ["م", "ه", "ر", "ب", "ا", "ن", "ش", "خ"];
 const TARGET = ["م", "ا", "ه"];
 const HINT_TILES = [0, 4, 1];
@@ -129,18 +132,30 @@ export default function Level558({ lang, solved, onSolved, onMistake, onProgress
   return (
     <Scene bg="#EDE7F6">
       <style>{`
-        @keyframes l558-hint { 0%,100% { box-shadow: 0 0 3px rgba(255,209,84,.4); } 50% { box-shadow: 0 0 14px #FFD154; } }
+        @keyframes l558-hint { 0%,100% { box-shadow: 0 0 3px rgba(59,46,90,.4); } 50% { box-shadow: 0 0 14px #FFD154; } }
         @keyframes l558-glow { 0%,100% { box-shadow: 0 0 4px rgba(255,209,84,.5); } 50% { box-shadow: 0 0 18px #FFD154; } }
         @keyframes l558-star { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
       `}</style>
 
-      {/* classroom wall */}
+      {/* twilight classroom wall */}
       <div className="absolute" style={{ left: "2%", right: "2%", top: "2%", bottom: "2%" }}>
         <svg viewBox="0 0 900 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <rect x="6" y="6" width="888" height="448" rx="30" fill="#F7F2FC" stroke="#4A2C6D" strokeWidth="7" />
+          <rect x="6" y="6" width="888" height="448" rx="30" fill="#EDE7F6" stroke="#4A2C6D" strokeWidth="7" />
+          {/* wall dots (soft) */}
+          {Array.from({ length: 4 }, (_, r) =>
+            Array.from({ length: 10 }, (_, c) => (
+              <circle key={`wd${r}-${c}`} cx={64 + c * 86} cy={40 + r * 30} r="2.6" fill="#D4C8EC" />
+            ))
+          )}
+          {/* wainscot */}
+          <rect x="10" y="290" width="880" height="12" rx="6" fill="#C7B8E4" stroke="#4A2C6D" strokeWidth="3" />
+          {/* floor */}
+          <rect x="10" y="302" width="880" height="152" fill="#D8CCF0" />
+          <line x1="10" y1="302" x2="890" y2="302" stroke="#B7A6DF" strokeWidth="4" />
           {/* blackboard */}
-          <rect x="40" y="48" width="520" height="208" rx="16" fill="#37474F" stroke="#4A2C6D" strokeWidth="6" />
-          <rect x="52" y="60" width="496" height="184" rx="10" fill="#455A64" />
+          <rect x="40" y="48" width="520" height="208" rx="18" fill="#8C5A2B" stroke={INK} strokeWidth="5" />
+          <rect x="52" y="60" width="496" height="184" rx="12" fill="#37474F" stroke="#4A2C6D" strokeWidth="4" />
+          <rect x="60" y="68" width="480" height="168" rx="9" fill="#455A64" />
           {/* chalk words in dashed tiles */}
           {[
             { x: 78, y: 78, w: 168, tx: 162 },
@@ -160,17 +175,20 @@ export default function Level558({ lang, solved, onSolved, onMistake, onProgress
             ؟
           </text>
           {/* chalk tray */}
-          <rect x="70" y="258" width="460" height="16" rx="8" fill="#8D6E63" stroke="#5D4037" strokeWidth="3" />
+          <rect x="70" y="258" width="460" height="16" rx="8" fill="#8D6E63" stroke={INK} strokeWidth="3" />
           <rect x="120" y="252" width="26" height="9" rx="4" fill="#ECEFF1" />
           <rect x="420" y="252" width="22" height="9" rx="4" fill="#F8BBD0" />
-          {/* big moon with face */}
+          {/* big moon with sleepy face */}
           <path d="M 755 75 A 62 62 0 1 0 755 185 A 58 58 0 0 1 755 75 Z" fill="#FFD154" stroke="#C9A227" strokeWidth="5" strokeLinejoin="round" />
           <path d="M 682 112 Q 689 118 696 112" fill="none" stroke="#C9A227" strokeWidth="3" strokeLinecap="round" />
           <path d="M 686 134 Q 694 140 700 132" fill="none" stroke="#C9A227" strokeWidth="3" strokeLinecap="round" />
+          {/* nightcap on the moon */}
+          <path d="M 738 74 q 24 -26 44 -8 q 4 4 0 10 q -18 -8 -44 -2 Z" fill="#9575CD" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
+          <circle cx="786" cy="66" r="6" fill="#FFD154" stroke={INK} strokeWidth="2.5" />
           {/* twinkling stars */}
           {[
             [636, 84, 8],
-            [806, 86, 6],
+            [806, 96, 6],
             [676, 208, 7],
             [818, 206, 5],
           ].map(([sx, sy, sr], i) => (
@@ -183,6 +201,8 @@ export default function Level558({ lang, solved, onSolved, onMistake, onProgress
               style={{ animation: `l558-star 1.6s ${i * 0.3}s ease-in-out infinite` }}
             />
           ))}
+          {/* paper plane doodle */}
+          <path d="M 300 306 l 40 -12 -18 26 -6 -10 Z" fill="#FFFDF5" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
         </svg>
       </div>
 
@@ -244,7 +264,7 @@ export default function Level558({ lang, solved, onSolved, onMistake, onProgress
                 display: "grid",
                 placeItems: "center",
                 background: "#FFFFFF",
-                border: "3px solid #4A2C6D",
+                border: `3px solid ${INK}`,
                 boxShadow: "0 3px 0 rgba(74,44,109,.3)",
                 fontSize: 22,
                 fontWeight: 900,
