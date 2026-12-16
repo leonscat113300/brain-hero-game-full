@@ -7,8 +7,8 @@ A 600-level 2D cartoon puzzle & humor game — fully offline, lightweight and op
 
 | نسخه / Version | حجم / Size | لینک / Link |
 |---|---|---|
-| فارسی (فقط فارسی + تومان) | 17.2 MB | [apk/brain-hero-fa.apk](apk/brain-hero-fa.apk) |
-| English (English-only + USD) | 17.2 MB | [apk/brain-hero-en.apk](apk/brain-hero-en.apk) |
+| فارسی (فقط فارسی + تومان) | 17.2 MB | [apk/brain-hero-fa.apk](public/apk/brain-hero-fa.apk) |
+| English (English-only + USD) | 17.2 MB | [apk/brain-hero-en.apk](public/apk/brain-hero-en.apk) |
 
 - هر APK فقط زبان خودش را دارد؛ در نسخه فارسی همه ارزها تومان و در نسخه انگلیسی دلار است.
 - Each APK ships exactly one language; the Persian build bills in Toman, the English build in USD.
